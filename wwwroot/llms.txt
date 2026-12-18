@@ -1,0 +1,26 @@
+# CloudZen
+
+> CloudZen is the practice of Dariem C. Macias, a Senior Software Engineer in Miami, Florida. CloudZen brings AI automation, system modernization and custom software to small and medium businesses on a flat fee. Dariem also works as a Senior Software Developer at Miami-Dade County Public Schools and is open to senior .NET and AI-driven engineering roles.
+
+The site is a JavaScript single-page app, so the full text of the key pages is in [llms-full.txt](https://www.cloud-zen.net/llms-full.txt).
+
+## Profile
+
+- [Dariem C. Macias](https://www.cloud-zen.net/whoiam): Senior Software Engineer profile with experience, measurable results, skills (including spec-driven development) and services.
+- [All work](https://www.cloud-zen.net/projects): Every project, filterable by status and type: enterprise .NET and Azure work, AI automation and side projects.
+
+## CloudZen services
+
+- [Home](https://www.cloud-zen.net/): What CloudZen does for small and medium businesses and how to start.
+- [Services](https://www.cloud-zen.net/services): Service offerings: system modernization, smart automation, cloud migration, custom software and AI-powered solutions.
+- [Mission](https://www.cloud-zen.net/mission): Why CloudZen exists and how it works with clients.
+- [FAQ](https://www.cloud-zen.net/faq): Common questions about working with CloudZen.
+- [Contact](https://www.cloud-zen.net/contact): Contact form and appointment booking.
+
+## Optional
+
+- [Full text for LLMs](https://www.cloud-zen.net/llms-full.txt): Plain-text version of the profile and services content.
+- [Privacy](https://www.cloud-zen.net/privacy)
+- [Terms](https://www.cloud-zen.net/terms)
+- [LinkedIn](https://www.linkedin.com/in/dariemcarlos/)
+- [GitHub](https://github.com/dariemcarlosdev)

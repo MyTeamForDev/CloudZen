@@ -1,0 +1,63 @@
+# Dariem C. Macias — Senior Software Engineer (CloudZen)
+
+Last updated: 2026-12-18
+Canonical page: https://www.cloud-zen.net/whoiam
+Location: Miami, Florida
+Open to: Senior Software Engineer and .NET roles
+LinkedIn: https://www.linkedin.com/in/dariemcarlos/
+GitHub: https://github.com/dariemcarlosdev
+
+## Summary
+
+Dariem C. Macias is a senior software engineer with more than ten years in enterprise .NET and Azure. At Miami-Dade County Public Schools he leads the modernization of systems used across 300+ schools, moving legacy Web Forms applications to .NET and Azure, and mentors two junior developers. On his own time he builds CloudZen, which brings AI automation to small businesses on a flat fee, and GeoFixly (pre-launch), which scores web pages on how likely AI assistants are to cite them.
+
+He works AI-first and spec-first: the problem and acceptance criteria are written down before any code, and AI agents implement against that spec in small, verifiable steps.
+
+## Experience
+
+- Jan 2026 – Present: Founder, CloudZen and GeoFixly. CloudZen: AI automation for small businesses on a flat fee. GeoFixly (pre-launch): scores web pages on how likely AI assistants are to cite them.
+- Apr 2021 – Present: Senior Software Developer, Miami-Dade County Public Schools. Leads .NET and Azure modernization of systems used across 300+ schools; mentors two junior developers.
+- Apr 2016 – Aug 2019: IT Support Consultant and Web Developer, NG Art Gallery. Software design and development planning, web development and IT support for international clients.
+- Sep 2007 – Sep 2011: Software Engineer, Desoft. Built and maintained C# and ASP.NET web applications, from requirements through testing and support.
+
+## Education
+
+B.Sc. Computer Science Engineering, Universidad de las Ciencias Informáticas, 2007.
+
+## Results
+
+- SAP master-data job: 12 hours to 10 seconds (ABAP and SSIS delta pipeline, about 98.6% faster).
+- Web Forms to .NET Core on Azure: production incidents down 80% (WPBT and WPBC migrated off legacy Web Forms).
+- Bugs down 90% and onboarding down 75% with xUnit and Moq test coverage plus Swagger documentation.
+- 300K+ student records synced by change detection (MERGE with SHA2_256 hashing instead of full reloads).
+- Manual processing down 60% with Azure OpenAI and Cognitive Services features in production.
+- Release cycles down 40% with CI/CD in Azure DevOps and GitHub Actions.
+- Smart Menu Optimizer (personal project): +18% margin and -22% food waste in AI-driven menu analysis for restaurants.
+
+## Method: Spec-Driven Development (SDD)
+
+Dariem's own method, built on Google-style specifications. The spec comes before the code, so AI agents build against something verifiable.
+
+1. Spec: problem, goals, non-goals and acceptance criteria written before any code.
+2. Decide: open questions surfaced and architecture choices recorded as ADRs.
+3. Build: AI agents implement against the spec in small, verifiable steps.
+4. Verify: acceptance criteria checked and docs updated with the change.
+
+## Skills
+
+- AI-driven development: Claude Code, agent and subagent workflows, MCP servers, prompt and context engineering, Azure OpenAI, Cognitive Services.
+- Backend and APIs: C#, .NET 10, ASP.NET Core, Minimal APIs, EF Core, REST, CQRS, Clean Architecture, JWT and SSO.
+- Azure and cloud: Functions, App Service, Service Bus, Storage, Event Hubs, Azure DevOps, Static Web Apps.
+- Data: SQL Server and T-SQL, SSIS, ETL, SAP integration, Power BI.
+- Frontend: Blazor, React and Vite, Next.js.
+- Quality and delivery: xUnit, Moq, GitHub Actions, Docker, CI/CD, code review, mentoring.
+
+## Where Dariem can help
+
+- Legacy modernization: moving Web Forms and older .NET systems to .NET Core and Azure in stages, without taking the business offline.
+- Custom software and APIs: web applications and REST APIs designed with Clean Architecture, tested and documented.
+- AI automation: Azure OpenAI and Cognitive Services features that remove manual steps, plus chatbots and booking flows.
+
+## CloudZen
+
+CloudZen empowers small and medium businesses with smart, scalable technology: system modernization, smart automation, cloud migration, custom software development and AI-powered solutions. Services and contact: https://www.cloud-zen.net/services and https://www.cloud-zen.net/contact
