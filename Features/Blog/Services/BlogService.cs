@@ -96,11 +96,13 @@ public sealed class BlogService(HttpClient http, ILogger<BlogService> logger) : 
         int end = text.IndexOf("\n---", 4, StringComparison.Ordinal);
         if (end < 0) return null;
 
-        Dictionary<string, string> meta = text[4..end]
-            .Split('\n', StringSplitOptions.RemoveEmptyEntries)
-            .Select(line => line.Split(':', 2))
-            .Where(parts => parts.Length == 2)
-            .ToDictionary(parts => parts[0].Trim(), parts => parts[1].Trim().Trim('"', '\''), StringComparer.OrdinalIgnoreCase);
+        // Indexer assignment, not ToDictionary: a duplicated key must not throw and take down the whole blog.
+        Dictionary<string, string> meta = new(StringComparer.OrdinalIgnoreCase);
+        foreach (string line in text[4..end].Split('\n', StringSplitOptions.RemoveEmptyEntries))
+        {
+            string[] parts = line.Split(':', 2);
+            if (parts.Length == 2) meta[parts[0].Trim()] = parts[1].Trim().Trim('"', '\'');
+        }
 
         if (meta.GetValueOrDefault("status", "published") != "published") return null;
         if (!meta.TryGetValue("title", out string? title) || !meta.TryGetValue("excerpt", out string? excerpt)) return null;
@@ -127,5 +129,7 @@ public sealed class BlogService(HttpClient http, ILogger<BlogService> logger) : 
         string.IsNullOrWhiteSpace(value)
             ? []
             : value.Trim('[', ']').Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
-                   .Select(t => t.Trim('"', '\'')).ToArray();
+                   .Select(t => t.Trim('"', '\''))
+                   .Where(t => t.Length > 0)
+                   .ToArray();
 }

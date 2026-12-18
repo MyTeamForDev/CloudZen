@@ -11,6 +11,6 @@
     </a>
     <button type="button" class="@ButtonClass" @onclick="CopyAsync" aria-label="Copy link">
         <i class="bi @(_copied ? "bi-check2" : "bi-link-45deg")" aria-hidden="true"></i>
-        <span aria-live="polite">@(_copied ? "Copied" : "Copy link")</span>
+        <span aria-live="polite">@CopyLabel</span>
     </button>
 </div>

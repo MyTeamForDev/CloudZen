@@ -6,7 +6,7 @@ pillar: .NET
 tags: [blazor, dotnet, azure]
 publishedUtc: 2026-12-18
 updatedUtc: 2026-12-18
-status: published
+status: draft
 aiAssisted: true
 ---
 

@@ -6,7 +6,7 @@ pillar: Automation
 tags: [automation, azure, ai]
 publishedUtc: 2026-12-04
 updatedUtc: 2026-12-18
-status: published
+status: draft
 aiAssisted: true
 ---
 

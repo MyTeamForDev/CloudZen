@@ -6,7 +6,7 @@ pillar: Modernization
 tags: [dotnet, legacy, migration]
 publishedUtc: 2026-12-11
 updatedUtc: 2026-12-18
-status: published
+status: draft
 aiAssisted: true
 ---
 

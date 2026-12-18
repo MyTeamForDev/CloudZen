@@ -15,7 +15,9 @@ public static class TagLabel
     };
 
     public static string For(string tag) =>
-        Known.TryGetValue(tag, out string? label)
+        string.IsNullOrEmpty(tag)
+            ? tag
+            : Known.TryGetValue(tag, out string? label)
             ? label
             : char.ToUpperInvariant(tag[0]) + tag[1..];
 }

@@ -14,7 +14,26 @@ public sealed partial class ShareBar
     [Parameter, EditorRequired] public string Url { get; set; } = string.Empty;
     [Parameter, EditorRequired] public string Title { get; set; } = string.Empty;
 
-    private bool _copied;
+    private enum CopyState { Idle, Copied, Failed }
+
+    private CopyState _copyState = CopyState.Idle;
+    private string _lastUrl = string.Empty;
+
+    private bool _copied => _copyState == CopyState.Copied;
+    private string CopyLabel => _copyState switch
+    {
+        CopyState.Copied => "Copied",
+        CopyState.Failed => "Copy failed, select the address bar",
+        _ => "Copy link"
+    };
+
+    // Same component instance is reused between posts: drop the old confirmation.
+    protected override void OnParametersSet()
+    {
+        if (Url == _lastUrl) return;
+        _lastUrl = Url;
+        _copyState = CopyState.Idle;
+    }
 
     private string LinkedInUrl => $"https://www.linkedin.com/sharing/share-offsite/?url={Uri.EscapeDataString(Url)}";
     private string XUrl => $"https://twitter.com/intent/tweet?url={Uri.EscapeDataString(Url)}&text={Uri.EscapeDataString(Title)}";
@@ -25,14 +44,17 @@ public sealed partial class ShareBar
         try
         {
             await JS.InvokeVoidAsync("navigator.clipboard.writeText", Url);
-            _copied = true;
-            StateHasChanged();
-            await Task.Delay(2000);
-            _copied = false;
+            _copyState = CopyState.Copied;
         }
         catch (JSException)
         {
-            // Clipboard blocked (permissions/insecure context): links above still work.
+            // Clipboard blocked (permissions/insecure context): say so, the share links still work.
+            _copyState = CopyState.Failed;
         }
+
+        StateHasChanged();
+        string shownFor = _lastUrl;
+        await Task.Delay(2500);
+        if (shownFor == _lastUrl) _copyState = CopyState.Idle;
     }
 }
