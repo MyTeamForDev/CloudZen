@@ -118,6 +118,40 @@ public class ProjectService : IProjectService
                 Category = ProjectCategory.SideProject,
                 Added = new DateOnly(2026, 12, 18)
             },
+            new ProjectInfo
+            {
+                Name = "IdentityBridge — Multi-IdP Authentication Gateway Pattern",
+                Status = "Completed",
+                Description = "Reference MVP for ASP.NET Core apps that authenticate users across several identity providers (Azure Entra ID, Auth0, Amazon Cognito) at the same time, behind one normalized identity contract. Provider selection lives in the app layer, so downstream code never branches on the provider. Combines Adapter, Factory, and Strategy. Sign-in is simulated with provider-shaped claims, so there is no real OIDC handshake. Built to be forked and adapted per project.",
+                TechStack = new[] { ".NET 10", "C# 14", "ASP.NET Core MVC", "Azure Entra ID", "Auth0", "Amazon Cognito", "Cookie Authentication", "PolicyScheme", "Data Protection", "Adapter / Factory / Strategy patterns" },
+                Progress = 100,
+                Results = new List<string>
+                {
+                    "One IUserProfile contract for three providers, with an adapter per provider reading its own claims (oid, sub, cognito:username).",
+                    "Registration-driven factory: adding a provider means one new class and one DI line, with zero changes to the factory or call sites.",
+                    "Runtime scheme dispatch through a PolicyScheme selector over three dedicated cookie schemes (ib.entra, ib.auth0, ib.cognito).",
+                    "Distinct failure modes: 400 for a malformed principal, 500 for a missing adapter, so misconfiguration fails loudly.",
+                    "Data Protection key-ring sharing wired in for multi-instance deployments.",
+                    "Documented trade-off analysis of app-layer versus infrastructure-layer provider routing."
+                },
+                Participants = new[]
+                {
+                    new ProjectParticipant { Name = "Dariem C. Macias", ImageUrl = "/images/dariem-avatar.png" },
+                },
+                Role = "Solution Architect",
+                Challenges = new List<string>
+                {
+                    "Selecting the identity provider at runtime without scattering if/else across controllers and views.",
+                    "Normalizing claims that each provider shapes differently into one consistent identity.",
+                    "Avoiding shared cookie names, the most common cause of silent multi-IdP session bugs.",
+                    "Keeping the pattern open for extension so a fourth provider needs no edits to existing code.",
+                    "Making the pattern scale past a single node with shared Data Protection keys."
+                },
+                GithubUrl = "https://github.com/dariemcarlosdev/IdentityBridge",
+                ProjectType = "Side Project",
+                Category = ProjectCategory.SideProject,
+                Added = new DateOnly(2026, 12, 18)
+            },
                //      new ProjectInfo
    //      {
 			// Name = "AI-Powered Document Processing System for Financial Services",
