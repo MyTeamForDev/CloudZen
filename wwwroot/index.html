@@ -191,7 +191,23 @@
         }
     </script>
     <!-- Service Worker Registration( Service worker is used for PWA features), allowing the app to work offline -->
-    <script>navigator.serviceWorker.register('service-worker.js');</script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            // A returning visitor is served the previous version from the offline cache.
+            // When a new worker takes over, reload once so they see the new deploy now,
+            // unless they are typing in a form (booking, contact, chat) or this is a first visit.
+            var hadController = !!navigator.serviceWorker.controller;
+            var reloadedForUpdate = false;
+            navigator.serviceWorker.addEventListener('controllerchange', function () {
+                var tag = document.activeElement && document.activeElement.tagName;
+                var typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+                if (!hadController || reloadedForUpdate || typing) return;
+                reloadedForUpdate = true;
+                location.reload();
+            });
+            navigator.serviceWorker.register('service-worker.js');
+        }
+    </script>
 </body>
 
 </html>
