@@ -187,6 +187,38 @@ public class ProjectService : IProjectService
             },
             new ProjectInfo
             {
+                Name = "PL Connect — School Site-Visit Tracking & Analytics Platform",
+                Status = "Completed",
+                Description = "Internal web app for a school district's Professional Development & Evaluation team to log school site visits, track follow-ups, and see analytics across schools. Six screens (Dashboard, Log Visit, Visit History, Analytics, Administration, Audit Log) over a .NET 10 Minimal API with EF Core on SQL Server, a React SPA, Microsoft Entra ID sign-in, and three cumulative roles (CSS, Admin, Super Admin) enforced server-side. Rebuilt from a MySQL/Express prototype, deployed to Staging and Production. Internal system: no public demo or source.",
+                TechStack = new[] { ".NET 10 Minimal API", "EF Core", "SQL Server", "React 19", "Vite", "Tailwind CSS 4", "Recharts", "Microsoft Entra ID (MSAL, PKCE)", "xUnit", "Vitest", "IIS" },
+                Progress = 100,
+                Results = new List<string>
+                {
+                    "Backend rebuilt from Express to .NET 10 Minimal API and data migrated from MySQL to SQL Server (14 of 14 tables at parity), verified with a contract oracle against the old behavior.",
+                    "Default-deny authorization: role-based policies plus record-ownership checks, with the server as the security boundary and role-aware UI as a usability layer only.",
+                    "Append-only audit log written in the same transaction as each admin change.",
+                    "Reliability hardening: idempotency keys, rate limiting, DB retry, timeouts, health and readiness probes, server-side paging, and response compression.",
+                    "Admin changes validated against district sources: new schools and employees are checked and autofilled from the district directory.",
+                    "Specification-first delivery with written specs and ADRs, and xUnit and Vitest suites."
+                },
+                Participants = new[]
+                {
+                    new ProjectParticipant { Name = "Dariem C. Macias", ImageUrl = "/images/dariem-avatar.png" },
+                },
+                Role = "Full-Stack Developer",
+                Challenges = new List<string>
+                {
+                    "Replacing a working prototype's backend and database without changing behavior users relied on.",
+                    "Mapping Microsoft sign-in identities to employee records server-side and failing closed when there is no match.",
+                    "Keeping visit edits owner-locked while giving managers district-wide visibility.",
+                    "Shipping one build per environment (Development, Staging, Production) with no secrets in code."
+                },
+                ProjectType = "Customer: MDCPS",
+                Category = ProjectCategory.CustomerWork,
+                Added = new DateOnly(2026, 12, 9)
+            },
+            new ProjectInfo
+            {
                 Name = "BarberFlow — Barbershop Booking & Growth SaaS",
                 Status = "In Progress",
                 Description = "SaaS for barbershops: client booking with owner approval, dashboard, CRM, in-app and email notifications, no-show tracking, a review engine with Claude-based analysis, and a tier-locked marketing toolkit (Starter / Pro / Premium). Some surfaces (landing, gallery, pricing, automation showcase, Rewards, AI Coach) still run on mock data, and it targets a single shop for now. Source code is private.",
