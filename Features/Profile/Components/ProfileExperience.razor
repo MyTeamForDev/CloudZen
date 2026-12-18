@@ -2,16 +2,16 @@
 
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 md:pb-16">
     <div class="reveal">
-        <h2 id="experience" class="scroll-mt-24 text-3xl font-bold text-gray-800 mb-6">Experience</h2>
+        <h2 id="experience" class="scroll-mt-24 text-3xl font-bold text-teal-cyan-aqua-800 mb-6">Experience</h2>
 
-        <ol class="border-t border-gray-200">
+        <ol class="border-t border-teal-cyan-aqua-100">
             @foreach (ExperienceItem job in Jobs)
             {
-                <li class="grid md:grid-cols-[14rem_1fr] gap-1 md:gap-8 py-5 border-b border-gray-200">
+                <li class="grid md:grid-cols-[14rem_1fr] gap-1 md:gap-8 py-5 border-b border-teal-cyan-aqua-100">
                     <p class="text-sm font-semibold text-teal-cyan-aqua-700">@job.Period</p>
                     <div>
-                        <h3 class="font-semibold text-gray-800">@job.Role, @job.Organization</h3>
-                        <p class="mt-1 text-gray-700 text-pretty max-w-prose">@job.Scope</p>
+                        <h3 class="font-semibold text-teal-cyan-aqua-800">@job.Role, @job.Organization</h3>
+                        <p class="mt-1 text-teal-cyan-aqua-700 text-pretty max-w-prose">@job.Scope</p>
                     </div>
                 </li>
             }

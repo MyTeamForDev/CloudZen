@@ -18,8 +18,12 @@ public partial class WhoIAm
     [Inject] private IJSRuntime JS { get; set; } = default!;
     [Inject] private NavigationManager NavigationManager { get; set; } = default!;
 
-    private static readonly IReadOnlyList<string> FocusAreas =
-        [".NET", "Azure", "AI-driven development", "Spec-driven development"];
+    private static readonly IReadOnlyList<HeroSignal> HeroSignals =
+    [
+        new("Identity and access", "Microsoft Entra ID sign-in with roles enforced server-side, in a district system used by staff."),
+        new("Delivery", "Separate Development, Staging and Production builds, shipped through GitHub Actions."),
+        new("AI with a spec", "Specs and ADRs come first and agents build against them. The GeoFixly API has 1,038 tests.")
+    ];
 
     private static readonly IReadOnlyList<KeyResult> HeroResults =
     [

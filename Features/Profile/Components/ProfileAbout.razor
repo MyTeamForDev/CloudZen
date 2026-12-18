@@ -3,21 +3,21 @@
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
     <div class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] gap-10 lg:gap-16 items-start">
         <div class="reveal">
-            <h2 id="about-me" class="scroll-mt-24 text-3xl font-bold text-gray-800 mb-6">About me</h2>
+            <h2 id="about-me" class="scroll-mt-24 text-3xl font-bold text-teal-cyan-aqua-800 mb-6">About me</h2>
 
-            <div class="space-y-4 text-gray-700 text-pretty max-w-prose">
+            <div class="space-y-4 text-teal-cyan-aqua-700 text-pretty max-w-prose">
                 @foreach (string paragraph in Paragraphs)
                 {
                     <p>@paragraph</p>
                 }
             </div>
 
-            <dl class="mt-8 max-w-prose divide-y divide-gray-200 border-y border-gray-200">
+            <dl class="mt-8 max-w-prose divide-y divide-teal-cyan-aqua-100 border-y border-teal-cyan-aqua-100">
                 @foreach (GlanceItem item in Glance)
                 {
                     <div class="grid sm:grid-cols-[8rem_1fr] gap-1 sm:gap-4 py-3">
                         <dt class="text-sm font-semibold text-teal-cyan-aqua-700">@item.Label</dt>
-                        <dd class="text-gray-700">@item.Value</dd>
+                        <dd class="text-teal-cyan-aqua-700">@item.Value</dd>
                     </div>
                 }
             </dl>
