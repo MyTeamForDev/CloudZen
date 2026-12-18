@@ -12,7 +12,7 @@ aiAssisted: true
 
 The old login was never one thing. It was a chain from IIS to ASP.NET to SQL Server, and a filter in the middle broke it. You don't modernize a legacy .NET app with one big rewrite. You put a thin facade between the pages and the old internals, keep the public surface stable, and move one piece at a time behind it. That's how I moved a WebForms app from Active Directory logins to Entra ID.
 
-> **TL;DR**
+> **In short**
 > - A facade keeps the pages' public contract stable while the internals change behind it.
 > - Migrate in phases, and finish each phase before you start the next.
 > - Watch token size. A large groups claim can push the session cookie past its limit and start a login loop.
