@@ -1,6 +1,7 @@
 {
   "routes": [
-    { "route": "/whoiam", "rewrite": "/whoiam.html" }
+    { "route": "/whoiam", "rewrite": "/whoiam.html" },
+    { "route": "/blog/modernize-legacy-dotnet-without-rewrite", "rewrite": "/blog-og/modernize-legacy-dotnet-without-rewrite.html" }
   ],
   "navigationFallback": {
     "rewrite": "/index.html",
