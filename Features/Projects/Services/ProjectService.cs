@@ -178,6 +178,7 @@ public class ProjectService : IProjectService
                     "Protecting a no-account tool until proper multi-user auth exists."
                 },
                 GithubUrl = "https://github.com/dariemcarlosdev/RentLens",
+                LiveUrl = "https://rentlens-eight.vercel.app/",
                 ProjectType = "Side Project",
                 Category = ProjectCategory.SideProject,
                 Added = new DateOnly(2026, 12, 18)
