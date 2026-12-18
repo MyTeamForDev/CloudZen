@@ -6,6 +6,9 @@ namespace CloudZen.Features.Profile.Components;
 /// Portfolio hero: identity, positioning, one primary call to action,
 /// resume download and social links.
 /// </summary>
+/// <summary>One headline number shown in the hero, with what it measures.</summary>
+public sealed record KeyResult(string Value, string Label);
+
 public sealed partial class ProfileHeader
 {
     [Parameter] public string AvatarUrl { get; set; } = "/images/dariem-portrait.jpg";
@@ -17,6 +20,8 @@ public sealed partial class ProfileHeader
     [Parameter] public string CtaHref { get; set; } = "/contact";
     [Parameter] public string CtaLabel { get; set; } = "Book a discovery call";
     [Parameter] public IReadOnlyList<string> FocusAreas { get; set; } = Array.Empty<string>();
+    [Parameter] public string Availability { get; set; } = string.Empty;
+    [Parameter] public IReadOnlyList<KeyResult> KeyResults { get; set; } = Array.Empty<KeyResult>();
     [Parameter] public string? LinkedInUrl { get; set; }
     [Parameter] public string? GitHubUrl { get; set; }
 

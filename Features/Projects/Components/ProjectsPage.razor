@@ -1,0 +1,49 @@
+@page "/projects"
+
+<PageTitle>All work — Dariem C. Macias</PageTitle>
+<HeadContent>
+    <meta name="description" content="Every project by Dariem C. Macias: enterprise .NET and Azure work, AI automation and side projects. Filter by status and type." />
+    <link rel="canonical" href="https://www.cloud-zen.net/projects" />
+</HeadContent>
+
+<section class="bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
+        <a href="/whoiam" class="inline-flex min-h-[44px] items-center gap-2 font-semibold text-teal-cyan-aqua-700 underline decoration-1 underline-offset-4 hover:text-teal-cyan-aqua-900">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+            <span>Back to profile</span>
+        </a>
+
+        <div class="mt-4 mb-8 max-w-2xl">
+            <h1 id="projects-list" class="scroll-mt-24 text-3xl md:text-4xl font-bold text-gray-800 mb-3">All work</h1>
+            <p class="text-gray-700 text-pretty">
+                Enterprise modernization, cloud-native builds and applied AI. Filter by status or type.
+            </p>
+        </div>
+
+        <ProjectFilter OnFilterChange="HandleFilterChange" />
+
+        @if (FilteredProjects.Count > 0)
+        {
+            <p class="mb-4 text-sm text-gray-700" aria-live="polite">@FilteredProjects.Count projects</p>
+
+            <div class="flex flex-col gap-6 md:gap-8">
+                @foreach (ProjectInfo project in PagedProjects)
+                {
+                    <ProjectCard Project="@project" />
+                }
+            </div>
+
+            <Pagination TotalItems="FilteredProjects.Count"
+                        PageSize="PageSize"
+                        CurrentPage="_currentPage"
+                        OnPageChanged="HandlePageChanged" />
+        }
+        else
+        {
+            <div class="py-12 text-center">
+                <p class="text-lg text-gray-700">No projects match the selected filters.</p>
+                <p class="mt-2 text-sm text-gray-700">Use "Clear all" above to see every project.</p>
+            </div>
+        }
+    </div>
+</section>

@@ -1,0 +1,53 @@
+# CloudZen - https://www.cloud-zen.net
+# Public marketing and portfolio pages are open to search and AI crawlers.
+
+User-agent: *
+Allow: /
+Disallow: /manage-appointment
+
+# AI search and answer engines (explicitly allowed so they can cite the site)
+User-agent: GPTBot
+Allow: /
+Disallow: /manage-appointment
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /manage-appointment
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /manage-appointment
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /manage-appointment
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /manage-appointment
+
+User-agent: Claude-User
+Allow: /
+Disallow: /manage-appointment
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /manage-appointment
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /manage-appointment
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /manage-appointment
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /manage-appointment
+
+User-agent: Bingbot
+Allow: /
+Disallow: /manage-appointment
+
+Sitemap: https://www.cloud-zen.net/sitemap.xml
