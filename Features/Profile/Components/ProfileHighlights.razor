@@ -47,29 +47,4 @@
         <span class="px-3 py-1 bg-teal-cyan-aqua-50 text-teal-cyan-aqua-700 text-xs font-medium rounded-full">Software Architecture</span>
     </div>
 
-    <div class="mt-8">
-        <button @onclick="HandleResumeDownload"
-                class="btn-cta group inline-flex items-center gap-2 px-6 py-3 bg-orange-400 text-teal-cyan-aqua-900 font-semibold rounded-full
-                      
-                       hover:bg-orange-500
-                       transition-all duration-300 active:scale-95">
-            <i class="bi bi-download" aria-hidden="true"></i>
-            <span>Download my resume</span>
-        </button>
-    </div>
 </div>
-
-@code {
-    /// <summary>
-    /// Event callback triggered when the download resume button is clicked.
-    /// Envet callback is specially used to allow parent component to handle the event. In this case, parent component will handle the actual download logic.
-    /// Parent component should handle the actual download logic.
-    /// </summary>
-    [Parameter]
-    public EventCallback OnResumeDownload { get; set; }
-
-    private async Task HandleResumeDownload()
-    {
-        await OnResumeDownload.InvokeAsync();
-    }
-}

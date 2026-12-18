@@ -1,0 +1,39 @@
+.profile-name {
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+.profile-link:focus-visible {
+    outline: 2px solid #40676B;
+    outline-offset: 3px;
+}
+
+/* Staged entrance: portrait first, then copy. Ends fully visible. */
+.profile-portrait,
+.profile-intro {
+    animation: profile-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.profile-intro {
+    animation-delay: 0.12s;
+}
+
+@keyframes profile-rise {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .profile-portrait,
+    .profile-intro {
+        animation: none;
+    }
+}

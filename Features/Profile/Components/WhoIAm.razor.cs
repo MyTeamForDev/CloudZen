@@ -18,6 +18,9 @@ public partial class WhoIAm
     [Inject] private IJSRuntime JS { get; set; } = default!;
     [Inject] private NavigationManager NavigationManager { get; set; } = default!;
 
+    private static readonly IReadOnlyList<string> FocusAreas =
+        [".NET", "Azure", "AI automation", "DevOps"];
+
     private List<ProjectInfo> Projects = new();
     private List<ProjectInfo> FilteredProjects = new();
 

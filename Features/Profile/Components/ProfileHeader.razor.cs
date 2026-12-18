@@ -1,0 +1,27 @@
+using Microsoft.AspNetCore.Components;
+
+namespace CloudZen.Features.Profile.Components;
+
+/// <summary>
+/// Portfolio hero: identity, positioning, one primary call to action,
+/// resume download and social links.
+/// </summary>
+public sealed partial class ProfileHeader
+{
+    [Parameter] public string AvatarUrl { get; set; } = "/images/dariem-portrait.jpg";
+    [Parameter] public string AltText { get; set; } = "Profile photo";
+    [Parameter] public string Name { get; set; } = string.Empty;
+    [Parameter] public string Role { get; set; } = string.Empty;
+    [Parameter] public string Pitch { get; set; } = string.Empty;
+    [Parameter] public string Summary { get; set; } = string.Empty;
+    [Parameter] public string CtaHref { get; set; } = "/contact";
+    [Parameter] public string CtaLabel { get; set; } = "Book a discovery call";
+    [Parameter] public IReadOnlyList<string> FocusAreas { get; set; } = Array.Empty<string>();
+    [Parameter] public string? LinkedInUrl { get; set; }
+    [Parameter] public string? GitHubUrl { get; set; }
+
+    /// <summary>Parent owns the actual download logic.</summary>
+    [Parameter] public EventCallback OnResumeDownload { get; set; }
+
+    private Task HandleResumeDownload() => OnResumeDownload.InvokeAsync();
+}
