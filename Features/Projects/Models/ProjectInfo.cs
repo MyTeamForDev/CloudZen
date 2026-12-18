@@ -56,6 +56,11 @@ public class ProjectInfo
     public string? GithubUrl { get; set; }
 
     /// <summary>
+    /// Public production URL of the project (optional).
+    /// </summary>
+    public string? LiveUrl { get; set; }
+
+    /// <summary>
     /// Type of project: "Side Project", "Client Work", or "Customer: {Name}".
     /// </summary>
     public string ProjectType { get; set; } = string.Empty;
@@ -64,6 +69,16 @@ public class ProjectInfo
     /// The business category this project belongs to (type-safe replacement for <see cref="ProjectType"/> filtering).
     /// </summary>
     public ProjectCategory Category { get; set; } = ProjectCategory.SideProject;
+
+    /// <summary>
+    /// Date the project was added to the portfolio. Newest first; unset (default) sorts last.
+    /// </summary>
+    public DateOnly Added { get; set; }
+
+    /// <summary>
+    /// Shown in the "Selected work" section of /whoiam. Independent of Status.
+    /// </summary>
+    public bool Featured { get; set; }
 
     /// <summary>
     /// AI-automation-specific metadata. Populated only for <see cref="ProjectCategory.AiAutomation"/> projects.

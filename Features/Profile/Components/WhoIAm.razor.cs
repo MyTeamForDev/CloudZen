@@ -33,7 +33,7 @@ public partial class WhoIAm
     protected override void OnInitialized()
     {
         FeaturedProjects = ProjectService.GetAllProjects()
-            .Where(p => p.Status == "Completed" && p.Progress == 100)
+            .Where(p => p.Featured)
             .Take(3)
             .ToList();
     }

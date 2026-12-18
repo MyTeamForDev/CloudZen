@@ -115,6 +115,17 @@
                      style="width: @($"{Project.Progress}%")"></div>
             </div>
         </div>
+        @if (!string.IsNullOrWhiteSpace(Project.LiveUrl))
+        {
+            <a href="@Project.LiveUrl"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-gray-700 bg-gray-50 rounded-lg border border-gray-200
+                      hover:bg-gray-900 hover:text-white hover:border-gray-900 transition-colors duration-200">
+                <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                <span>Visit live site</span>
+            </a>
+        }
         @if (!string.IsNullOrWhiteSpace(Project.GithubUrl))
         {
             <a href="@Project.GithubUrl"
