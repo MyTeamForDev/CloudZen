@@ -21,6 +21,10 @@
 
         @* ── Desktop nav ── *@
         <nav class="hidden md:flex items-center gap-7 text-sm" aria-label="Main navigation">
+            @if (IsWhoIAmPage)
+            {
+                <a href="#services" data-scroll-to="services" class="nav-link text-teal-cyan-aqua-700 font-semibold tracking-wide hover:text-teal-cyan-aqua-900 transition-colors">Hire me</a>
+            }
             <NavLink href="/services" class="nav-link text-gray-600 font-medium tracking-wide hover:text-teal-cyan-aqua-600 transition-colors" ActiveClass="nav-link--active">Services</NavLink>
             <a href="/#cases" @onclick='() => SetActive("#cases")' class="nav-link @GetNavClass("#cases") font-medium tracking-wide transition-colors">Our Work</a>
             <NavLink href="/mission" class="nav-link text-gray-600 font-medium tracking-wide hover:text-teal-cyan-aqua-600 transition-colors" ActiveClass="nav-link--active">About</NavLink>
@@ -34,6 +38,10 @@
         {
             <nav class="mobile-nav absolute top-full left-0 w-full bg-white backdrop-blur-none flex flex-col items-center gap-5 py-8 md:hidden shadow-[0_4px_16px_rgba(0,0,0,0.10)] border-t border-gray-100 z-50"
                  aria-label="Mobile navigation">
+                @if (IsWhoIAmPage)
+                {
+                    <a href="#services" data-scroll-to="services" @onclick="CloseMobileMenu" class="nav-link text-teal-cyan-aqua-700 font-semibold tracking-wide hover:text-teal-cyan-aqua-900 transition-colors">Hire me</a>
+                }
                 <NavLink href="/services" class="nav-link text-gray-600 font-medium tracking-wide hover:text-teal-cyan-aqua-600 transition-colors" ActiveClass="nav-link--active" @onclick="CloseMobileMenu">Services</NavLink>
                 <a href="/#cases" @onclick='() => OnMobileNavClick("#cases")' class="nav-link @GetNavClass("#cases") font-medium tracking-wide transition-colors">Our Work</a>
                 <NavLink href="/mission" class="nav-link text-gray-600 font-medium tracking-wide hover:text-teal-cyan-aqua-600 transition-colors" ActiveClass="nav-link--active" @onclick="CloseMobileMenu">About</NavLink>

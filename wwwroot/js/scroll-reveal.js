@@ -54,8 +54,10 @@
         return observer;
     }
 
-    // Smooth jump for links marked data-scroll-to="<element id>". Runs in the capture
-    // phase so Blazor's link interception does not turn the hash into a navigation.
+    // Smooth jump for links marked data-scroll-to="<element id>". preventDefault in the
+    // capture phase stops Blazor's link interception from turning the hash into a
+    // navigation; propagation continues so the link's own @onclick (e.g. closing the
+    // mobile menu) still runs.
     document.addEventListener('click', function (event) {
         const link = event.target.closest && event.target.closest('[data-scroll-to]');
         if (!link) return;
@@ -63,7 +65,6 @@
         if (!target) return;
 
         event.preventDefault();
-        event.stopPropagation();
         const reduceMotion = window.matchMedia &&
             window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
