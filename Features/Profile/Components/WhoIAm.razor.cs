@@ -19,57 +19,23 @@ public partial class WhoIAm
     [Inject] private NavigationManager NavigationManager { get; set; } = default!;
 
     private static readonly IReadOnlyList<string> FocusAreas =
-        [".NET", "Azure", "AI automation", "DevOps"];
+        [".NET", "Azure", "AI-driven development", "Spec-driven development"];
 
-    private List<ProjectInfo> Projects = new();
-    private List<ProjectInfo> FilteredProjects = new();
+    private static readonly IReadOnlyList<KeyResult> HeroResults =
+    [
+        new("12 h to 10 s", "SAP master-data job"),
+        new("−80%", "production incidents after the .NET Core migration"),
+        new("300K+", "student records synced by change detection")
+    ];
 
-    // ── Pagination State ─────────────────────────────────────────────────
-    private const int PageSize = 5;
-    private int _currentPage = 1;
-
-    /// <summary>Current page slice of filtered projects.</summary>
-    private List<ProjectInfo> PagedProjects => FilteredProjects
-        .Skip((_currentPage - 1) * PageSize)
-        .Take(PageSize)
-        .ToList();
+    private List<ProjectInfo> FeaturedProjects = new();
 
     protected override void OnInitialized()
     {
-        Projects = ProjectService.GetAllProjects();
-        FilteredProjects = Projects;
-    }
-
-    /// <summary>
-    /// Handles filter changes from the ProjectFilter component.
-    /// Resets to page 1 whenever filters change.
-    /// </summary>
-    private void HandleFilterChange((string Status, string ProjectType) filters)
-    {
-        FilteredProjects = Projects
-            .Where(p => string.IsNullOrEmpty(filters.Status) || p.Status == filters.Status)
-            .Where(p => string.IsNullOrEmpty(filters.ProjectType) || MatchesProjectTypeFilter(p, filters.ProjectType))
+        FeaturedProjects = ProjectService.GetAllProjects()
+            .Where(p => p.Status == "Completed" && p.Progress == 100)
+            .Take(3)
             .ToList();
-
-        _currentPage = 1;
-    }
-
-    private static bool MatchesProjectTypeFilter(ProjectInfo project, string filterValue) => filterValue switch
-    {
-        "Customer" => project.Category == ProjectCategory.CustomerWork,
-        "AI Automation" => project.Category == ProjectCategory.AiAutomation,
-        "Side Project" => project.Category == ProjectCategory.SideProject,
-        _ => project.ProjectType == filterValue
-    };
-
-    /// <summary>
-    /// Handles page navigation from the Pagination component.
-    /// Scrolls to the projects section for smooth UX.
-    /// </summary>
-    private async Task HandlePageChanged(int page)
-    {
-        _currentPage = page;
-        await JS.InvokeVoidAsync("scrollToElementById", "highlighted-projects");
     }
 
     /// <summary>

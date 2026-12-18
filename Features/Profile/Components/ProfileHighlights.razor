@@ -1,50 +1,36 @@
-@* Profile Highlights Component - Displays key results, expertise, and resume download *@
+@* Profile Highlights: measurable results from enterprise work, one personal project labeled as such. *@
 
 <div class="bg-teal-cyan-aqua-50/40 rounded-2xl p-6 md:p-8">
-    <h3 class="text-2xl font-bold text-gray-800 mb-4">Key Results Delivered</h3>
-    <div class="w-12 h-1 bg-teal-cyan-aqua-600 rounded-full mb-6"></div>
+    <h3 class="text-2xl font-bold text-gray-800 mb-5">Results I can point to</h3>
 
-    <ul class="space-y-3">
-        <li class="flex items-start gap-3">
-            <i class="bi bi-check-circle-fill text-teal-cyan-aqua-600 text-lg mt-0.5 flex-shrink-0"></i>
-            <span class="text-gray-600 text-sm">Modernized WPBT Assessment Services for MDCPS by migrating from legacy ASP.NET Web Forms to .NET Core, accelerating assessment cycles by 50%.</span>
+    <ul class="divide-y divide-teal-cyan-aqua-100">
+        <li class="py-3 first:pt-0">
+            <p class="font-semibold text-gray-800">SAP master-data job: 12 hours to 10 seconds</p>
+            <p class="text-sm text-gray-700">ABAP and SSIS delta pipeline, about 98.6% faster.</p>
         </li>
-        <li class="flex items-start gap-3">
-            <i class="bi bi-check-circle-fill text-teal-cyan-aqua-600 text-lg mt-0.5 flex-shrink-0"></i>
-            <span class="text-gray-600 text-sm">Engineered delta-based SSIS ETL pipeline for SAP Maintenance Data, reducing job runtimes by 70%.</span>
+        <li class="py-3">
+            <p class="font-semibold text-gray-800">Web Forms to .NET Core on Azure: incidents down 80%</p>
+            <p class="text-sm text-gray-700">WPBT and WPBC migrated off legacy Web Forms.</p>
         </li>
-        <li class="flex items-start gap-3">
-            <i class="bi bi-check-circle-fill text-teal-cyan-aqua-600 text-lg mt-0.5 flex-shrink-0"></i>
-            <span class="text-gray-600 text-sm">Architected cloud-native ETL solution migrating SSIS pipelines to Azure with event-driven microservices.</span>
+        <li class="py-3">
+            <p class="font-semibold text-gray-800">Bugs down 90%, onboarding down 75%</p>
+            <p class="text-sm text-gray-700">xUnit and Moq test coverage, plus Swagger documentation.</p>
         </li>
-        <li class="flex items-start gap-3">
-            <i class="bi bi-check-circle-fill text-teal-cyan-aqua-600 text-lg mt-0.5 flex-shrink-0"></i>
-            <span class="text-gray-600 text-sm">Built production-ready microservices with Clean Architecture, JWT auth, CQRS, and RabbitMQ Pub/Sub.</span>
+        <li class="py-3">
+            <p class="font-semibold text-gray-800">300K+ student records synced by change detection</p>
+            <p class="text-sm text-gray-700">MERGE with SHA2_256 hashing instead of full reloads.</p>
         </li>
-        <li class="flex items-start gap-3">
-            <i class="bi bi-check-circle-fill text-teal-cyan-aqua-600 text-lg mt-0.5 flex-shrink-0"></i>
-            <span class="text-gray-600 text-sm">Developed AI-powered Smart Menu Optimizer increasing restaurant profit margins by 18% and reducing food waste by 22%.</span>
+        <li class="py-3">
+            <p class="font-semibold text-gray-800">Manual processing down 60% with Azure OpenAI</p>
+            <p class="text-sm text-gray-700">Azure OpenAI and Cognitive Services features in production.</p>
         </li>
-        <li class="flex items-start gap-3">
-            <i class="bi bi-check-circle-fill text-teal-cyan-aqua-600 text-lg mt-0.5 flex-shrink-0"></i>
-            <span class="text-gray-600 text-sm">Established CI/CD pipelines with GitHub Actions and Docker across multiple projects.</span>
+        <li class="py-3">
+            <p class="font-semibold text-gray-800">Release cycles down 40%</p>
+            <p class="text-sm text-gray-700">CI/CD in Azure DevOps and GitHub Actions.</p>
+        </li>
+        <li class="py-3 last:pb-0">
+            <p class="font-semibold text-gray-800">Smart Menu Optimizer: +18% margin, -22% food waste</p>
+            <p class="text-sm text-gray-700">Personal project, AI-driven menu analysis for restaurants.</p>
         </li>
     </ul>
-
-    <h3 class="text-xl font-bold text-gray-800 mt-8 mb-4">Core Expertise</h3>
-
-    <div class="flex flex-wrap gap-2">
-        <span class="px-3 py-1 bg-teal-cyan-aqua-50 text-teal-cyan-aqua-700 text-xs font-medium rounded-full">.NET / C#</span>
-        <span class="px-3 py-1 bg-teal-cyan-aqua-50 text-teal-cyan-aqua-700 text-xs font-medium rounded-full">Azure OpenAI / Cognitive Services</span>
-        <span class="px-3 py-1 bg-teal-cyan-aqua-50 text-teal-cyan-aqua-700 text-xs font-medium rounded-full">Web APIs / REST</span>
-        <span class="px-3 py-1 bg-teal-cyan-aqua-50 text-teal-cyan-aqua-700 text-xs font-medium rounded-full">Azure Cloud Services</span>
-        <span class="px-3 py-1 bg-teal-cyan-aqua-50 text-teal-cyan-aqua-700 text-xs font-medium rounded-full">DevOps / CI/CD</span>
-        <span class="px-3 py-1 bg-teal-cyan-aqua-50 text-teal-cyan-aqua-700 text-xs font-medium rounded-full">Blazor</span>
-        <span class="px-3 py-1 bg-teal-cyan-aqua-50 text-teal-cyan-aqua-700 text-xs font-medium rounded-full">T-SQL & Databases</span>
-        <span class="px-3 py-1 bg-teal-cyan-aqua-50 text-teal-cyan-aqua-700 text-xs font-medium rounded-full">ETL / Data Integration</span>
-        <span class="px-3 py-1 bg-teal-cyan-aqua-50 text-teal-cyan-aqua-700 text-xs font-medium rounded-full">SSIS Pipeline Engineering</span>
-        <span class="px-3 py-1 bg-teal-cyan-aqua-50 text-teal-cyan-aqua-700 text-xs font-medium rounded-full">Power BI & Reporting</span>
-        <span class="px-3 py-1 bg-teal-cyan-aqua-50 text-teal-cyan-aqua-700 text-xs font-medium rounded-full">Software Architecture</span>
-    </div>
-
 </div>

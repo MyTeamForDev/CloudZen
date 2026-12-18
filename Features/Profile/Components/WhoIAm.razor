@@ -1,8 +1,8 @@
 @page "/whoiam"
 
-<PageTitle>Who I Am — Dariem C. Macias | CloudZen Software Engineer & Consultant</PageTitle>
+<PageTitle>Dariem C. Macias — Senior Software Engineer | .NET, Azure, AI-Driven Development</PageTitle>
 <HeadContent>
-    <meta name="description" content="Meet Dariem C. Macias — Software Engineer and Consultant at CloudZen. Over seven years helping businesses replace outdated systems with modern, reliable solutions using AI and automation." />
+    <meta name="description" content="Dariem C. Macias — Senior Software Engineer with 10+ years in enterprise .NET and Azure. Modernizes legacy systems and ships AI-assisted products using a spec-driven method." />
     <link rel="canonical" href="https://www.cloud-zen.net/whoiam" />
 </HeadContent>
 
@@ -12,15 +12,23 @@
     <ProfileHeader AvatarUrl="/images/dariem-portrait.jpg"
                    AltText="Dariem C. Macias - CloudZen"
                    Name="Dariem C. Macias"
-                   Role="Software Engineer and Consultant"
-                   Pitch="I build the systems that help businesses run smoother, move faster, and stress less about tech."
-                   Summary="For over seven years, I've helped businesses replace slow, outdated systems with modern solutions that actually work. Lately, I've been helping teams use AI and automation to save time on repetitive tasks and make smarter decisions - without the complexity."
+                   Role="Senior Software Engineer"
+                   Pitch="I modernize enterprise .NET systems and ship AI-assisted products, spec first."
+                   Summary="Ten years of .NET and Azure, today at Miami-Dade County Public Schools. On my own time I build CloudZen, AI automation for small businesses, and GeoFixly, an AI-visibility SaaS."
                    FocusAreas="@FocusAreas"
+                   Availability="Miami, FL · Open to senior .NET and AI-driven roles"
+                   KeyResults="@HeroResults"
                    CtaHref="/contact"
-                   CtaLabel="Book a discovery call"
-                   LinkedInUrl="https://www.linkedin.com/in/dariemcmacias"
+                   CtaLabel="Get in touch"
+                   LinkedInUrl="https://www.linkedin.com/in/dariemcarlos/"
                    GitHubUrl="https://github.com/dariemcarlosdev?tab=repositories"
                    OnResumeDownload="DownloadResume" />
+
+    <ProfileAbout />
+
+    <ProfileExperience />
+
+    <ProfileSkills />
 
     <!-- Selected work -->
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
@@ -31,61 +39,27 @@
             </p>
         </div>
 
-        <div class="reveal">
-            <ProjectFilter OnFilterChange="HandleFilterChange" />
-        </div>
-
-        @if (FilteredProjects.Any())
-        {
-            <div class="flex flex-col gap-6 md:gap-8">
-                @{ var projIdx = 0; }
-                @foreach (var project in PagedProjects)
-                {
-                    <div class="reveal reveal-delay-@((projIdx % 5) + 1)">
-                        <ProjectCard Project="@project" />
-                    </div>
-                    projIdx++;
-                }
-            </div>
-
-            <Pagination TotalItems="FilteredProjects.Count"
-                        PageSize="@PageSize"
-                        CurrentPage="@_currentPage"
-                        OnPageChanged="HandlePageChanged" />
-        }
-        else
-        {
-            <div class="text-center py-12">
-                <i class="bi bi-inbox text-6xl text-gray-300 mb-4" aria-hidden="true"></i>
-                <p class="text-gray-700 text-lg">No projects match the selected filters.</p>
-                <p class="text-gray-600 text-sm mt-2">Try adjusting or clearing your filters.</p>
-            </div>
-        }
-    </div>
-
-    <!-- Process -->
-    <SDLCProcess />
-
-    <!-- Results and approach -->
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-        <h2 class="sr-only">Results and approach</h2>
-        <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-start">
-            <div class="reveal-left">
-                <ProfileApproach />
-            </div>
-            <div class="reveal-right">
-                <ProfileHighlights />
-            </div>
+        <div class="flex flex-col gap-6 md:gap-8">
+            @{ var projIdx = 0; }
+            @foreach (var project in FeaturedProjects)
+            {
+                <div class="reveal reveal-delay-@((projIdx % 5) + 1)">
+                    <ProjectCard Project="@project" />
+                </div>
+                projIdx++;
+            }
         </div>
     </div>
+
+    <ProfileServices />
 
     <!-- Close -->
     <div class="bg-teal-cyan-aqua-900 text-white text-center py-12 md:py-16">
         <div class="max-w-3xl mx-auto px-4 sm:px-6">
-            <h2 class="reveal text-2xl md:text-3xl font-bold mb-4 text-balance">Have a system that slows your business down?</h2>
-            <p class="reveal text-teal-cyan-aqua-100 mb-8 text-pretty">Tell me what isn't working. I'll tell you what I'd fix first.</p>
+            <h2 class="reveal text-2xl md:text-3xl font-bold mb-4 text-balance">Hiring for a senior .NET or AI-driven role?</h2>
+            <p class="reveal text-teal-cyan-aqua-100 mb-8 text-pretty">Send me the role and I'll tell you how I'd approach it.</p>
             <a href="/contact" class="reveal btn-cta inline-block px-8 py-3 bg-orange-400 text-teal-cyan-aqua-900 font-semibold rounded-full hover:bg-orange-500 transition-colors duration-200">
-                Book a discovery call →
+                Get in touch →
             </a>
         </div>
     </div>
