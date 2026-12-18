@@ -24,6 +24,8 @@ public sealed partial class ProfileHeader
     [Parameter] public string CtaLabel { get; set; } = "Book a discovery call";
     [Parameter] public IReadOnlyList<HeroSignal> Signals { get; set; } = Array.Empty<HeroSignal>();
     [Parameter] public string Availability { get; set; } = string.Empty;
+    [Parameter] public string JumpLabel { get; set; } = string.Empty;
+    [Parameter] public string? JumpTarget { get; set; }
     [Parameter] public IReadOnlyList<KeyResult> KeyResults { get; set; } = Array.Empty<KeyResult>();
     [Parameter] public string? LinkedInUrl { get; set; }
     [Parameter] public string? GitHubUrl { get; set; }

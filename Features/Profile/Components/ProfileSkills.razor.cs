@@ -50,7 +50,7 @@ public sealed partial class ProfileSkills
     private static readonly SkillGroup[] Groups =
     [
         new("AI-Driven Development",
-            ["Claude Code", "Agent and subagent workflows", "MCP servers", "Prompt and context engineering", "Azure OpenAI", "Cognitive Services"]),
+            ["Claude Code", "Agent and subagent workflows", "MCP servers", "Prompt and context engineering", "Azure OpenAI (prototype)", "Cognitive Services (prototype)"]),
         new("Backend and APIs",
             ["C#", ".NET 10", "ASP.NET Core", "Minimal APIs", "EF Core", "REST", "CQRS", "Clean Architecture", "JWT and SSO", "RabbitMQ", "Event-driven pub/sub"]),
         new("Azure and cloud",

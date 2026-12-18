@@ -27,6 +27,13 @@ public sealed partial class Header : ComponentBase, IDisposable
         NavigationManager.LocationChanged -= HandleLocationChanged;
     }
 
+    // "Hire me" jumps to a section that only exists on /whoiam.
+    private bool IsWhoIAmPage =>
+        string.Equals(
+            NavigationManager.ToBaseRelativePath(NavigationManager.Uri).Split('?', '#')[0].TrimEnd('/'),
+            "whoiam",
+            StringComparison.OrdinalIgnoreCase);
+
     private void SetActive(string section) => _activeSection = section;
 
     private void ToggleMobileMenu() => _isMobileMenuOpen = !_isMobileMenuOpen;

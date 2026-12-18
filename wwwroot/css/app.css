@@ -1,6 +1,15 @@
 html, body {
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+/* html keeps hidden (propagates to the viewport). body uses clip so it does
+   not become a scroll container, which would break position: sticky. */
+html {
     overflow-x: hidden;
+}
+
+body {
+    overflow-x: clip;
 }
 
 /* Spinner shown inside #app while Blazor WASM boots.
