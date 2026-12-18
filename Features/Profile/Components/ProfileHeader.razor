@@ -22,7 +22,19 @@
 
                 @if (!string.IsNullOrWhiteSpace(Availability))
                 {
-                    <p class="mt-4 text-sm font-semibold text-teal-cyan-aqua-700">@Availability</p>
+                    <p class="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm font-semibold text-teal-cyan-aqua-700 md:justify-start">
+                        <span>@Availability</span>
+                        @if (!string.IsNullOrWhiteSpace(JumpTarget))
+                        {
+                            <a href="#@JumpTarget" data-scroll-to="@JumpTarget"
+                               class="jump-link inline-flex items-center gap-1 underline underline-offset-4 hover:text-teal-cyan-aqua-900">
+                                @JumpLabel
+                                <svg class="jump-arrow h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M10 4v12M5 11l5 5 5-5" />
+                                </svg>
+                            </a>
+                        }
+                    </p>
                 }
 
                 @if (KeyResults.Count > 0)
