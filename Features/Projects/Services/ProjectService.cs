@@ -152,6 +152,185 @@ public class ProjectService : IProjectService
                 Category = ProjectCategory.SideProject,
                 Added = new DateOnly(2026, 12, 18)
             },
+            new ProjectInfo
+            {
+                Name = "RentLens — Renew vs Move Lease Simulator",
+                Status = "In Progress",
+                Description = "Mobile-first simulator that helps a household decide whether to renew a lease or move. It computes move-in cash, real net monthly gain, break-even month, and a Yes / Marginal / No verdict, with a cumulative-cost chart. Spanish by default, English available. Single-household tool: one shared state, gated by Basic auth. Multi-user OAuth, rate limiting, and configurable lease terms are still on the roadmap.",
+                TechStack = new[] { "Next.js 16 (App Router)", "React 19", "TypeScript (strict)", "Tailwind CSS 4", "Drizzle ORM", "Neon Postgres", "Chart.js", "Zod", "Vitest", "PWA" },
+                Progress = 80,
+                Results = new List<string>
+                {
+                    "Break-even and net-gain math covered by a Vitest suite (12 test files).",
+                    "Spec-driven build: 5 written specs, 43 commits over 3 days.",
+                    "Guided onboarding tour and bilingual ES/EN interface.",
+                    "Basic-auth gate with same-origin check protecting the single shared state."
+                },
+                Participants = new[]
+                {
+                    new ProjectParticipant { Name = "Dariem C. Macias", ImageUrl = "/images/dariem-avatar.png" },
+                },
+                Role = "Full-Stack Developer",
+                Challenges = new List<string>
+                {
+                    "Modeling real net gain (not just rent delta) so the verdict is honest.",
+                    "Keeping a mobile-first flow fast while recalculating a live cost chart.",
+                    "Protecting a no-account tool until proper multi-user auth exists."
+                },
+                GithubUrl = "https://github.com/dariemcarlosdev/RentLens",
+                ProjectType = "Side Project",
+                Category = ProjectCategory.SideProject,
+                Added = new DateOnly(2026, 12, 18)
+            },
+            new ProjectInfo
+            {
+                Name = "BarberFlow — Barbershop Booking & Growth SaaS",
+                Status = "In Progress",
+                Description = "SaaS for barbershops: client booking with owner approval, dashboard, CRM, in-app and email notifications, no-show tracking, a review engine with Claude-based analysis, and a tier-locked marketing toolkit (Starter / Pro / Premium). Some surfaces (landing, gallery, pricing, automation showcase, Rewards, AI Coach) still run on mock data, and it targets a single shop for now. Source code is private.",
+                TechStack = new[] { ".NET 10 Minimal API", "EF Core", "PostgreSQL (Neon)", "JWT Bearer", "BCrypt", "React 18", "Vite", "Framer Motion", "Resend", "Claude API", "Docker", "Render", "Vercel" },
+                Progress = 70,
+                Results = new List<string>
+                {
+                    "Frontend deployed on Vercel; API containerized for Render.",
+                    "25 architecture decision records and 34 specs document the build.",
+                    "282 commits between June and October 2026.",
+                    "Tier-based feature locking across the marketing toolkit."
+                },
+                Participants = new[]
+                {
+                    new ProjectParticipant { Name = "Dariem C. Macias", ImageUrl = "/images/dariem-avatar.png" },
+                },
+                Role = "Full-Stack Developer",
+                Challenges = new List<string>
+                {
+                    "Owner-approval booking flow with notifications and no-show tracking.",
+                    "Gating features by subscription tier without duplicating UI.",
+                    "Turning free-text reviews into actionable insight with an LLM."
+                },
+                LiveUrl = "https://barberflow-chi-eight.vercel.app",
+                ProjectType = "Side Project",
+                Category = ProjectCategory.SideProject,
+                Added = new DateOnly(2026, 10, 27)
+            },
+            new ProjectInfo
+            {
+                Name = "NexTruzt — Payment-Hold Platform with Stripe",
+                Status = "In Progress",
+                Description = "Payment platform that holds funds and releases them on confirmation, built on Stripe manual capture (not a traditional escrow service). Includes disputes, webhooks, idempotent payment calls, and an event-driven domain. A Web3 / Ethereum bridge is only planned, and the model needs fintech-attorney review before any production use. Not deployed; no real money handled.",
+                TechStack = new[] { ".NET 10", "Blazor Server", "MediatR (CQRS)", "FluentValidation", "EF Core", "PostgreSQL", "ASP.NET Identity", "Stripe.net", "xUnit", "Docker" },
+                Progress = 60,
+                Results = new List<string>
+                {
+                    "CQRS with Strategy-based payment providers and domain events.",
+                    "Idempotency keys on payment operations to make retries safe.",
+                    "Unit and integration test suites (README reports 132 passing).",
+                    "Bilingual UI (en-US, es-MX); 36 commits between April and August 2026."
+                },
+                Participants = new[]
+                {
+                    new ProjectParticipant { Name = "Dariem C. Macias", ImageUrl = "/images/dariem-avatar.png" },
+                },
+                Role = "Solution Architect",
+                Challenges = new List<string>
+                {
+                    "Modeling hold / release / dispute states as explicit transitions.",
+                    "Handling Stripe webhooks safely and idempotently.",
+                    "Keeping the payment provider swappable behind a strategy interface."
+                },
+                GithubUrl = "https://github.com/dariemcarlosdev/EscrowApp",
+                ProjectType = "Side Project",
+                Category = ProjectCategory.SideProject,
+                Added = new DateOnly(2026, 8, 1)
+            },
+            new ProjectInfo
+            {
+                Name = "SDD Framework — Specification-Driven Development Kit",
+                Status = "In Progress",
+                Description = "Framework for specification-driven development with AI assistants: four markdown documents plus a zero-dependency Node CLI that bootstraps a project's CLAUDE.md (universal principles first, project-specific sections after). Validated by a manual test plan; the final npx-from-GitHub step is still open, and its effect on AI output quality is a claim, not a measurement. Source-available, repository private.",
+                TechStack = new[] { "Node.js (ESM)", "Markdown", "CLI scaffolding", "Spec-Driven Development", "CLAUDE.md conventions" },
+                Progress = 80,
+                Results = new List<string>
+                {
+                    "Bootstrap CLI generates stack-aware CLAUDE.md for Node.js and .NET projects.",
+                    "Re-runs back up the existing file and keep universal sections byte-identical.",
+                    "Four of five manual test-plan phases completed.",
+                    "Framework v1.5 across 16 commits in two days."
+                },
+                Participants = new[]
+                {
+                    new ProjectParticipant { Name = "Dariem C. Macias", ImageUrl = "/images/dariem-avatar.png" },
+                },
+                Role = "Author",
+                Challenges = new List<string>
+                {
+                    "Separating universal principles from project-specific rules.",
+                    "Making re-runs safe so user edits are never lost.",
+                    "Shipping a CLI with zero runtime dependencies."
+                },
+                ProjectType = "Side Project",
+                Category = ProjectCategory.SideProject,
+                Added = new DateOnly(2026, 7, 22)
+            },
+            new ProjectInfo
+            {
+                Name = "NexSynapse — Portable AI Infrastructure",
+                Status = "In Progress",
+                Description = "Portable AI working environment made of plain-text files: 54 skills, 3 agents, 8 workflows, and 15 tool extensions usable across Claude, Gemini, Copilot, and Codex. Adds a four-layer memory architecture built on the third-party MemPalace project, plus a Python CLI to install and package it. Beta; benchmark figures are self-reported. Not a git repository, so no public link.",
+                TechStack = new[] { "Python 3.11+", "Typer", "Rich", "Jinja2", "PowerShell", "pytest", "MemPalace", "Markdown skills", "Claude / Gemini / Copilot / Codex" },
+                Progress = 85,
+                Results = new List<string>
+                {
+                    "Python CLI packaged as wheel and sdist (v1.0.0), infrastructure at v1.6.0.",
+                    "Manifest schema v2 and a DPAPI-based secret vault script on Windows.",
+                    "About 280 pytest test functions across 13 test files.",
+                    "Six tagged releases between April and July 2026."
+                },
+                Participants = new[]
+                {
+                    new ProjectParticipant { Name = "Dariem C. Macias", ImageUrl = "/images/dariem-avatar.png" },
+                },
+                Role = "Author",
+                Challenges = new List<string>
+                {
+                    "Keeping one skill set portable across four AI tools.",
+                    "Layering memory so context stays small but recall stays useful.",
+                    "Storing secrets safely in a file-based setup."
+                },
+                ProjectType = "Side Project",
+                Category = ProjectCategory.SideProject,
+                Added = new DateOnly(2026, 7, 22)
+            },
+            new ProjectInfo
+            {
+                Name = "Gallery Manager — Art Inventory & Exhibit Revenue POC",
+                Status = "Completed",
+                Description = "Proof of concept for managing a gallery: artworks (price, medium, Available / On Loan / Sold), timed exhibits, and exhibit revenue computed by a PostgreSQL function called through EF Core raw SQL. API uses versioning, RFC 7807 errors, idempotent POSTs, rate limiting, and output caching. The API runs on Render's free tier, so the first request may be slow. No backend automated tests.",
+                TechStack = new[] { "ASP.NET Core Minimal API (.NET 8)", "EF Core", "PostgreSQL (Neon)", "FluentValidation", "Asp.Versioning", "Angular 19", "TypeScript", "Docker", "GitHub Actions", "Vercel", "Render" },
+                Progress = 100,
+                Results = new List<string>
+                {
+                    "Idempotent creates through an Idempotency-Key header.",
+                    "Versioned /api/v1 with RFC 7807 problem details.",
+                    "Pagination, sorting, and filtering with rate limit and 30-second output cache.",
+                    "Frontend on Vercel, API on Render, CI via GitHub Actions; 57 commits in two weeks."
+                },
+                Participants = new[]
+                {
+                    new ProjectParticipant { Name = "Dariem C. Macias", ImageUrl = "/images/dariem-avatar.png" },
+                },
+                Role = "Full-Stack Developer",
+                Challenges = new List<string>
+                {
+                    "Computing revenue in the database while staying inside EF Core.",
+                    "Making POSTs safe to retry without duplicate records.",
+                    "Running a free-tier API with cold starts."
+                },
+                GithubUrl = "https://github.com/dariemcarlosdev/gallery-manager",
+                LiveUrl = "https://gallery-manager-henna.vercel.app",
+                ProjectType = "Side Project",
+                Category = ProjectCategory.SideProject,
+                Added = new DateOnly(2026, 7, 20)
+            },
                //      new ProjectInfo
    //      {
 			// Name = "AI-Powered Document Processing System for Financial Services",
