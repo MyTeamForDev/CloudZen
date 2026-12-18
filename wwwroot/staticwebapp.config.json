@@ -2,7 +2,8 @@
   "routes": [
     { "route": "/whoiam", "rewrite": "/whoiam.html" },
     { "route": "/blog", "rewrite": "/blog-og/blog.html" },
-    { "route": "/blog/modernize-legacy-dotnet-without-rewrite", "rewrite": "/blog-og/modernize-legacy-dotnet-without-rewrite.html" }
+    { "route": "/blog/modernize-legacy-dotnet-without-rewrite", "rewrite": "/blog-og/modernize-legacy-dotnet-without-rewrite.html" },
+    { "route": "/blog/blazor-wasm-vs-server-small-business", "rewrite": "/blog-og/blazor-wasm-vs-server-small-business.html" }
   ],
   "navigationFallback": {
     "rewrite": "/index.html",
