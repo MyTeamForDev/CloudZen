@@ -116,7 +116,8 @@ public class ProjectService : IProjectService
                 LiveUrl = "https://geofixly.com/",
                 ProjectType = "Side Project",
                 Category = ProjectCategory.SideProject,
-                Added = new DateOnly(2026, 12, 18)
+                Added = new DateOnly(2026, 12, 18),
+                Featured = true
             },
             new ProjectInfo
             {
@@ -181,7 +182,8 @@ public class ProjectService : IProjectService
                 LiveUrl = "https://rentlens-eight.vercel.app/",
                 ProjectType = "Side Project",
                 Category = ProjectCategory.SideProject,
-                Added = new DateOnly(2026, 12, 18)
+                Added = new DateOnly(2026, 12, 18),
+                Featured = true
             },
             new ProjectInfo
             {
@@ -211,7 +213,8 @@ public class ProjectService : IProjectService
                 LiveUrl = "https://barberflow-chi-eight.vercel.app",
                 ProjectType = "Side Project",
                 Category = ProjectCategory.SideProject,
-                Added = new DateOnly(2026, 10, 27)
+                Added = new DateOnly(2026, 10, 27),
+                Featured = true
             },
             new ProjectInfo
             {

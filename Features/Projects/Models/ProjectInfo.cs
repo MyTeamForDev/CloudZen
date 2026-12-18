@@ -76,6 +76,11 @@ public class ProjectInfo
     public DateOnly Added { get; set; }
 
     /// <summary>
+    /// Shown in the "Selected work" section of /whoiam. Independent of Status.
+    /// </summary>
+    public bool Featured { get; set; }
+
+    /// <summary>
     /// AI-automation-specific metadata. Populated only for <see cref="ProjectCategory.AiAutomation"/> projects.
     /// </summary>
     public AiAutomationDetails? AutomationDetails { get; set; }
