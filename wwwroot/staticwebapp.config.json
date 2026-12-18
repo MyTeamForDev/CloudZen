@@ -1,7 +1,6 @@
 {
   "routes": [
-    { "route": "/whoiam", "rewrite": "/whoiam.html" },
-    { "route": "/whoiam/", "rewrite": "/whoiam.html" }
+    { "route": "/whoiam", "rewrite": "/whoiam.html" }
   ],
   "navigationFallback": {
     "rewrite": "/index.html",
