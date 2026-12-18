@@ -9,7 +9,7 @@ namespace CloudZen.Features.Projects.Services;
 public class ProjectService : IProjectService
 {
     /// <summary>
-    /// Retrieves all projects in the portfolio, sorted by status (Completed, In Progress, Planning).
+    /// Retrieves all projects in the portfolio, newest <c>Added</c> first, then by status (Completed, In Progress, Planning).
     /// </summary>
     /// <returns>A list of ProjectInfo objects representing the portfolio.</returns>
     public List<ProjectInfo> GetAllProjects()
@@ -18,7 +18,10 @@ public class ProjectService : IProjectService
         
         // Sort by status order
         var statusOrder = new List<string> { "Completed", "In Progress", "Planning" };
-        return projects.OrderBy(p => statusOrder.IndexOf(p.Status)).ToList();
+        return projects
+            .OrderByDescending(p => p.Added)
+            .ThenBy(p => statusOrder.IndexOf(p.Status))
+            .ToList();
     }
 
     /// <summary>
@@ -45,13 +48,14 @@ public class ProjectService : IProjectService
     /// Retrieves projects filtered by <see cref="ProjectCategory"/>.
     /// </summary>
     /// <param name="category">The category to filter by.</param>
-    /// <returns>A list of projects in the specified category, sorted by status.</returns>
+    /// <returns>A list of projects in the specified category, newest <c>Added</c> first, then by status.</returns>
     public List<ProjectInfo> GetProjectsByCategory(ProjectCategory category)
     {
         var statusOrder = new List<string> { "Completed", "In Progress", "Planning" };
         return GetProjectsData()
             .Where(p => p.Category == category)
-            .OrderBy(p => statusOrder.IndexOf(p.Status))
+            .OrderByDescending(p => p.Added)
+            .ThenBy(p => statusOrder.IndexOf(p.Status))
             .ToList();
     }
 
@@ -79,6 +83,41 @@ public class ProjectService : IProjectService
     {
         return new List<ProjectInfo>
         {
+            new ProjectInfo
+            {
+                Name = "GeoFixly — AI Search (GEO) Optimization Platform",
+                Status = "In Progress",
+                Description = "SaaS that audits a website for readiness to be cited by AI search engines (ChatGPT, Perplexity, Google AI Overviews, Claude) and returns a prioritized, copy-ready fix list. A .NET 10 API runs structural GEO scoring and LLM citation analysis in parallel, then synthesizes one structured recommendation. A Next.js client guides users through diagnose, fix, and verify. Live in production with customer accounts, plans, and Stripe billing.",
+                TechStack = new[] { ".NET 10", "C# 13", "ASP.NET Core Minimal APIs", "EF Core 10", "PostgreSQL (Neon)", "Anthropic API", "Stripe Checkout & Connect", "Polly / Http.Resilience", "Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Vercel", "Render", "Docker", "GitHub Actions", "xUnit", "Vitest" },
+                Progress = 80,
+                Results = new List<string>
+                {
+                    "Live in production at geofixly.com with a Render-hosted .NET API and a Vercel-hosted Next.js client.",
+                    "Parallel analysis pipeline (Task.WhenAll) that degrades gracefully instead of failing when the LLM times out or returns invalid JSON.",
+                    "Unified authorization: customer login with plan-based abilities, staff roles, and hashed admin keys, covered by route-table regression tests.",
+                    "1,038 automated tests in the API, plus a Vitest suite and a CI review and docs-sync agent in the frontend.",
+                    "Specification-driven delivery: 10 ADRs, per-feature specs, and 19 documented and resolved production issues.",
+                    "Admin tooling: request tracing, LLM token-usage ledger with margin view, and plan and limit management."
+                },
+                Participants = new[]
+                {
+                    new ProjectParticipant { Name = "Dariem C. Macias", ImageUrl = "/images/dariem-avatar.png" },
+                },
+                Role = "Founder / Solution Architect",
+                Challenges = new List<string>
+                {
+                    "Keeping the audit reliable when a paid LLM call is slow, truncated, or malformed.",
+                    "Designing one authorization model for customers, plan abilities, and staff roles.",
+                    "Stripe Checkout, webhooks, and Connect affiliate payouts with idempotent handling.",
+                    "Resolving the real visitor IP behind Vercel and Render for rate limiting.",
+                    "Cold starts on a low-cost hosting tier, mitigated with keep-warm monitoring.",
+                    "Keeping API contracts and frontend docs in sync across two repositories."
+                },
+                LiveUrl = "https://geofixly.com/",
+                ProjectType = "Side Project",
+                Category = ProjectCategory.SideProject,
+                Added = new DateOnly(2026, 12, 18)
+            },
                //      new ProjectInfo
    //      {
 			// Name = "AI-Powered Document Processing System for Financial Services",
