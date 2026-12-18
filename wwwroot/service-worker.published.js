@@ -23,7 +23,10 @@ const offlineAssetsExclude = [
     // The former is necessary to ensure that updates to the service worker are properly detected and applied.
     // The latter is necessary to ensure that changes to routing rules are properly detected and applied.
     /^service-worker\.js$/,
-    /^staticwebapp\.config\.json$/];
+    /^staticwebapp\.config\.json$/,
+    // Blog catalog and posts must always come from the network: a cached index.json would pin an
+    // old catalog while the Markdown bodies are fetched fresh.
+    /^blog-content\//];
 
 // Replace with your base path if you are hosting on a subfolder. Ensure there is a trailing '/'.
 const base = "/";

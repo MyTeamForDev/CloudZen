@@ -1,0 +1,67 @@
+@page "/blog"
+
+<PageTitle>Blog — Dariem C. Macias</PageTitle>
+<HeadContent>
+    <meta name="description" content="Practical notes on .NET, Azure, AI automation and modernizing legacy systems, from real client work." />
+    <link rel="canonical" href="https://www.cloud-zen.net/blog" />
+    <meta property="og:title" content="Blog — Dariem C. Macias" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.cloud-zen.net/blog" />
+</HeadContent>
+
+<section class="bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
+        <div class="mb-10 max-w-2xl">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-800">Notes from the build</h1>
+            <p class="mt-3 text-gray-700 text-pretty">.NET, Azure, applied AI and modernizing legacy systems, written from real project work.</p>
+        </div>
+
+        @if (_loading)
+        {
+            <p class="py-12 text-gray-700" role="status">Loading posts…</p>
+        }
+        else if (_failed)
+        {
+            <div class="py-12" role="alert">
+                <p class="text-lg text-gray-800">Posts could not be loaded.</p>
+                <button type="button" class="mt-3 min-h-[44px] font-semibold text-teal-cyan-aqua-700 underline underline-offset-4" @onclick="LoadAsync">Try again</button>
+            </div>
+        }
+        else if (_posts.Count == 0)
+        {
+            <p class="py-12 text-gray-700">First posts are on the way.</p>
+        }
+        else
+        {
+            @if (_featured is not null && _selectedTag is null && _currentPage == 1)
+            {
+                <a href="/blog/@_featured.Slug" class="group mb-10 block rounded-2xl border border-teal-cyan-aqua-200 bg-teal-cyan-aqua-50/40 p-7 md:p-10 transition-[border-color,box-shadow] duration-300 hover:border-teal-cyan-aqua-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-cyan-aqua-500">
+                    <h2 class="max-w-3xl text-2xl md:text-3xl font-bold leading-tight tracking-tight text-gray-900 group-hover:text-teal-cyan-aqua-800">@_featured.Title</h2>
+                    <p class="mt-3 max-w-2xl text-gray-700 text-pretty">@_featured.Excerpt</p>
+                    <p class="mt-5 text-sm text-gray-600">@_featured.PublishedUtc.ToString("MMM d, yyyy") <span aria-hidden="true">·</span> @_featured.ReadingMinutes min read <span aria-hidden="true">·</span> <span class="font-medium text-teal-cyan-aqua-800">Latest</span></p>
+                </a>
+            }
+
+            @if (_allTags.Count > 0)
+            {
+                <div class="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filter by tag">
+                    <button type="button" class="@ChipClass(null)" aria-pressed="@(_selectedTag is null)" @onclick="() => SelectTag(null)">All</button>
+                    @foreach (string tag in _allTags)
+                    {
+                        string current = tag;
+                        <button type="button" class="@ChipClass(current)" aria-pressed="@(_selectedTag == current)" @onclick="() => SelectTag(current)">@TagLabel.For(current)</button>
+                    }
+                </div>
+            }
+
+            <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                @foreach (BlogPost post in PagedPosts)
+                {
+                    <PostCard Post="post" @key="post.Slug" />
+                }
+            </div>
+
+            <Pagination TotalItems="FilteredPosts.Count" ItemLabel="post" PageSize="PageSize" CurrentPage="_currentPage" OnPageChanged="p => _currentPage = p" />
+        }
+    </div>
+</section>
