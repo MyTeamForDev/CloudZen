@@ -386,5 +386,5 @@ MigrationBackup/
 .playwright-mcp/
 
 # Local-only: docs/ and Rules.md are never committed (user rule 2026-12-18)
-docs/
+/docs/
 Rules.md

@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Net;
 using System.Net.Http.Json;
 using CloudZen.Features.Blog.Models;
 using Markdig;
@@ -26,7 +27,24 @@ public sealed class BlogService(HttpClient http, ILogger<BlogService> logger) : 
     private static Task<IReadOnlyList<BlogPost>>? _cache;
 
     public Task<IReadOnlyList<BlogPost>> GetPostsAsync(CancellationToken cancellationToken = default)
-        => _cache ??= LoadAsync(cancellationToken);
+    {
+        Task<IReadOnlyList<BlogPost>>? load = _cache;
+        if (load is null)
+        {
+            // The shared load is not tied to one caller's token; each caller waits with its own.
+            load = LoadAsync();
+            _cache = load;
+            // Never keep a failed or canceled load (transient network error, HttpClient timeout):
+            // evict it, comparing identity so a newer load is not removed.
+            _ = load.ContinueWith(
+                t => Interlocked.CompareExchange(ref _cache, null, t),
+                CancellationToken.None,
+                TaskContinuationOptions.NotOnRanToCompletion,
+                TaskScheduler.Default);
+        }
+
+        return load.WaitAsync(cancellationToken);
+    }
 
     public async Task<BlogPost?> GetPostAsync(string slug, CancellationToken cancellationToken = default)
     {
@@ -34,12 +52,12 @@ public sealed class BlogService(HttpClient http, ILogger<BlogService> logger) : 
         return posts.FirstOrDefault(p => string.Equals(p.Slug, slug, StringComparison.OrdinalIgnoreCase));
     }
 
-    private async Task<IReadOnlyList<BlogPost>> LoadAsync(CancellationToken cancellationToken)
+    private async Task<IReadOnlyList<BlogPost>> LoadAsync()
     {
         try
         {
-            string[] files = await http.GetFromJsonAsync<string[]>($"{ContentRoot}index.json", cancellationToken) ?? [];
-            BlogPost?[] parsed = await Task.WhenAll(files.Select(f => LoadPostAsync(f, cancellationToken)));
+            string[] files = await http.GetFromJsonAsync<string[]>($"{ContentRoot}index.json") ?? [];
+            BlogPost?[] parsed = await Task.WhenAll(files.Select(LoadPostAsync));
             return parsed
                 .OfType<BlogPost>()
                 .OrderByDescending(p => p.PublishedUtc)
@@ -47,23 +65,24 @@ public sealed class BlogService(HttpClient http, ILogger<BlogService> logger) : 
         }
         catch (Exception ex) when (ex is HttpRequestException or System.Text.Json.JsonException)
         {
-            // Don't cache a failure: let the next visit retry.
-            _cache = null;
+            // Eviction from the cache happens in GetPostsAsync; the next visit retries.
             logger.LogError(ex, "Blog index could not be loaded");
             throw;
         }
     }
 
-    private async Task<BlogPost?> LoadPostAsync(string fileName, CancellationToken cancellationToken)
+    private async Task<BlogPost?> LoadPostAsync(string fileName)
     {
         try
         {
-            string raw = await http.GetStringAsync($"{ContentRoot}{fileName}", cancellationToken);
+            string raw = await http.GetStringAsync($"{ContentRoot}{fileName}");
             return Parse(Path.GetFileNameWithoutExtension(fileName), raw);
         }
-        catch (HttpRequestException ex)
+        catch (HttpRequestException ex) when (ex.StatusCode == HttpStatusCode.NotFound)
         {
-            logger.LogWarning(ex, "Blog post {File} skipped", fileName);
+            // Permanent: listed in index.json but missing. Skip it. Transient failures propagate
+            // so the incomplete list is not cached.
+            logger.LogWarning(ex, "Blog post {File} not found, skipped", fileName);
             return null;
         }
     }

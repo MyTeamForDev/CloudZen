@@ -33,6 +33,10 @@ public partial class Pagination
     [Parameter]
     public int MaxVisiblePages { get; set; } = 5;
 
+    /// <summary>Singular noun shown in the "N items total" footer.</summary>
+    [Parameter]
+    public string ItemLabel { get; set; } = "project";
+
     /// <summary>Fires when the user selects a different page.</summary>
     [Parameter, EditorRequired]
     public EventCallback<int> OnPageChanged { get; set; }

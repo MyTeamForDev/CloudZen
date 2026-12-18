@@ -40,7 +40,7 @@ public sealed partial class BlogIndex
             _featured = _posts.FirstOrDefault();
             _allTags = _posts.SelectMany(p => p.Tags).Distinct(StringComparer.OrdinalIgnoreCase).Order().ToList();
         }
-        catch (Exception ex) when (ex is HttpRequestException or System.Text.Json.JsonException)
+        catch (Exception ex) when (ex is HttpRequestException or System.Text.Json.JsonException or OperationCanceledException)
         {
             _failed = true;
         }
