@@ -1,0 +1,12 @@
+<a href="/blog/@Post.Slug" class="group flex h-full flex-col rounded-2xl border border-gray-200/80 bg-white p-6 transition-[border-color,box-shadow] duration-300 hover:border-teal-cyan-aqua-300 hover:shadow-[0_10px_30px_-15px_rgba(64,103,107,0.18)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-cyan-aqua-500">
+    <h3 class="text-xl font-bold leading-snug tracking-tight text-gray-900 text-balance group-hover:text-teal-cyan-aqua-800">@Post.Title</h3>
+    <p class="mt-3 flex-1 text-gray-700 text-pretty">@Post.Excerpt</p>
+    <p class="mt-5 text-sm text-gray-600">
+        <time datetime="@Post.PublishedUtc.ToString("yyyy-MM-dd")">@Post.PublishedUtc.ToString("MMM d, yyyy")</time>
+        <span aria-hidden="true"> · </span>@Post.ReadingMinutes min read
+        @if (!string.IsNullOrEmpty(Post.Pillar))
+        {
+            <span aria-hidden="true"> · </span><span class="font-medium text-teal-cyan-aqua-800">@Post.Pillar</span>
+        }
+    </p>
+</a>

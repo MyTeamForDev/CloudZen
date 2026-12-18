@@ -8,6 +8,7 @@ using CloudZen.Features.Contact;
 using CloudZen.Features.Contact.Services;
 using CloudZen.Features.Chat;
 using CloudZen.Features.Chat.Services;
+using CloudZen.Features.Blog.Services;
 using CloudZen.Features.Landing.Services;
 using CloudZen.Features.Profile.Services;
 using CloudZen.Features.Projects.Services;
@@ -126,6 +127,10 @@ builder.Services.AddHttpClient<IChatbotService, ChatbotService>(client =>
 
 // Register ProjectService for managing portfolio projects
 builder.Services.AddScoped<IProjectService, ProjectService>();
+
+// Register BlogService (Markdown posts served from /blog-content/)
+builder.Services.AddHttpClient<IBlogService, BlogService>(client =>
+    client.BaseAddress = new Uri(builder.HostEnvironment.BaseAddress));
 
 // Register ServiceOfferingsService for managing professional service offerings
 builder.Services.AddScoped<IServiceOfferingsService, ServiceOfferingsService>();

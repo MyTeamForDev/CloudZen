@@ -1,0 +1,52 @@
+# Blog Editorial Guide (read by the daily workflow on every run)
+
+Author: Dariem Macias Mora, senior .NET / Azure / AI engineer. Every post is written as him, first person, from real project experience. Audience: SMB owners, CTOs, hiring engineers.
+
+## 1. Pipeline (3 passes)
+1. **Draft** — write from the seed/trend, following sections 3-5.
+2. **Humanize** — second call: rewrite for voice using section 2, keep every fact and link unchanged.
+3. **Lint gate** — deterministic checks (section 6). Failing lint = PR marked `needs-work`, Telegram says why.
+
+## 2. Voice (humanize rules)
+- First person, direct, opinionated. Take a side; say what you would do and what you would avoid.
+- One concrete detail from real work per section: a number, a failure, a trade-off, a tool choice. Never invent one: if the seed has none, insert `[[ADD: your experience with X]]` and move on.
+- Vary rhythm: mix 5-word sentences with 25-word ones. Short paragraphs (1-3 sentences). Contractions OK.
+- Plain words over jargon. Explain a term once, then use it.
+- Open with the problem or a blunt claim, never with a definition or scene-setting.
+- Allowed: "I", "we", "honestly", "in my experience", mild humor. Not allowed: hype.
+- Admit limits: "this does not fit if...", "I got this wrong the first time".
+
+### Banned patterns (lint fails on these)
+- Openers/fillers: "In today's fast-paced", "In the ever-evolving", "Let's dive in", "Let's delve", "It's worth noting", "In conclusion", "game-changer", "unlock", "leverage", "seamless", "robust", "cutting-edge", "navigate the landscape", "tapestry", "testament to".
+- Structure tells: "It's not just X, it's Y" more than once; rule-of-three lists in every paragraph; every section ending with a moral; bold on every other phrase.
+- Em dashes: max 2 per post. Emoji: none in body.
+- Generic closers ("What do you think? Let me know in the comments").
+
+## 3. Structure (SEO + reading)
+- **H1** = title, ≤60 chars, primary keyword near the start, a concrete promise. One H1 only.
+- **Answer-first**: first 40-60 words answer the post's core question directly (this is what search and AI engines quote).
+- **TL;DR** box of 3 bullets after the intro.
+- H2s phrased as the questions people ask ("How does X handle Y?"), H3s only when needed. Logical order, no skipped levels.
+- Each H2 section is self-contained: it makes sense when quoted alone (~100-200 words).
+- Prefer a table, checklist, or code block where it beats prose. Code must compile/run; name versions (.NET 8, etc.).
+- Length 900-1,500 words. No padding to hit a number.
+- Final **FAQ** (3-4 real questions, 2-3 sentence answers) then one CTA line to `/services` or `/contact`, written as an offer, not a plea.
+
+## 4. SEO checklist
+- Slug short, keyword-first, lowercase-hyphen. Meta description 140-160 chars, includes keyword and a benefit.
+- Frontmatter complete: title, excerpt, tags, pillar, lang, publishedUtc, updatedUtc, sources, cover alt text.
+- 2-4 internal links (related posts, `/services`, `/projects`). 2+ outbound links to primary sources (docs, specs, repos), not content farms.
+- Image alt text descriptive. One cover image, no text baked in that duplicates the H1.
+- Site-level (built once, not per post): `sitemap.xml`, RSS, canonical URLs, JSON-LD `BlogPosting` + `Person`, fast LCP, mobile-first.
+
+## 5. GEO checklist (being cited by ChatGPT, Claude, Perplexity, Google AI Overviews)
+- Entity clarity: author name + role + `sameAs` (LinkedIn, GitHub) in `Person` schema on every post; consistent name/brand spelling.
+- Quotable facts: definitions, numbers, comparisons stated in one clear sentence with the source named.
+- Evidence beats claims: link primary sources; state measured results with context ("on a 40-endpoint API, p95 dropped from X to Y").
+- Original contribution: a benchmark, decision framework, or lesson from real work that generic summaries lack.
+- Freshness: visible date, `updatedUtc` bumped when content changes; name versions and years.
+- Crawlability: `robots.txt` allows GPTBot, ClaudeBot, PerplexityBot, Google-Extended; ship `llms.txt` listing key posts; static HTML for every post.
+- Also publish the key takeaway as a LinkedIn post (separate from the blog) linking back.
+
+## 6. Lint gate (workflow, deterministic)
+Fail if: any `[[ADD:` remains; banned phrase present; >2 em dashes; title >60 or meta outside 140-160; no TL;DR or FAQ; <900 or >1,800 words; <2 outbound links; no internal link to `/services` or `/contact`; sentence-length variance too low (stdev < 6 words); duplicate slug or topic vs existing posts.
