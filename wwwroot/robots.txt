@@ -1,4 +1,4 @@
-# CloudZen — https://www.cloud-zen.net
+# CloudZen - https://www.cloud-zen.net
 # Public marketing and portfolio pages are open to search and AI crawlers.
 
 User-agent: *

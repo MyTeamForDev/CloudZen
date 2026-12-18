@@ -1,4 +1,4 @@
-# Dariem C. Macias — Senior Software Engineer (CloudZen)
+# Dariem C. Macias - Senior Software Engineer (CloudZen)
 
 Last updated: 2026-12-18
 Canonical page: https://www.cloud-zen.net/whoiam
@@ -15,10 +15,10 @@ He works AI-first and spec-first: the problem and acceptance criteria are writte
 
 ## Experience
 
-- Jan 2026 – Present: Founder, CloudZen and GeoFixly. CloudZen: AI automation for small businesses on a flat fee. GeoFixly (pre-launch): scores web pages on how likely AI assistants are to cite them.
-- Apr 2021 – Present: Senior Software Developer, Miami-Dade County Public Schools. Leads .NET and Azure modernization of systems used across 300+ schools; mentors two junior developers.
-- Apr 2016 – Aug 2019: IT Support Consultant and Web Developer, NG Art Gallery. Software design and development planning, web development and IT support for international clients.
-- Sep 2007 – Sep 2011: Software Engineer, Desoft. Built and maintained C# and ASP.NET web applications, from requirements through testing and support.
+- Jan 2026 - Present: Founder, CloudZen and GeoFixly. CloudZen: AI automation for small businesses on a flat fee. GeoFixly (pre-launch): scores web pages on how likely AI assistants are to cite them.
+- Apr 2021 - Present: Senior Software Developer, Miami-Dade County Public Schools. Leads .NET and Azure modernization of systems used across 300+ schools; mentors two junior developers.
+- Apr 2016 - Aug 2019: IT Support Consultant and Web Developer, NG Art Gallery. Software design and development planning, web development and IT support for international clients.
+- Sep 2007 - Sep 2011: Software Engineer, Desoft. Built and maintained C# and ASP.NET web applications, from requirements through testing and support.
 
 ## Education
 
