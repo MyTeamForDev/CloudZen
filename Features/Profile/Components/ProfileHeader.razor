@@ -1,6 +1,6 @@
 @* Profile Header — portfolio hero: identity, positioning, one primary action, secondary links *@
 
-<header class="profile-hero border-b border-gray-100 bg-white">
+<header class="profile-hero border-b border-teal-cyan-aqua-50 bg-white">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
         <div class="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:gap-16">
 
@@ -10,29 +10,29 @@
                      width="288"
                      height="288"
                      fetchpriority="high"
-                     class="mx-auto h-56 w-56 rounded-2xl object-cover ring-1 ring-gray-200 md:mx-0 md:h-72 md:w-72" />
+                     class="mx-auto h-56 w-56 rounded-2xl object-cover ring-1 ring-teal-cyan-aqua-100 md:mx-0 md:h-72 md:w-72" />
             </div>
 
             <div class="profile-intro text-center md:text-left">
-                <h1 class="profile-name font-bold text-gray-800">@Name</h1>
+                <h1 class="profile-name font-bold text-teal-cyan-aqua-800">@Name</h1>
                 <p class="mt-3 text-xl font-semibold text-teal-cyan-aqua-700 md:text-2xl">@Role</p>
 
-                <p class="mx-auto mt-5 max-w-[60ch] text-lg text-gray-700 text-pretty md:mx-0">@Pitch</p>
-                <p class="mt-3 max-w-[65ch] text-left text-gray-700 text-pretty">@Summary</p>
+                <p class="mx-auto mt-5 max-w-[60ch] text-lg text-teal-cyan-aqua-700 text-pretty md:mx-0">@Pitch</p>
+                <p class="mt-3 max-w-[65ch] text-left text-teal-cyan-aqua-700 text-pretty">@Summary</p>
 
                 @if (!string.IsNullOrWhiteSpace(Availability))
                 {
-                    <p class="mt-4 text-sm font-semibold text-gray-700">@Availability</p>
+                    <p class="mt-4 text-sm font-semibold text-teal-cyan-aqua-700">@Availability</p>
                 }
 
                 @if (KeyResults.Count > 0)
                 {
-                    <dl class="mt-6 grid grid-cols-1 gap-4 border-y border-gray-200 py-4 text-left sm:grid-cols-3 sm:gap-6">
+                    <dl class="mt-6 grid grid-cols-1 gap-4 border-y border-teal-cyan-aqua-100 py-4 text-left sm:grid-cols-3 sm:gap-6">
                         @foreach (KeyResult result in KeyResults)
                         {
                             <div>
-                                <dt class="text-xl font-bold text-gray-800">@result.Value</dt>
-                                <dd class="text-sm text-gray-700">@result.Label</dd>
+                                <dt class="text-xl font-bold text-teal-cyan-aqua-800">@result.Value</dt>
+                                <dd class="text-sm text-teal-cyan-aqua-700">@result.Label</dd>
                             </div>
                         }
                     </dl>
@@ -49,7 +49,7 @@
                     {
                         <button type="button"
                                 @onclick="HandleResumeDownload"
-                                class="profile-link inline-flex items-center justify-center gap-2 rounded-full border-2 border-gray-200 bg-white px-6 py-2.5 font-semibold text-gray-700 transition-colors duration-200 hover:border-teal-cyan-aqua-300 hover:bg-teal-cyan-aqua-50 hover:text-teal-cyan-aqua-600">
+                                class="profile-link inline-flex items-center justify-center gap-2 rounded-full border-2 border-teal-cyan-aqua-100 bg-white px-6 py-2.5 font-semibold text-teal-cyan-aqua-700 transition-colors duration-200 hover:border-teal-cyan-aqua-300 hover:bg-teal-cyan-aqua-50 hover:text-teal-cyan-aqua-600">
                             <i class="bi bi-download" aria-hidden="true"></i>
                             <span>Download resume</span>
                         </button>
@@ -75,9 +75,17 @@
                     }
                 </div>
 
-                @if (FocusAreas.Count > 0)
+                @if (Signals.Count > 0)
                 {
-                    <p class="mt-6 text-sm font-semibold text-teal-cyan-aqua-700">@string.Join("  ·  ", FocusAreas)</p>
+                    <ul class="mt-6 max-w-[65ch] space-y-2 text-left text-sm text-teal-cyan-aqua-700">
+                        @foreach (HeroSignal signal in Signals)
+                        {
+                            <li>
+                                <span class="font-semibold text-teal-cyan-aqua-700">@signal.Title.</span>
+                                <span>@signal.Proof</span>
+                            </li>
+                        }
+                    </ul>
                 }
             </div>
         </div>
