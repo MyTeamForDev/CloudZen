@@ -86,10 +86,10 @@ public class ProjectService : IProjectService
             new ProjectInfo
             {
                 Name = "GeoFixly — AI Search (GEO) Optimization Platform",
-                Status = "In Progress",
+                Status = "Completed",
                 Description = "SaaS that audits a website for readiness to be cited by AI search engines (ChatGPT, Perplexity, Google AI Overviews, Claude) and returns a prioritized, copy-ready fix list. A .NET 10 API runs structural GEO scoring and LLM citation analysis in parallel, then synthesizes one structured recommendation. A Next.js client guides users through diagnose, fix, and verify. Live in production with customer accounts, plans, and Stripe billing.",
                 TechStack = new[] { ".NET 10", "C# 13", "ASP.NET Core Minimal APIs", "EF Core 10", "PostgreSQL (Neon)", "Anthropic API", "Stripe Checkout & Connect", "Polly / Http.Resilience", "Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Vercel", "Render", "Docker", "GitHub Actions", "xUnit", "Vitest" },
-                Progress = 80,
+                Progress = 100,
                 Results = new List<string>
                 {
                     "Live in production at geofixly.com with a Render-hosted .NET API and a Vercel-hosted Next.js client.",
