@@ -20,6 +20,7 @@ This document indexes common issues encountered in the CloudZen project. Each is
 | 10 | CSP Blocks CDN Resources on First Load (Service Worker) | Frontend | [10_csp_blocks_cdn_frontend.md](10_csp_blocks_cdn_frontend.md) |
 | 11 | CORS Error — N8N Booking Workflow | Frontend | [11_cors_n8n_booking_frontend.md](11_cors_n8n_booking_frontend.md) |
 | 12 | Blazor Component Parameter Mismatch | Frontend | [12_component_parameter_mismatch_frontend.md](12_component_parameter_mismatch_frontend.md) |
+| 14 | Actions Cannot Create Pull Requests (org policy) | CI/CD | [14_actions_cannot_create_pr_cicd.md](14_actions_cannot_create_pr_cicd.md) |
 
 ---
 
