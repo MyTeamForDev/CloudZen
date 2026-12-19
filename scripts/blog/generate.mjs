@@ -21,6 +21,16 @@ const input = {
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const isRetryable = (status) => status === 429 || status === 529 || status >= 500;
 
+/** API error type + message only (never the request, so no prompt or key can leak). */
+async function describeApiError(response) {
+  try {
+    const { error } = await response.json();
+    return `${error?.type ?? "unknown"}: ${String(error?.message ?? "").slice(0, 200)}`;
+  } catch {
+    return "unreadable error body";
+  }
+}
+
 async function callClaude(system, user) {
   const apiKey = env("ANTHROPIC_API_KEY");
   if (!apiKey) throw new Error("ANTHROPIC_API_KEY is not set.");
@@ -38,7 +48,7 @@ async function callClaude(system, user) {
         return data.content.filter((block) => block.type === "text").map((block) => block.text).join("");
       }
       if (!isRetryable(response.status) || attempt === MAX_ATTEMPTS) {
-        throw new Error(`Anthropic API status ${response.status}.`);
+        throw new Error(`Anthropic API status ${response.status}: ${await describeApiError(response)}`);
       }
       console.log(`Attempt ${attempt} failed with status ${response.status}; retrying.`);
     } catch (error) {
