@@ -11,9 +11,3 @@ I've seen this exact failure mode before, just in backend systems instead of sea
 A service can return a healthy 200 on its own health check and still be invisible to the load balancer in front of it, because nothing ever routes traffic its way. Working and reachable aren't the same thing.
 
 Small businesses are hitting this right now and most don't know it. Site's fine. Reviews are good. AI still skips them the moment a customer asks for a recommendation.
-
-I'm building GeoFixly to score how citable a small business actually is to AI assistants, same instinct I've spent a decade applying to backend architecture, just pointed at a different kind of invisibility.
-
-Early access is open if you want to see where your business stands before your competitor finds out first.
-
-What's the last recommendation you got from an AI assistant, and did the business even know it was in the running?

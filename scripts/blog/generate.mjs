@@ -88,7 +88,7 @@ function voiceSamples() {
     .sort()
     .map((file, i) => `<sample n="${i + 1}">\n${readFileSync(`${VOICE_DIR}/${file}`, "utf8").trim()}\n</sample>`);
   if (samples.length === 0) return "";
-  return `\n\nVoice samples written by the author. Imitate ONLY rhythm, openings, analogy style and closers. Every fact, name, number, product, client and year inside them is NOT available to the post: never reuse or mention any of it, and never copy a sentence.\n\n${samples.join("\n\n")}`;
+  return `\n\nVoice samples written by the author. Imitate ONLY rhythm, openings, analogy style and closers. Never introduce a fact, name, number, product, client or year that appears only in the samples, and never copy a sentence. Facts already in the draft or the owner's experience stay untouched, even if a sample names the same tool.\n\n${samples.join("\n\n")}`;
 }
 
 const humanizePrompt = (guide, draft) => ({
@@ -170,13 +170,14 @@ async function main() {
   if (existingSlugs.includes(slug)) throw new Error(`Slug already exists: ${slug}.`);
 
   let finalText = fitExcerpt(text);
-  let failures = lintPost(finalText, { existingSlugs, slug, hasAngle: Boolean(input.angle) });
+  const lintOptions = { existingSlugs, slug, hasAngle: Boolean(input.angle), allowedText: `${input.topic}\n${input.angle}` };
+  let failures = lintPost(finalText, lintOptions);
   const fixable = failures.filter((failure) => isModelFixable(failure, Boolean(input.angle)));
   if (fixable.length > 0) {
     const repairRequest = repairPrompt(guide, finalText, fixable);
     const repaired = stripFences(await callClaude(repairRequest.system, repairRequest.user));
     const candidate = fitExcerpt(finalize(repaired, today, slug).text);
-    const remaining = lintPost(candidate, { existingSlugs, slug, hasAngle: Boolean(input.angle) });
+    const remaining = lintPost(candidate, lintOptions);
     // Keep the repair only if it did not make things worse.
     if (remaining.length <= failures.length) {
       finalText = candidate;

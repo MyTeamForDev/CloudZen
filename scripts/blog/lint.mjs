@@ -40,7 +40,7 @@ function sentenceLengthStdev(body) {
 //  - angle supplied: only aggregate / unverifiable claims fail (the owner's own angle rarely backs
 //    "most of my clients" or "across my projects"; the model must phrase those as advice).
 const PAST_WORK_VERBS =
-  "worked|built|shipped|migrated|deployed|delivered|audited|helped|watched|learned|found|fixed|replaced|ran|led|saw|seen|spent|rewrote|reviewed|inherited|launched|debugged|measured|tested";
+  "worked|built|shipped|migrated|deployed|delivered|audited|helped|watched|learned|found|fixed|replaced|ran|led|saw|seen|spent|rewrote|reviewed|inherited|launched|debugged|measured|tested|checked|kept";
 const EXPERIENCE_CLAIMS = [
   new RegExp(`\\b(?:I|we)(?:'ve| have)\\s+(?:been|${PAST_WORK_VERBS})\\b`, "i"),
   new RegExp(`\\b(?:I|we)\\s+(?:${PAST_WORK_VERBS})\\b`, "i"),
@@ -86,14 +86,28 @@ export function experienceClaimFailures(body, { hasAngle = false } = {}) {
   return shown;
 }
 
+// Names that exist only in scripts/blog/voice samples. Style samples must never leak facts: a post
+// may use one only if the topic or the owner's angle supplied it.
+const SAMPLE_ONLY_TERMS = ["geofixly", "miami-dade", "mdcps"];
+
+/** @returns {string[]} one failure per sample-only term the post uses without the topic or angle backing it */
+export function sampleLeakFailures(markdown, allowedText = "") {
+  const lower = markdown.toLowerCase();
+  const allowed = allowedText.toLowerCase();
+  return SAMPLE_ONLY_TERMS.filter((term) => lower.includes(term) && !allowed.includes(term)).map(
+    (term) => `Sample-only fact "${term}" is not in the topic or owner angle (remove it).`,
+  );
+}
+
 /** @returns {string[]} failure messages; empty array = pass */
-export function lintPost(markdown, { existingSlugs = [], slug = "", hasAngle = false } = {}) {
+export function lintPost(markdown, { existingSlugs = [], slug = "", hasAngle = false, allowedText = "" } = {}) {
   const { meta, body } = splitFrontmatter(markdown);
   const failures = [];
   const lower = markdown.toLowerCase();
 
   if (markdown.includes("[[ADD:")) failures.push("Unfilled [[ADD: ...]] slot: owner experience missing.");
   failures.push(...experienceClaimFailures(body, { hasAngle }));
+  failures.push(...sampleLeakFailures(markdown, allowedText));
   for (const phrase of BANNED_PHRASES) {
     if (lower.includes(phrase)) failures.push(`Banned phrase: "${phrase}".`);
   }
