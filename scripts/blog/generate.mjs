@@ -73,6 +73,7 @@ function draftPrompt(guide) {
       ? `Owner's real experience (the ONLY first-person facts you may use):\n${input.angle}`
       : "No owner experience supplied. Do not invent any. Use [[ADD: ...]] slots where a real detail belongs.",
     "Every first-person claim about the owner's setup, files, tools, outcomes or timing must come from the supplied experience; do not add any (no local files, no tools or steps the owner did not state). General technical advice must be phrased as advice (\"check X\"), not as something the owner did.",
+    "Hard limits the lint will enforce: title at most 58 characters; excerpt between 145 and 155 characters; body 1000 to 1300 words (write full sections, not summaries); a blockquote starting with **In short**; a final section headed exactly '## FAQ'; at least 2 outbound https links to official docs or primary sources; at least one internal link to /services or /contact; no emoji; at most 2 em dashes.",
     "Output only the markdown file: frontmatter first (slug, title, excerpt, lang, pillar, tags as [a, b]), then the body. The slug is short, lowercase-hyphen, keyword-first.",
   ].filter(Boolean).join("\n\n");
   return { system, user };
