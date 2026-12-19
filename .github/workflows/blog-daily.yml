@@ -131,7 +131,8 @@ jobs:
 
       - name: Telegram - draft ready
         if: steps.pr.outputs.pr_url != ''
-        run: node scripts/blog/notify.mjs "Blog draft ready (lint ok: ${LINT_OK}): ${PR_URL}"
+        run: |
+          node scripts/blog/notify.mjs "Blog draft ready (lint ok: ${LINT_OK}): ${PR_URL}"
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -140,7 +141,8 @@ jobs:
 
       - name: Telegram - failed
         if: failure()
-        run: node scripts/blog/notify.mjs "Blog draft generation FAILED: ${RUN_URL}"
+        run: |
+          node scripts/blog/notify.mjs "Blog draft generation FAILED: ${RUN_URL}"
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
