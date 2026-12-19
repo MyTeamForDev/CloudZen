@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   notify:
@@ -21,15 +22,24 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
-          fetch-depth: 2
+          fetch-depth: 0
 
       - name: Find new posts and alert
         run: |
-          new=$(git diff --diff-filter=A --name-only HEAD~1 HEAD -- 'wwwroot/blog-content/*.md')
+          # Base = last successful deploy before this run, so a post from an earlier failed deploy
+          # or a multi-commit push is not missed. Fallback: the commit before this one.
+          base=$(gh run list --workflow "$DEPLOY_WORKFLOW" --branch master --event push --status success \
+            --limit 30 --json headSha,createdAt \
+            --jq "[.[] | select(.createdAt < \"$RUN_CREATED_AT\")][0].headSha // empty")
+          if [ -z "$base" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then base=HEAD~1; fi
+          new=$(git diff --diff-filter=A --name-only "$base" HEAD -- 'wwwroot/blog-content/*.md')
           for f in $new; do
             slug=$(basename "$f" .md)
             node scripts/blog/notify.mjs "Blog post published: https://www.cloud-zen.net/blog/$slug"
           done
         env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOY_WORKFLOW: ${{ github.event.workflow_run.name }}
+          RUN_CREATED_AT: ${{ github.event.workflow_run.created_at }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
