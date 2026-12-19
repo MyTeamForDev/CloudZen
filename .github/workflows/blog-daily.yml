@@ -1,4 +1,4 @@
-# Blog daily draft (v0: manual dispatch only, no cron yet).
+# Blog daily draft (manual dispatch only, no cron yet; empty topic = auto-pick from topics.yml).
 #
 # Generates one post with the Anthropic API (draft -> humanize -> lint), then opens a PR to
 # 'master'. Merging the PR is the human approval; the existing SWA workflow deploys it.
@@ -13,8 +13,8 @@ on:
   workflow_dispatch:
     inputs:
       topic:
-        description: 'Post topic or working title'
-        required: true
+        description: 'Post topic or working title (empty = auto-pick from content/blog/topics.yml by weekday)'
+        required: false
         type: string
       angle:
         description: 'Your real experience on this topic (only first-person facts the post may use)'
@@ -70,20 +70,25 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Pick topic (topics.yml)
+        id: pick
+        if: steps.guard.outputs.skip != 'true' && inputs.topic == ''
+        run: node scripts/blog/pick-topic.mjs
+
       - name: Generate draft
         id: generate
-        if: steps.guard.outputs.skip != 'true'
+        if: steps.guard.outputs.skip != 'true' && steps.pick.outputs.skip != 'true'
         run: node scripts/blog/generate.mjs
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_BLOG_KEY }}
           BLOG_MODEL: ${{ vars.BLOG_MODEL }}
-          TOPIC: ${{ inputs.topic }}
+          TOPIC: ${{ inputs.topic || steps.pick.outputs.topic }}
           ANGLE: ${{ inputs.angle }}
-          PILLAR: ${{ inputs.pillar }}
+          PILLAR: ${{ inputs.pillar || steps.pick.outputs.pillar }}
           SOURCE_URL: ${{ inputs.source_url }}
 
       - name: Upload draft (dry run)
-        if: steps.guard.outputs.skip != 'true' && inputs.dry_run
+        if: steps.generate.outcome == 'success' && inputs.dry_run
         uses: actions/upload-artifact@v4
         with:
           name: blog-draft-${{ steps.generate.outputs.slug }}
@@ -93,7 +98,7 @@ jobs:
 
       - name: Open pull request
         id: pr
-        if: steps.guard.outputs.skip != 'true' && !inputs.dry_run
+        if: steps.generate.outcome == 'success' && !inputs.dry_run
         run: |
           slug="${{ steps.generate.outputs.slug }}"
           branch="${{ steps.guard.outputs.branch }}"

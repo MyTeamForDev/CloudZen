@@ -1,0 +1,40 @@
+# Editorial pillars for the daily blog pipeline (spec: docs/specs/blog.md, "Topic register").
+# Restricted YAML read by scripts/blog/pick-topic.mjs: keep the exact shape below.
+# weekday: ISO, 1 = Monday ... 5 = Friday. Weekends have no pillar, so no draft.
+# topics: ideas picked in order; one already covered by a published post is skipped.
+pillars:
+  - id: Architecture
+    weekday: 1
+    keywords: [azure, architecture, cost, small business]
+    topics:
+      - What architecture does a small business site actually need on Azure?
+      - When is a monolith the right call for a small team?
+      - How do you keep an Azure bill predictable for a small app?
+  - id: Implementation
+    weekday: 2
+    keywords: [blazor, azure functions, dotnet, automation]
+    topics:
+      - How do you call a third-party API from Blazor without leaking secrets?
+      - How do you add rate limiting to Azure Functions?
+      - What belongs in an Azure Function and what belongs in n8n?
+  - id: AI
+    weekday: 3
+    keywords: [llm, claude, automation, small business]
+    topics:
+      - How can a small business use an LLM without leaking customer data?
+      - Where does an AI chatbot help a small business and where does it hurt?
+      - How do you keep an LLM feature from overspending?
+  - id: Modernization
+    weekday: 4
+    keywords: [legacy, dotnet, migration, cloud]
+    topics:
+      - How do you move a .NET Framework app to Azure in small steps?
+      - How do you decide what to retire in a legacy app?
+      - How do you add tests to code that has none?
+  - id: Entrepreneurship
+    weekday: 5
+    keywords: [freelance, consulting, small business, pricing]
+    topics:
+      - How should a small business scope a first software project?
+      - What should a software quote include so there are no surprises?
+      - How do you choose between hiring a developer and buying a tool?
