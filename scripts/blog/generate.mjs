@@ -84,12 +84,20 @@ const humanizePrompt = (guide, draft) => ({
   user: draft,
 });
 
+const repairPrompt = (guide, post, failures) => ({
+  system: `You fix specific lint failures in a blog post. Change only what is needed to fix them. Keep every fact, link, heading and [[ADD:]] slot; never add invented experience or first-person claims. Keep the frontmatter keys. Output only the full markdown file.\n\n${guide}`,
+  user: `Lint failures to fix:\n${failures.map((f) => `- ${f}`).join("\n")}\n\nPost:\n${post}`,
+});
+
+// Needs the owner (real experience) or a new topic: a model rewrite cannot fix these.
+const isModelFixable = (failure) => !failure.startsWith("Unfilled [[ADD:") && !failure.startsWith("Duplicate slug");
+
 const stripFences = (text) => text.replace(/^```(?:markdown|md)?\r?\n/, "").replace(/\r?\n```\s*$/, "").trim();
 
 /** Deterministic frontmatter: model proposes, script owns dates/status/lang. */
-function finalize(markdown, today) {
+function finalize(markdown, today, knownSlug = "") {
   const { meta, body } = splitFrontmatter(markdown);
-  const slug = (meta.slug ?? "").replace(/^["']|["']$/g, "");
+  const slug = knownSlug || (meta.slug ?? "").replace(/^["']|["']$/g, "");
   if (!/^[a-z0-9]+(-[a-z0-9]+){1,9}$/.test(slug)) throw new Error("Model returned an invalid slug.");
   const front = [
     "---",
@@ -126,12 +134,27 @@ async function main() {
   const humanized = stripFences(await callClaude(humanizeRequest.system, humanizeRequest.user));
 
   const { slug, text } = finalize(humanized, today);
-  const failures = lintPost(text, { existingSlugs, slug });
   if (existingSlugs.includes(slug)) throw new Error(`Slug already exists: ${slug}.`);
+
+  let finalText = text;
+  let failures = lintPost(finalText, { existingSlugs, slug });
+  const fixable = failures.filter(isModelFixable);
+  if (fixable.length > 0) {
+    const repairRequest = repairPrompt(guide, finalText, fixable);
+    const repaired = stripFences(await callClaude(repairRequest.system, repairRequest.user));
+    const candidate = finalize(repaired, today, slug).text;
+    const remaining = lintPost(candidate, { existingSlugs, slug });
+    // Keep the repair only if it did not make things worse.
+    if (remaining.length <= failures.length) {
+      finalText = candidate;
+      failures = remaining;
+    }
+    console.log(`Repair pass: ${fixable.length} fixable failures before, ${failures.length} total after.`);
+  }
 
   const postPath = `${CONTENT_DIR}/${slug}.md`;
   if (existsSync(postPath)) throw new Error(`File already exists: ${postPath}.`);
-  writeFileSync(postPath, text);
+  writeFileSync(postPath, finalText);
   writeFileSync(indexPath, `${JSON.stringify([...index, `${slug}.md`].sort(), null, 2)}\n`);
 
   const report = failures.length ? failures.map((f) => `- ${f}`).join("\n") : "Lint passed.";
