@@ -25,7 +25,7 @@ Author: Dariem Macias Mora, senior .NET / Azure / AI engineer. Every post is wri
 ## 3. Structure (SEO + reading)
 - **H1** = title, ≤60 chars, primary keyword near the start, a concrete promise. One H1 only.
 - **Answer-first**: first 40-60 words answer the post's core question directly (this is what search and AI engines quote).
-- **TL;DR** box of 3 bullets after the intro.
+- **In short** box (blockquote, 3 bullets) after the intro.
 - H2s phrased as the questions people ask ("How does X handle Y?"), H3s only when needed. Logical order, no skipped levels.
 - Each H2 section is self-contained: it makes sense when quoted alone (~100-200 words).
 - Prefer a table, checklist, or code block where it beats prose. Code must compile/run; name versions (.NET 8, etc.).
@@ -49,4 +49,4 @@ Author: Dariem Macias Mora, senior .NET / Azure / AI engineer. Every post is wri
 - Also publish the key takeaway as a LinkedIn post (separate from the blog) linking back.
 
 ## 6. Lint gate (workflow, deterministic)
-Fail if: any `[[ADD:` remains; banned phrase present; >2 em dashes; title >60 or meta outside 140-160; no TL;DR or FAQ; <900 or >1,800 words; <2 outbound links; no internal link to `/services` or `/contact`; sentence-length variance too low (stdev < 6 words); duplicate slug or topic vs existing posts.
+Fail if: any `[[ADD:` remains; banned phrase present; >2 em dashes; title >60 or meta outside 140-160; no "In short" box or FAQ; <900 or >1,800 words; <2 outbound links; no internal link to `/services` or `/contact`; sentence-length variance too low (stdev < 6 words); duplicate slug or topic vs existing posts.

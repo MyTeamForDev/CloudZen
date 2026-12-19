@@ -1,0 +1,133 @@
+// Blog draft generator: draft -> humanize -> lint -> write post + index.json.
+// Dependency-free (Node 20+). Config via env, never logs prompts, content or secrets.
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+import { lintPost, splitFrontmatter } from "./lint.mjs";
+
+const API_URL = process.env.ANTHROPIC_API_URL || "https://api.anthropic.com/v1/messages"; // override only for local tests
+const TIMEOUT_MS = 120_000;
+const MAX_ATTEMPTS = 3;
+const CONTENT_DIR = "wwwroot/blog-content";
+const GUIDE_PATH = "content/blog/EDITORIAL_GUIDE.md";
+
+const env = (name, fallback = "") => (process.env[name] ?? fallback).trim();
+const model = env("BLOG_MODEL", "claude-haiku-5-5");
+const input = {
+  topic: env("TOPIC"),
+  angle: env("ANGLE"),
+  pillar: env("PILLAR"),
+  sourceUrl: env("SOURCE_URL"),
+};
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const isRetryable = (status) => status === 429 || status === 529 || status >= 500;
+
+async function callClaude(system, user) {
+  const apiKey = env("ANTHROPIC_API_KEY");
+  if (!apiKey) throw new Error("ANTHROPIC_API_KEY is not set.");
+
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+        headers: { "content-type": "application/json", "x-api-key": apiKey, "anthropic-version": "2023-06-01" },
+        body: JSON.stringify({ model, max_tokens: 6000, system, messages: [{ role: "user", content: user }] }),
+      });
+      if (response.ok) {
+        const data = await response.json();
+        return data.content.filter((block) => block.type === "text").map((block) => block.text).join("");
+      }
+      if (!isRetryable(response.status) || attempt === MAX_ATTEMPTS) {
+        throw new Error(`Anthropic API status ${response.status}.`);
+      }
+      console.log(`Attempt ${attempt} failed with status ${response.status}; retrying.`);
+    } catch (error) {
+      const transient = error.name === "TimeoutError" || error.name === "TypeError";
+      if (!transient || attempt === MAX_ATTEMPTS) throw error;
+      console.log(`Attempt ${attempt} failed (${error.name}); retrying.`);
+    }
+    await sleep(2000 * 2 ** (attempt - 1));
+  }
+  throw new Error("Unreachable.");
+}
+
+function draftPrompt(guide) {
+  const system = `You write blog posts as Dariem Macias Mora. Follow this editorial guide exactly.\n\n${guide}`;
+  const user = [
+    `Topic: ${input.topic}`,
+    input.pillar && `Pillar: ${input.pillar}`,
+    input.sourceUrl && `Source to learn from (original wording only, never copy): ${input.sourceUrl}`,
+    input.angle
+      ? `Owner's real experience (the ONLY first-person facts you may use):\n${input.angle}`
+      : "No owner experience supplied. Do not invent any. Use [[ADD: ...]] slots where a real detail belongs.",
+    "Output only the markdown file: frontmatter first (slug, title, excerpt, lang, pillar, tags as [a, b]), then the body. The slug is short, lowercase-hyphen, keyword-first.",
+  ].filter(Boolean).join("\n\n");
+  return { system, user };
+}
+
+const humanizePrompt = (guide, draft) => ({
+  system: `You edit blog posts for voice. Apply section 2 of this guide. Keep every fact, link, heading, [[ADD:]] slot and the frontmatter keys unchanged. Never add invented experience. Output only the full markdown file.\n\n${guide}`,
+  user: draft,
+});
+
+const stripFences = (text) => text.replace(/^```(?:markdown|md)?\r?\n/, "").replace(/\r?\n```\s*$/, "").trim();
+
+/** Deterministic frontmatter: model proposes, script owns dates/status/lang. */
+function finalize(markdown, today) {
+  const { meta, body } = splitFrontmatter(markdown);
+  const slug = (meta.slug ?? "").replace(/^["']|["']$/g, "");
+  if (!/^[a-z0-9]+(-[a-z0-9]+){1,9}$/.test(slug)) throw new Error("Model returned an invalid slug.");
+  const front = [
+    "---",
+    `title: ${meta.title ?? ""}`,
+    `excerpt: ${meta.excerpt ?? ""}`,
+    "lang: en",
+    `pillar: ${input.pillar || meta.pillar || ""}`,
+    `tags: ${meta.tags ?? "[]"}`,
+    `publishedUtc: ${today}`,
+    `updatedUtc: ${today}`,
+    "status: published",
+    "aiAssisted: true",
+    "---",
+    "",
+  ].join("\n");
+  return { slug, text: `${front}\n${body.trim()}\n` };
+}
+
+function setOutput(name, value) {
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `${name}=${value}\n`);
+}
+
+async function main() {
+  if (!input.topic) throw new Error("TOPIC is required.");
+  const today = new Date().toISOString().slice(0, 10);
+  const guide = readFileSync(GUIDE_PATH, "utf8");
+  const indexPath = `${CONTENT_DIR}/index.json`;
+  const index = JSON.parse(readFileSync(indexPath, "utf8"));
+  const existingSlugs = index.map((file) => file.replace(/\.md$/, ""));
+
+  const draftRequest = draftPrompt(guide);
+  const draft = stripFences(await callClaude(draftRequest.system, draftRequest.user));
+  const humanizeRequest = humanizePrompt(guide, draft);
+  const humanized = stripFences(await callClaude(humanizeRequest.system, humanizeRequest.user));
+
+  const { slug, text } = finalize(humanized, today);
+  const failures = lintPost(text, { existingSlugs, slug });
+  if (existingSlugs.includes(slug)) throw new Error(`Slug already exists: ${slug}.`);
+
+  const postPath = `${CONTENT_DIR}/${slug}.md`;
+  if (existsSync(postPath)) throw new Error(`File already exists: ${postPath}.`);
+  writeFileSync(postPath, text);
+  writeFileSync(indexPath, `${JSON.stringify([...index, `${slug}.md`].sort(), null, 2)}\n`);
+
+  const report = failures.length ? failures.map((f) => `- ${f}`).join("\n") : "Lint passed.";
+  writeFileSync("blog-lint-report.md", `${report}\n`);
+  setOutput("slug", slug);
+  setOutput("lint_ok", String(failures.length === 0));
+  console.log(`Draft written: ${postPath} (${failures.length} lint failures, model ${model}).`);
+}
+
+main().catch((error) => {
+  console.error(`Blog generation failed: ${error.message}`);
+  process.exit(1);
+});
