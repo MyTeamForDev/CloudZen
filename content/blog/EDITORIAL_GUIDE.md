@@ -49,4 +49,4 @@ Author: Dariem Macias Mora, senior .NET / Azure / AI engineer. Every post is wri
 - Also publish the key takeaway as a LinkedIn post (separate from the blog) linking back.
 
 ## 6. Lint gate (workflow, deterministic)
-Fail if: any `[[ADD:` remains; banned phrase present; >2 em dashes; title >60 or meta outside 140-160; no "In short" box or FAQ; <900 or >1,800 words; <2 outbound links; no internal link to `/services` or `/contact`; sentence-length variance too low (stdev < 6 words); duplicate slug or topic vs existing posts.
+Fail if: any `[[ADD:` remains; banned phrase present; >2 em dashes; title >60 or meta outside 140-160; no "In short" box or FAQ; <900 or >1,800 words; <2 outbound links; no internal link to `/services` or `/contact`; sentence-length variance too low (stdev < 6 words); duplicate slug or topic vs existing posts; unsupported experience claim (first-person claim about past work, clients, habits or years: with no owner angle any such sentence fails, with an angle only aggregate claims such as "across my projects" or "I see most often" fail; questions and honest gaps like "I have not measured" pass). Fix: rewrite as advice, never reword the claim.
