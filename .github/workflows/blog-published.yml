@@ -1,0 +1,35 @@
+# Telegram alert when a new blog post goes live (after the SWA deploy succeeds on master).
+# Spec: docs/specs/blog.md (Telegram alerts)
+
+name: Blog published alert
+
+on:
+  workflow_run:
+    workflows: ['Azure CloudZen Static Web Apps CI/CD']
+    types: [completed]
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 2
+
+      - name: Find new posts and alert
+        run: |
+          new=$(git diff --diff-filter=A --name-only HEAD~1 HEAD -- 'wwwroot/blog-content/*.md')
+          for f in $new; do
+            slug=$(basename "$f" .md)
+            node scripts/blog/notify.mjs "Blog post published: https://www.cloud-zen.net/blog/$slug"
+          done
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

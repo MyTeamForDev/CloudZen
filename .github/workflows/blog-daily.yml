@@ -4,7 +4,7 @@
 # 'master'. Merging the PR is the human approval; the existing SWA workflow deploys it.
 # Spec: docs/specs/blog.md · Feature: docs/03-features/06_FEATURE_BLOG.md
 #
-# Requires: secret ANTHROPIC_BLOG_KEY; optional var BLOG_MODEL; optional secret BLOG_PR_TOKEN (PAT, so the
+# Requires: secret ANTHROPIC_BLOG_KEY; optional secrets TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID (alerts); optional var BLOG_MODEL; optional secret BLOG_PR_TOKEN (PAT, so the
 # PR build check runs); repo setting "Allow GitHub Actions to create and approve pull requests".
 
 name: Blog daily draft
@@ -92,6 +92,7 @@ jobs:
             blog-lint-report.md
 
       - name: Open pull request
+        id: pr
         if: steps.guard.outputs.skip != 'true' && !inputs.dry_run
         run: |
           slug="${{ steps.generate.outputs.slug }}"
@@ -120,8 +121,27 @@ jobs:
 
           args=(--base master --head "$branch" --title "feat(blog): $slug" --body-file pr-body.md --label blog-draft)
           if [ "$LINT_OK" != "true" ]; then args+=(--draft --label needs-work); fi
-          gh pr create "${args[@]}"
+          pr_url=$(gh pr create "${args[@]}")
+          echo "$pr_url"
+          echo "pr_url=$pr_url" >> "$GITHUB_OUTPUT"
         env:
           GH_TOKEN: ${{ secrets.BLOG_PR_TOKEN || secrets.GITHUB_TOKEN }}
           BLOG_MODEL: ${{ vars.BLOG_MODEL }}
           LINT_OK: ${{ steps.generate.outputs.lint_ok }}
+
+      - name: Telegram - draft ready
+        if: steps.pr.outputs.pr_url != ''
+        run: node scripts/blog/notify.mjs "Blog draft ready (lint ok: ${LINT_OK}): ${PR_URL}"
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          LINT_OK: ${{ steps.generate.outputs.lint_ok }}
+          PR_URL: ${{ steps.pr.outputs.pr_url }}
+
+      - name: Telegram - failed
+        if: failure()
+        run: node scripts/blog/notify.mjs "Blog draft generation FAILED: ${RUN_URL}"
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
