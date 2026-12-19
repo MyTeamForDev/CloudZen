@@ -10,6 +10,7 @@ pillars:
       - What architecture does a small business site actually need on Azure?
       - When is a monolith the right call for a small team?
       - How do you keep an Azure bill predictable for a small app?
+      - Reverse proxy or API gateway for a small site? Why mine calls its Azure Function directly
   - id: Implementation
     weekday: 2
     keywords: [blazor, azure functions, dotnet, automation]

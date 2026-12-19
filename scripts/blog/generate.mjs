@@ -1,6 +1,6 @@
 // Blog draft generator: draft -> humanize -> lint -> write post + index.json.
 // Dependency-free (Node 20+). Config via env, never logs prompts, content or secrets.
-import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { lintPost, splitFrontmatter } from "./lint.mjs";
 
 const API_URL = process.env.ANTHROPIC_API_URL || "https://api.anthropic.com/v1/messages"; // override only for local tests
@@ -8,9 +8,11 @@ const TIMEOUT_MS = 120_000;
 const MAX_ATTEMPTS = 3;
 const CONTENT_DIR = "wwwroot/blog-content";
 const GUIDE_PATH = "content/blog/EDITORIAL_GUIDE.md";
+const VOICE_DIR = "scripts/blog/voice";
 
 const env = (name, fallback = "") => (process.env[name] || fallback).trim();
 const model = env("BLOG_MODEL", "claude-haiku-5-5");
+const humanizeModel = env("BLOG_HUMANIZE_MODEL", model); // voice pass only; may use a stronger model than draft/repair
 const input = {
   topic: env("TOPIC"),
   angle: env("ANGLE"),
@@ -31,7 +33,10 @@ async function describeApiError(response) {
   }
 }
 
-async function callClaude(system, user) {
+// Sonnet 5 rejects {"type":"disabled"} (API 400); it wants "between_tools" to stay non-thinking.
+const thinkingOff = (modelId) => (/^claude-sonnet-5/.test(modelId) ? { type: "between_tools" } : { type: "disabled" });
+
+async function callClaude(system, user, callModel = model) {
   const apiKey = env("ANTHROPIC_API_KEY");
   if (!apiKey) throw new Error("ANTHROPIC_API_KEY is not set.");
 
@@ -41,7 +46,7 @@ async function callClaude(system, user) {
         method: "POST",
         signal: AbortSignal.timeout(TIMEOUT_MS),
         headers: { "content-type": "application/json", "x-api-key": apiKey, "anthropic-version": "2023-06-01" },
-        body: JSON.stringify({ model, max_tokens: 8000, thinking: { type: "disabled" }, system, messages: [{ role: "user", content: user }] }),
+        body: JSON.stringify({ model: callModel, max_tokens: 8000, thinking: thinkingOff(callModel), system, messages: [{ role: "user", content: user }] }),
       });
       if (response.ok) {
         const data = await response.json();
@@ -79,8 +84,23 @@ function draftPrompt(guide) {
   return { system, user };
 }
 
+function loadVoiceSamples() {
+  if (!existsSync(VOICE_DIR)) return [];
+  return readdirSync(VOICE_DIR)
+    .filter((file) => /^positive-.*\.md$/.test(file))
+    .sort()
+    .map((file) => readFileSync(`${VOICE_DIR}/${file}`, "utf8").trim());
+}
+
+/** Few-shot voice samples, humanize pass only (where voice is applied): one copy per run, not per call. */
+function voiceSamples() {
+  const samples = loadVoiceSamples().map((text, i) => `<sample n="${i + 1}">\n${text}\n</sample>`);
+  if (samples.length === 0) return "";
+  return `\n\nVoice samples written by the author. Imitate ONLY rhythm, openings, analogy style and closers. Never introduce a fact, name, number, product, client or year that appears only in the samples, and never reuse a sentence or a closing line from them, not even reworded. Facts already in the draft or the owner's experience stay untouched, even if a sample names the same tool.\n\n${samples.join("\n\n")}`;
+}
+
 const humanizePrompt = (guide, draft) => ({
-  system: `You edit blog posts for voice. Apply section 2 of this guide. Keep every fact, link, heading, [[ADD:]] slot and the frontmatter keys unchanged. Never add invented experience: remove any first-person claim about the owner's setup, files, tools, outcomes or timing that is not in the draft's supplied facts. Always finish the whole post including the FAQ and CTA. Output only the full markdown file.\n\n${guide}`,
+  system: `You edit blog posts for voice. Apply section 2 of this guide. Keep every fact, link, heading, [[ADD:]] slot and the frontmatter keys unchanged. Never add invented experience: remove any first-person claim about the owner's setup, files, tools, outcomes or timing that is not in the draft's supplied facts. Always finish the whole post including the FAQ and CTA. Output only the full markdown file.\n\n${guide}${voiceSamples()}`,
   user: draft,
 });
 
@@ -152,19 +172,20 @@ async function main() {
   const draftRequest = draftPrompt(guide);
   const draft = stripFences(await callClaude(draftRequest.system, draftRequest.user));
   const humanizeRequest = humanizePrompt(guide, draft);
-  const humanized = stripFences(await callClaude(humanizeRequest.system, humanizeRequest.user));
+  const humanized = stripFences(await callClaude(humanizeRequest.system, humanizeRequest.user, humanizeModel));
 
   const { slug, text } = finalize(humanized, today);
   if (existingSlugs.includes(slug)) throw new Error(`Slug already exists: ${slug}.`);
 
   let finalText = fitExcerpt(text);
-  let failures = lintPost(finalText, { existingSlugs, slug, hasAngle: Boolean(input.angle) });
+  const lintOptions = { existingSlugs, slug, hasAngle: Boolean(input.angle), allowedText: `${input.topic}\n${input.angle}`, voiceSamples: loadVoiceSamples() };
+  let failures = lintPost(finalText, lintOptions);
   const fixable = failures.filter((failure) => isModelFixable(failure, Boolean(input.angle)));
   if (fixable.length > 0) {
     const repairRequest = repairPrompt(guide, finalText, fixable);
     const repaired = stripFences(await callClaude(repairRequest.system, repairRequest.user));
     const candidate = fitExcerpt(finalize(repaired, today, slug).text);
-    const remaining = lintPost(candidate, { existingSlugs, slug, hasAngle: Boolean(input.angle) });
+    const remaining = lintPost(candidate, lintOptions);
     // Keep the repair only if it did not make things worse.
     if (remaining.length <= failures.length) {
       finalText = candidate;
@@ -182,7 +203,7 @@ async function main() {
   writeFileSync("blog-lint-report.md", `${report}\n`);
   setOutput("slug", slug);
   setOutput("lint_ok", String(failures.length === 0));
-  console.log(`Draft written: ${postPath} (${failures.length} lint failures, model ${model}).`);
+  console.log(`Draft written: ${postPath} (${failures.length} lint failures, model ${model}, humanize ${humanizeModel}).`);
 }
 
 main().catch((error) => {

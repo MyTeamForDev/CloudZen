@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { experienceClaimFailures } from "./lint.mjs";
+import { experienceClaimFailures, sampleCopyFailures, sampleLeakFailures } from "./lint.mjs";
 
 const flagged = (text, hasAngle = false) => experienceClaimFailures(text, { hasAngle }).length;
 
@@ -36,6 +36,28 @@ test("with an angle, only aggregate claims fail", () => {
   assert.equal(flagged("Across my projects the same bug shows up.", true), 1);
   assert.equal(flagged("Most of my clients ask for this first.", true), 1);
   assert.equal(flagged("The mistake I see most often is skipping scope.", true), 1);
+});
+
+test("flags past-work verbs used by the voice samples when no angle was supplied", () => {
+  assert.equal(flagged("I checked the Azure Function first."), 1);
+  assert.equal(flagged("I kept looking at the service that was working."), 1);
+  assert.equal(flagged("Check the Azure Function first."), 0);
+});
+
+test("flags sample-only facts unless the topic or angle supplied them", () => {
+  assert.equal(sampleLeakFailures("Built for Miami-Dade schools.").length, 1);
+  assert.equal(sampleLeakFailures("My tool GeoFixly scores AI citability.", "Topic: GeoFixly launch").length, 0);
+  assert.equal(sampleLeakFailures("Nothing from the samples here.").length, 0);
+});
+
+test("flags sentences copied from a voice sample, except wording the angle supplied", () => {
+  const sample = "My site and my API live in two different places. Picking a component is not about what it does. It's about which jobs you are willing to do yourself.";
+  const post = (body) => `---\ntitle: T\n---\n${body}`;
+  assert.equal(sampleCopyFailures(post("My site and my API live in two different places."), [sample]).length, 1);
+  assert.equal(sampleCopyFailures(post("A component is defined by which jobs you are willing to do yourself."), [sample]).length, 1);
+  assert.equal(sampleCopyFailures(post("My site and my API live in two different places."), [sample], "my site and my api live in two different places").length, 0);
+  assert.equal(sampleCopyFailures(post("The Function owns CORS and rate limiting."), [sample]).length, 0);
+  assert.equal(sampleCopyFailures(post("My site and my API live in two different places."), []).length, 0);
 });
 
 test("caps the list at five failures plus a summary line", () => {
