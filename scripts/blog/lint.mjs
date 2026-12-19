@@ -72,12 +72,18 @@ function proseSentences(body) {
     .filter(Boolean);
 }
 
+const CLAUSE_BREAK = /[,;:]|\s[\u2014\u2013-]\s|\sbut\s/i;
+
+/** The gap exemption covers only the clause that admits the gap, so "In 10 years at X, I never worried" still fails on its tenure clause. */
+const hasClaim = (sentence, patterns) => {
+  const segments = ADMITS_GAP.test(sentence) ? sentence.split(CLAUSE_BREAK) : [sentence];
+  return segments.some((segment) => !ADMITS_GAP.test(segment) && patterns.some((pattern) => pattern.test(segment)));
+};
+
 /** @returns {string[]} one failure per offending sentence (max 5) */
 export function experienceClaimFailures(body, { hasAngle = false } = {}) {
   const patterns = hasAngle ? AGGREGATE_CLAIMS : [...EXPERIENCE_CLAIMS, ...AGGREGATE_CLAIMS];
-  const hits = proseSentences(body).filter(
-    (sentence) => !sentence.includes("?") && !ADMITS_GAP.test(sentence) && patterns.some((pattern) => pattern.test(sentence)),
-  );
+  const hits = proseSentences(body).filter((sentence) => !sentence.includes("?") && hasClaim(sentence, patterns));
   const shown = hits.slice(0, 5).map((sentence) => {
     const text = sentence.length > 110 ? `${sentence.slice(0, 107)}...` : sentence;
     return `Unsupported experience claim: "${text}" (rewrite as advice or say it was not measured).`;

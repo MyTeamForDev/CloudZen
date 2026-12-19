@@ -38,6 +38,13 @@ test("with an angle, only aggregate claims fail", () => {
   assert.equal(flagged("The mistake I see most often is skipping scope.", true), 1);
 });
 
+test("a gap admission exempts only its own clause", () => {
+  assert.equal(flagged("In 10 years building enterprise systems for government clients, I never once worried about search."), 1);
+  assert.equal(flagged("I have not measured it, but I built this for my clients."), 1);
+  assert.equal(flagged("I have not measured it, so treat the number as a guess."), 0);
+  assert.equal(flagged("I never measured it."), 0);
+});
+
 test("caps the list at five failures plus a summary line", () => {
   const text = Array.from({ length: 8 }, () => "I have built this.").join(" ");
   const failures = experienceClaimFailures(text);
