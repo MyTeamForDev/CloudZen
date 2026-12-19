@@ -73,7 +73,7 @@ function draftPrompt(guide) {
       ? `Owner's real experience (the ONLY first-person facts you may use):\n${input.angle}`
       : "No owner experience supplied. Do not invent any. Use [[ADD: ...]] slots where a real detail belongs.",
     "Every first-person claim about the owner's setup, files, tools, outcomes or timing must come from the supplied experience; if it says something was not measured or is unknown, state that plainly in the text instead of leaving an [[ADD:]] slot; do not add any (no local files, no tools or steps the owner did not state). General technical advice must be phrased as advice (\"check X\"), not as something the owner did.",
-    "Hard limits the lint will enforce: title at most 58 characters; excerpt between 145 and 155 characters; body 1000 to 1300 words (write full sections, not summaries); a blockquote starting with **In short**; a final section headed exactly '## FAQ'; at least 2 outbound https links to official docs or primary sources; at least one internal link to /services or /contact; no emoji; at most 2 em dashes.",
+    "Hard limits the lint will enforce: title at most 58 characters; excerpt between 145 and 155 characters; body 1000 to 1300 words (write full sections, not summaries); an 'In short' box written exactly as a blockquote whose first line is `> **In short**` followed by lines like `> - point` (the bold label sits inside the blockquote, on its own `>` line); a final section headed exactly '## FAQ'; at least 2 outbound https links to two DIFFERENT official docs or primary sources (for example a spec and a vendor doc); at least one internal link to /services or /contact; no emoji; at most 2 em dashes.",
     "Output only the markdown file: frontmatter first (slug, title, excerpt, lang, pillar, tags as [a, b]), then the body. The slug is short, lowercase-hyphen, keyword-first.",
   ].filter(Boolean).join("\n\n");
   return { system, user };
@@ -99,12 +99,14 @@ function fitExcerpt(markdown) {
 }
 
 const repairPrompt = (guide, post, failures) => ({
-  system: `You fix specific lint failures in a blog post. Change only what is needed to fix them. Keep every fact, link, heading and [[ADD:]] slot; never add invented experience or first-person claims. Keep the frontmatter keys. Output only the full markdown file.\n\n${guide}`,
+  system: `You fix specific lint failures in a blog post. Change only what is needed to fix them. Keep every fact, link and heading. Keep every [[ADD:]] slot unless it is listed below; to fix a listed slot, delete the sentence, or say plainly that the detail was not measured; never invent a value. Never add invented experience or first-person claims. Keep the frontmatter keys. Output only the full markdown file.\n\n${guide}`,
   user: `Lint failures to fix:\n${failures.map((f) => `- ${f}`).join("\n")}\n\nPost:\n${post}`,
 });
 
-// Needs the owner (real experience) or a new topic: a model rewrite cannot fix these.
-const isModelFixable = (failure) => !failure.startsWith("Unfilled [[ADD:") && !failure.startsWith("Duplicate slug");
+// Duplicate slug needs a new topic. An [[ADD:]] slot needs the owner, unless the owner already supplied
+// an angle: then the model must drop the slot or say plainly the detail was not measured.
+const isModelFixable = (failure, hasAngle) =>
+  !failure.startsWith("Duplicate slug") && (hasAngle || !failure.startsWith("Unfilled [[ADD:"));
 
 const stripFences = (text) => text.replace(/^```(?:markdown|md)?\r?\n/, "").replace(/\r?\n```\s*$/, "").trim();
 
@@ -157,7 +159,7 @@ async function main() {
 
   let finalText = fitExcerpt(text);
   let failures = lintPost(finalText, { existingSlugs, slug });
-  const fixable = failures.filter(isModelFixable);
+  const fixable = failures.filter((failure) => isModelFixable(failure, Boolean(input.angle)));
   if (fixable.length > 0) {
     const repairRequest = repairPrompt(guide, finalText, fixable);
     const repaired = stripFences(await callClaude(repairRequest.system, repairRequest.user));
