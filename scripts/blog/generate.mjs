@@ -41,11 +41,11 @@ async function callClaude(system, user) {
         method: "POST",
         signal: AbortSignal.timeout(TIMEOUT_MS),
         headers: { "content-type": "application/json", "x-api-key": apiKey, "anthropic-version": "2023-06-01" },
-        body: JSON.stringify({ model, max_tokens: 8000, system, messages: [{ role: "user", content: user }] }),
+        body: JSON.stringify({ model, max_tokens: 8000, thinking: { type: "disabled" }, system, messages: [{ role: "user", content: user }] }),
       });
       if (response.ok) {
         const data = await response.json();
-        console.log(`Call ok: stop_reason=${data.stop_reason}, output_tokens=${data.usage?.output_tokens}.`);
+        console.log(`Call ok: stop_reason=${data.stop_reason}, output_tokens=${data.usage?.output_tokens}, blocks=${data.content.map((b) => b.type).join(",")}.`);
         if (data.stop_reason === "max_tokens") throw new Error("Output hit max_tokens: draft would be truncated.");
         return data.content.filter((block) => block.type === "text").map((block) => block.text).join("");
       }
