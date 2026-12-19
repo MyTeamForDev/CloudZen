@@ -4,7 +4,7 @@
 # 'master'. Merging the PR is the human approval; the existing SWA workflow deploys it.
 # Spec: docs/specs/blog.md · Feature: docs/03-features/06_FEATURE_BLOG.md
 #
-# Requires: secret ANTHROPIC_API_KEY; optional var BLOG_MODEL; optional secret BLOG_PR_TOKEN (PAT, so the
+# Requires: secret ANTHROPIC_BLOG_KEY; optional var BLOG_MODEL; optional secret BLOG_PR_TOKEN (PAT, so the
 # PR build check runs); repo setting "Allow GitHub Actions to create and approve pull requests".
 
 name: Blog daily draft
@@ -76,7 +76,7 @@ jobs:
         if: steps.guard.outputs.skip != 'true'
         run: node scripts/blog/generate.mjs
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_BLOG_KEY }}
           BLOG_MODEL: ${{ vars.BLOG_MODEL }}
           TOPIC: ${{ inputs.topic }}
           ANGLE: ${{ inputs.angle }}
