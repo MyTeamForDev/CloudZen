@@ -9,7 +9,7 @@ const MAX_ATTEMPTS = 3;
 const CONTENT_DIR = "wwwroot/blog-content";
 const GUIDE_PATH = "content/blog/EDITORIAL_GUIDE.md";
 
-const env = (name, fallback = "") => (process.env[name] ?? fallback).trim();
+const env = (name, fallback = "") => (process.env[name] || fallback).trim();
 const model = env("BLOG_MODEL", "claude-haiku-5-5");
 const input = {
   topic: env("TOPIC"),
@@ -21,6 +21,16 @@ const input = {
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const isRetryable = (status) => status === 429 || status === 529 || status >= 500;
 
+/** API error type + message only (never the request, so no prompt or key can leak). */
+async function describeApiError(response) {
+  try {
+    const { error } = await response.json();
+    return `${error?.type ?? "unknown"}: ${String(error?.message ?? "").slice(0, 200)}`;
+  } catch {
+    return "unreadable error body";
+  }
+}
+
 async function callClaude(system, user) {
   const apiKey = env("ANTHROPIC_API_KEY");
   if (!apiKey) throw new Error("ANTHROPIC_API_KEY is not set.");
@@ -31,14 +41,16 @@ async function callClaude(system, user) {
         method: "POST",
         signal: AbortSignal.timeout(TIMEOUT_MS),
         headers: { "content-type": "application/json", "x-api-key": apiKey, "anthropic-version": "2023-06-01" },
-        body: JSON.stringify({ model, max_tokens: 6000, system, messages: [{ role: "user", content: user }] }),
+        body: JSON.stringify({ model, max_tokens: 8000, thinking: { type: "disabled" }, system, messages: [{ role: "user", content: user }] }),
       });
       if (response.ok) {
         const data = await response.json();
+        console.log(`Call ok: stop_reason=${data.stop_reason}, output_tokens=${data.usage?.output_tokens}, blocks=${data.content.map((b) => b.type).join(",")}.`);
+        if (data.stop_reason === "max_tokens") throw new Error("Output hit max_tokens: draft would be truncated.");
         return data.content.filter((block) => block.type === "text").map((block) => block.text).join("");
       }
       if (!isRetryable(response.status) || attempt === MAX_ATTEMPTS) {
-        throw new Error(`Anthropic API status ${response.status}.`);
+        throw new Error(`Anthropic API status ${response.status}: ${await describeApiError(response)}`);
       }
       console.log(`Attempt ${attempt} failed with status ${response.status}; retrying.`);
     } catch (error) {
@@ -60,13 +72,15 @@ function draftPrompt(guide) {
     input.angle
       ? `Owner's real experience (the ONLY first-person facts you may use):\n${input.angle}`
       : "No owner experience supplied. Do not invent any. Use [[ADD: ...]] slots where a real detail belongs.",
+    "Every first-person claim about the owner's setup, files, tools, outcomes or timing must come from the supplied experience; do not add any (no local files, no tools or steps the owner did not state). General technical advice must be phrased as advice (\"check X\"), not as something the owner did.",
+    "Hard limits the lint will enforce: title at most 58 characters; excerpt between 145 and 155 characters; body 1000 to 1300 words (write full sections, not summaries); a blockquote starting with **In short**; a final section headed exactly '## FAQ'; at least 2 outbound https links to official docs or primary sources; at least one internal link to /services or /contact; no emoji; at most 2 em dashes.",
     "Output only the markdown file: frontmatter first (slug, title, excerpt, lang, pillar, tags as [a, b]), then the body. The slug is short, lowercase-hyphen, keyword-first.",
   ].filter(Boolean).join("\n\n");
   return { system, user };
 }
 
 const humanizePrompt = (guide, draft) => ({
-  system: `You edit blog posts for voice. Apply section 2 of this guide. Keep every fact, link, heading, [[ADD:]] slot and the frontmatter keys unchanged. Never add invented experience. Output only the full markdown file.\n\n${guide}`,
+  system: `You edit blog posts for voice. Apply section 2 of this guide. Keep every fact, link, heading, [[ADD:]] slot and the frontmatter keys unchanged. Never add invented experience: remove any first-person claim about the owner's setup, files, tools, outcomes or timing that is not in the draft's supplied facts. Always finish the whole post including the FAQ and CTA. Output only the full markdown file.\n\n${guide}`,
   user: draft,
 });
 
