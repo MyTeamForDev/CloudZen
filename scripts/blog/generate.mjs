@@ -72,7 +72,7 @@ function draftPrompt(guide) {
     input.angle
       ? `Owner's real experience (the ONLY first-person facts you may use):\n${input.angle}`
       : "No owner experience supplied. Do not invent any. Use [[ADD: ...]] slots where a real detail belongs.",
-    "Every first-person claim about the owner's setup, files, tools, outcomes or timing must come from the supplied experience; do not add any (no local files, no tools or steps the owner did not state). General technical advice must be phrased as advice (\"check X\"), not as something the owner did.",
+    "Every first-person claim about the owner's setup, files, tools, outcomes or timing must come from the supplied experience; if it says something was not measured or is unknown, state that plainly in the text instead of leaving an [[ADD:]] slot; do not add any (no local files, no tools or steps the owner did not state). General technical advice must be phrased as advice (\"check X\"), not as something the owner did.",
     "Hard limits the lint will enforce: title at most 58 characters; excerpt between 145 and 155 characters; body 1000 to 1300 words (write full sections, not summaries); a blockquote starting with **In short**; a final section headed exactly '## FAQ'; at least 2 outbound https links to official docs or primary sources; at least one internal link to /services or /contact; no emoji; at most 2 em dashes.",
     "Output only the markdown file: frontmatter first (slug, title, excerpt, lang, pillar, tags as [a, b]), then the body. The slug is short, lowercase-hyphen, keyword-first.",
   ].filter(Boolean).join("\n\n");
@@ -83,6 +83,20 @@ const humanizePrompt = (guide, draft) => ({
   system: `You edit blog posts for voice. Apply section 2 of this guide. Keep every fact, link, heading, [[ADD:]] slot and the frontmatter keys unchanged. Never add invented experience: remove any first-person claim about the owner's setup, files, tools, outcomes or timing that is not in the draft's supplied facts. Always finish the whole post including the FAQ and CTA. Output only the full markdown file.\n\n${guide}`,
   user: draft,
 });
+
+const EXCERPT_MAX = 160;
+
+/** Models cannot count characters: trim an over-long excerpt at a sentence or word boundary. */
+function fitExcerpt(markdown) {
+  const match = /^excerpt: (.*)$/m.exec(markdown);
+  if (!match || match[1].length <= EXCERPT_MAX) return markdown;
+  const window = match[1].slice(0, EXCERPT_MAX);
+  const sentenceEnd = Math.max(window.lastIndexOf(". "), window.lastIndexOf("? "), window.endsWith(".") ? window.length - 1 : -1);
+  const trimmed = sentenceEnd >= 140
+    ? window.slice(0, sentenceEnd + 1)
+    : `${window.slice(0, window.lastIndexOf(" ", EXCERPT_MAX - 1)).replace(/[,;:\s]+$/, "")}\u2026`;
+  return markdown.replace(/^excerpt: .*$/m, () => `excerpt: ${trimmed}`);
+}
 
 const repairPrompt = (guide, post, failures) => ({
   system: `You fix specific lint failures in a blog post. Change only what is needed to fix them. Keep every fact, link, heading and [[ADD:]] slot; never add invented experience or first-person claims. Keep the frontmatter keys. Output only the full markdown file.\n\n${guide}`,
@@ -141,13 +155,13 @@ async function main() {
   const { slug, text } = finalize(humanized, today);
   if (existingSlugs.includes(slug)) throw new Error(`Slug already exists: ${slug}.`);
 
-  let finalText = text;
+  let finalText = fitExcerpt(text);
   let failures = lintPost(finalText, { existingSlugs, slug });
   const fixable = failures.filter(isModelFixable);
   if (fixable.length > 0) {
     const repairRequest = repairPrompt(guide, finalText, fixable);
     const repaired = stripFences(await callClaude(repairRequest.system, repairRequest.user));
-    const candidate = finalize(repaired, today, slug).text;
+    const candidate = fitExcerpt(finalize(repaired, today, slug).text);
     const remaining = lintPost(candidate, { existingSlugs, slug });
     // Keep the repair only if it did not make things worse.
     if (remaining.length <= failures.length) {
