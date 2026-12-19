@@ -12,6 +12,7 @@ const VOICE_DIR = "scripts/blog/voice";
 
 const env = (name, fallback = "") => (process.env[name] || fallback).trim();
 const model = env("BLOG_MODEL", "claude-haiku-5-5");
+const humanizeModel = env("BLOG_HUMANIZE_MODEL", model); // voice pass only; may use a stronger model than draft/repair
 const input = {
   topic: env("TOPIC"),
   angle: env("ANGLE"),
@@ -32,7 +33,7 @@ async function describeApiError(response) {
   }
 }
 
-async function callClaude(system, user) {
+async function callClaude(system, user, callModel = model) {
   const apiKey = env("ANTHROPIC_API_KEY");
   if (!apiKey) throw new Error("ANTHROPIC_API_KEY is not set.");
 
@@ -42,7 +43,7 @@ async function callClaude(system, user) {
         method: "POST",
         signal: AbortSignal.timeout(TIMEOUT_MS),
         headers: { "content-type": "application/json", "x-api-key": apiKey, "anthropic-version": "2023-06-01" },
-        body: JSON.stringify({ model, max_tokens: 8000, thinking: { type: "disabled" }, system, messages: [{ role: "user", content: user }] }),
+        body: JSON.stringify({ model: callModel, max_tokens: 8000, thinking: { type: "disabled" }, system, messages: [{ role: "user", content: user }] }),
       });
       if (response.ok) {
         const data = await response.json();
@@ -164,7 +165,7 @@ async function main() {
   const draftRequest = draftPrompt(guide);
   const draft = stripFences(await callClaude(draftRequest.system, draftRequest.user));
   const humanizeRequest = humanizePrompt(guide, draft);
-  const humanized = stripFences(await callClaude(humanizeRequest.system, humanizeRequest.user));
+  const humanized = stripFences(await callClaude(humanizeRequest.system, humanizeRequest.user, humanizeModel));
 
   const { slug, text } = finalize(humanized, today);
   if (existingSlugs.includes(slug)) throw new Error(`Slug already exists: ${slug}.`);
@@ -195,7 +196,7 @@ async function main() {
   writeFileSync("blog-lint-report.md", `${report}\n`);
   setOutput("slug", slug);
   setOutput("lint_ok", String(failures.length === 0));
-  console.log(`Draft written: ${postPath} (${failures.length} lint failures, model ${model}).`);
+  console.log(`Draft written: ${postPath} (${failures.length} lint failures, model ${model}, humanize ${humanizeModel}).`);
 }
 
 main().catch((error) => {
