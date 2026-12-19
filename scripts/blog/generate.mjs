@@ -33,6 +33,9 @@ async function describeApiError(response) {
   }
 }
 
+// Sonnet 5 rejects {"type":"disabled"} (API 400); it wants "between_tools" to stay non-thinking.
+const thinkingOff = (modelId) => (/^claude-sonnet-5/.test(modelId) ? { type: "between_tools" } : { type: "disabled" });
+
 async function callClaude(system, user, callModel = model) {
   const apiKey = env("ANTHROPIC_API_KEY");
   if (!apiKey) throw new Error("ANTHROPIC_API_KEY is not set.");
@@ -43,7 +46,7 @@ async function callClaude(system, user, callModel = model) {
         method: "POST",
         signal: AbortSignal.timeout(TIMEOUT_MS),
         headers: { "content-type": "application/json", "x-api-key": apiKey, "anthropic-version": "2023-06-01" },
-        body: JSON.stringify({ model: callModel, max_tokens: 8000, thinking: { type: "disabled" }, system, messages: [{ role: "user", content: user }] }),
+        body: JSON.stringify({ model: callModel, max_tokens: 8000, thinking: thinkingOff(callModel), system, messages: [{ role: "user", content: user }] }),
       });
       if (response.ok) {
         const data = await response.json();
