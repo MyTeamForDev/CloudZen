@@ -84,15 +84,19 @@ function draftPrompt(guide) {
   return { system, user };
 }
 
-/** Few-shot voice samples, humanize pass only (where voice is applied): one copy per run, not per call. */
-function voiceSamples() {
-  if (!existsSync(VOICE_DIR)) return "";
-  const samples = readdirSync(VOICE_DIR)
+function loadVoiceSamples() {
+  if (!existsSync(VOICE_DIR)) return [];
+  return readdirSync(VOICE_DIR)
     .filter((file) => /^positive-.*\.md$/.test(file))
     .sort()
-    .map((file, i) => `<sample n="${i + 1}">\n${readFileSync(`${VOICE_DIR}/${file}`, "utf8").trim()}\n</sample>`);
+    .map((file) => readFileSync(`${VOICE_DIR}/${file}`, "utf8").trim());
+}
+
+/** Few-shot voice samples, humanize pass only (where voice is applied): one copy per run, not per call. */
+function voiceSamples() {
+  const samples = loadVoiceSamples().map((text, i) => `<sample n="${i + 1}">\n${text}\n</sample>`);
   if (samples.length === 0) return "";
-  return `\n\nVoice samples written by the author. Imitate ONLY rhythm, openings, analogy style and closers. Never introduce a fact, name, number, product, client or year that appears only in the samples, and never copy a sentence. Facts already in the draft or the owner's experience stay untouched, even if a sample names the same tool.\n\n${samples.join("\n\n")}`;
+  return `\n\nVoice samples written by the author. Imitate ONLY rhythm, openings, analogy style and closers. Never introduce a fact, name, number, product, client or year that appears only in the samples, and never reuse a sentence or a closing line from them, not even reworded. Facts already in the draft or the owner's experience stay untouched, even if a sample names the same tool.\n\n${samples.join("\n\n")}`;
 }
 
 const humanizePrompt = (guide, draft) => ({
@@ -174,7 +178,7 @@ async function main() {
   if (existingSlugs.includes(slug)) throw new Error(`Slug already exists: ${slug}.`);
 
   let finalText = fitExcerpt(text);
-  const lintOptions = { existingSlugs, slug, hasAngle: Boolean(input.angle), allowedText: `${input.topic}\n${input.angle}` };
+  const lintOptions = { existingSlugs, slug, hasAngle: Boolean(input.angle), allowedText: `${input.topic}\n${input.angle}`, voiceSamples: loadVoiceSamples() };
   let failures = lintPost(finalText, lintOptions);
   const fixable = failures.filter((failure) => isModelFixable(failure, Boolean(input.angle)));
   if (fixable.length > 0) {
