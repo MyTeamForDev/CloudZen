@@ -41,10 +41,12 @@ async function callClaude(system, user) {
         method: "POST",
         signal: AbortSignal.timeout(TIMEOUT_MS),
         headers: { "content-type": "application/json", "x-api-key": apiKey, "anthropic-version": "2023-06-01" },
-        body: JSON.stringify({ model, max_tokens: 6000, system, messages: [{ role: "user", content: user }] }),
+        body: JSON.stringify({ model, max_tokens: 8000, system, messages: [{ role: "user", content: user }] }),
       });
       if (response.ok) {
         const data = await response.json();
+        console.log(`Call ok: stop_reason=${data.stop_reason}, output_tokens=${data.usage?.output_tokens}.`);
+        if (data.stop_reason === "max_tokens") throw new Error("Output hit max_tokens: draft would be truncated.");
         return data.content.filter((block) => block.type === "text").map((block) => block.text).join("");
       }
       if (!isRetryable(response.status) || attempt === MAX_ATTEMPTS) {
@@ -70,13 +72,14 @@ function draftPrompt(guide) {
     input.angle
       ? `Owner's real experience (the ONLY first-person facts you may use):\n${input.angle}`
       : "No owner experience supplied. Do not invent any. Use [[ADD: ...]] slots where a real detail belongs.",
+    "Every first-person claim about the owner's setup, files, tools, outcomes or timing must come from the supplied experience; do not add any (no local files, no tools or steps the owner did not state). General technical advice must be phrased as advice (\"check X\"), not as something the owner did.",
     "Output only the markdown file: frontmatter first (slug, title, excerpt, lang, pillar, tags as [a, b]), then the body. The slug is short, lowercase-hyphen, keyword-first.",
   ].filter(Boolean).join("\n\n");
   return { system, user };
 }
 
 const humanizePrompt = (guide, draft) => ({
-  system: `You edit blog posts for voice. Apply section 2 of this guide. Keep every fact, link, heading, [[ADD:]] slot and the frontmatter keys unchanged. Never add invented experience. Output only the full markdown file.\n\n${guide}`,
+  system: `You edit blog posts for voice. Apply section 2 of this guide. Keep every fact, link, heading, [[ADD:]] slot and the frontmatter keys unchanged. Never add invented experience: remove any first-person claim about the owner's setup, files, tools, outcomes or timing that is not in the draft's supplied facts. Always finish the whole post including the FAQ and CTA. Output only the full markdown file.\n\n${guide}`,
   user: draft,
 });
 
