@@ -94,11 +94,16 @@ const isModelFixable = (failure) => !failure.startsWith("Unfilled [[ADD:") && !f
 
 const stripFences = (text) => text.replace(/^```(?:markdown|md)?\r?\n/, "").replace(/\r?\n```\s*$/, "").trim();
 
+const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+){1,9}$/;
+const slugFromTitle = (title) =>
+  title.toLowerCase().replace(/[^a-z0-9\s-]/g, "").split(/[\s-]+/).filter(Boolean).slice(0, 8).join("-");
+
 /** Deterministic frontmatter: model proposes, script owns dates/status/lang. */
 function finalize(markdown, today, knownSlug = "") {
   const { meta, body } = splitFrontmatter(markdown);
-  const slug = knownSlug || (meta.slug ?? "").replace(/^["']|["']$/g, "");
-  if (!/^[a-z0-9]+(-[a-z0-9]+){1,9}$/.test(slug)) throw new Error("Model returned an invalid slug.");
+  const proposed = (meta.slug ?? "").replace(/^["']|["']$/g, "");
+  const slug = knownSlug || (SLUG_PATTERN.test(proposed) ? proposed : slugFromTitle(meta.title ?? ""));
+  if (!SLUG_PATTERN.test(slug)) throw new Error("Could not build a valid slug from the model output.");
   const front = [
     "---",
     `title: ${meta.title ?? ""}`,
