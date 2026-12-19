@@ -1,4 +1,4 @@
-# Blog daily draft (manual dispatch only, no cron yet; empty topic = auto-pick from topics.yml).
+# Blog daily draft (cron Mon-Fri 11:00 UTC + manual dispatch; empty topic = auto-pick from topics.yml).
 #
 # Generates one post with the Anthropic API (draft -> humanize -> lint), then opens a PR to
 # 'master'. Merging the PR is the human approval; the existing SWA workflow deploys it.
@@ -10,6 +10,8 @@
 name: Blog daily draft
 
 on:
+  schedule:
+    - cron: '0 11 * * 1-5' # UTC; pick-topic.mjs also keys the pillar off the UTC weekday
   workflow_dispatch:
     inputs:
       topic:
