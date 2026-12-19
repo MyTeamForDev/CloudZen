@@ -9,7 +9,7 @@ const MAX_ATTEMPTS = 3;
 const CONTENT_DIR = "wwwroot/blog-content";
 const GUIDE_PATH = "content/blog/EDITORIAL_GUIDE.md";
 
-const env = (name, fallback = "") => (process.env[name] ?? fallback).trim();
+const env = (name, fallback = "") => (process.env[name] || fallback).trim();
 const model = env("BLOG_MODEL", "claude-haiku-5-5");
 const input = {
   topic: env("TOPIC"),
