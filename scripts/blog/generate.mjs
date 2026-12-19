@@ -72,7 +72,7 @@ function draftPrompt(guide) {
     input.angle
       ? `Owner's real experience (the ONLY first-person facts you may use):\n${input.angle}`
       : "No owner experience supplied. Do not invent any. Use [[ADD: ...]] slots where a real detail belongs.",
-    "Every first-person claim about the owner's setup, files, tools, outcomes or timing must come from the supplied experience; do not add any (no local files, no tools or steps the owner did not state). General technical advice must be phrased as advice (\"check X\"), not as something the owner did.",
+    "Every first-person claim about the owner's setup, files, tools, outcomes or timing must come from the supplied experience; if it says something was not measured or is unknown, state that plainly in the text instead of leaving an [[ADD:]] slot; do not add any (no local files, no tools or steps the owner did not state). General technical advice must be phrased as advice (\"check X\"), not as something the owner did.",
     "Hard limits the lint will enforce: title at most 58 characters; excerpt between 145 and 155 characters; body 1000 to 1300 words (write full sections, not summaries); a blockquote starting with **In short**; a final section headed exactly '## FAQ'; at least 2 outbound https links to official docs or primary sources; at least one internal link to /services or /contact; no emoji; at most 2 em dashes.",
     "Output only the markdown file: frontmatter first (slug, title, excerpt, lang, pillar, tags as [a, b]), then the body. The slug is short, lowercase-hyphen, keyword-first.",
   ].filter(Boolean).join("\n\n");
@@ -84,13 +84,40 @@ const humanizePrompt = (guide, draft) => ({
   user: draft,
 });
 
+const EXCERPT_MAX = 160;
+
+/** Models cannot count characters: trim an over-long excerpt at a sentence or word boundary. */
+function fitExcerpt(markdown) {
+  const match = /^excerpt: (.*)$/m.exec(markdown);
+  if (!match || match[1].length <= EXCERPT_MAX) return markdown;
+  const window = match[1].slice(0, EXCERPT_MAX);
+  const sentenceEnd = Math.max(window.lastIndexOf(". "), window.lastIndexOf("? "), window.endsWith(".") ? window.length - 1 : -1);
+  const trimmed = sentenceEnd >= 140
+    ? window.slice(0, sentenceEnd + 1)
+    : `${window.slice(0, window.lastIndexOf(" ", EXCERPT_MAX - 1)).replace(/[,;:\s]+$/, "")}\u2026`;
+  return markdown.replace(/^excerpt: .*$/m, () => `excerpt: ${trimmed}`);
+}
+
+const repairPrompt = (guide, post, failures) => ({
+  system: `You fix specific lint failures in a blog post. Change only what is needed to fix them. Keep every fact, link, heading and [[ADD:]] slot; never add invented experience or first-person claims. Keep the frontmatter keys. Output only the full markdown file.\n\n${guide}`,
+  user: `Lint failures to fix:\n${failures.map((f) => `- ${f}`).join("\n")}\n\nPost:\n${post}`,
+});
+
+// Needs the owner (real experience) or a new topic: a model rewrite cannot fix these.
+const isModelFixable = (failure) => !failure.startsWith("Unfilled [[ADD:") && !failure.startsWith("Duplicate slug");
+
 const stripFences = (text) => text.replace(/^```(?:markdown|md)?\r?\n/, "").replace(/\r?\n```\s*$/, "").trim();
 
+const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+){1,9}$/;
+const slugFromTitle = (title) =>
+  title.toLowerCase().replace(/[^a-z0-9\s-]/g, "").split(/[\s-]+/).filter(Boolean).slice(0, 8).join("-");
+
 /** Deterministic frontmatter: model proposes, script owns dates/status/lang. */
-function finalize(markdown, today) {
+function finalize(markdown, today, knownSlug = "") {
   const { meta, body } = splitFrontmatter(markdown);
-  const slug = (meta.slug ?? "").replace(/^["']|["']$/g, "");
-  if (!/^[a-z0-9]+(-[a-z0-9]+){1,9}$/.test(slug)) throw new Error("Model returned an invalid slug.");
+  const proposed = (meta.slug ?? "").replace(/^["']|["']$/g, "");
+  const slug = knownSlug || (SLUG_PATTERN.test(proposed) ? proposed : slugFromTitle(meta.title ?? ""));
+  if (!SLUG_PATTERN.test(slug)) throw new Error("Could not build a valid slug from the model output.");
   const front = [
     "---",
     `title: ${meta.title ?? ""}`,
@@ -126,12 +153,27 @@ async function main() {
   const humanized = stripFences(await callClaude(humanizeRequest.system, humanizeRequest.user));
 
   const { slug, text } = finalize(humanized, today);
-  const failures = lintPost(text, { existingSlugs, slug });
   if (existingSlugs.includes(slug)) throw new Error(`Slug already exists: ${slug}.`);
+
+  let finalText = fitExcerpt(text);
+  let failures = lintPost(finalText, { existingSlugs, slug });
+  const fixable = failures.filter(isModelFixable);
+  if (fixable.length > 0) {
+    const repairRequest = repairPrompt(guide, finalText, fixable);
+    const repaired = stripFences(await callClaude(repairRequest.system, repairRequest.user));
+    const candidate = fitExcerpt(finalize(repaired, today, slug).text);
+    const remaining = lintPost(candidate, { existingSlugs, slug });
+    // Keep the repair only if it did not make things worse.
+    if (remaining.length <= failures.length) {
+      finalText = candidate;
+      failures = remaining;
+    }
+    console.log(`Repair pass: ${fixable.length} fixable failures before, ${failures.length} total after.`);
+  }
 
   const postPath = `${CONTENT_DIR}/${slug}.md`;
   if (existsSync(postPath)) throw new Error(`File already exists: ${postPath}.`);
-  writeFileSync(postPath, text);
+  writeFileSync(postPath, finalText);
   writeFileSync(indexPath, `${JSON.stringify([...index, `${slug}.md`].sort(), null, 2)}\n`);
 
   const report = failures.length ? failures.map((f) => `- ${f}`).join("\n") : "Lint passed.";
