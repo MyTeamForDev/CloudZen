@@ -72,7 +72,7 @@ function draftPrompt(guide) {
     input.angle
       ? `Owner's real experience (the ONLY first-person facts you may use):\n${input.angle}`
       : "No owner experience supplied. Do not invent any. Use [[ADD: ...]] slots where a real detail belongs.",
-    "Every first-person claim about the owner's setup, files, tools, outcomes or timing must come from the supplied experience; if it says something was not measured or is unknown, state that plainly in the text instead of leaving an [[ADD:]] slot; do not add any (no local files, no tools or steps the owner did not state). General technical advice must be phrased as advice (\"check X\"), not as something the owner did.",
+    "Every first-person claim about the owner's setup, files, tools, outcomes or timing must come from the supplied experience; if it says something was not measured or is unknown, state that plainly in the text instead of leaving an [[ADD:]] slot; do not add any (no local files, no tools or steps the owner did not state). General technical advice must be phrased as advice (\"check X\"), not as something the owner did. Never write \"I see most often\", \"in my experience\", \"my clients/projects\", \"I have built/seen/worked\" or any claim about past work, clients, habits or years unless the supplied experience says it; the lint rejects those sentences.",
     "Hard limits the lint will enforce: title at most 58 characters; excerpt between 145 and 155 characters; body 1200 to 1400 words (aim for about 1300; models run 10-15% short, and the lint rejects anything under 900; write full sections, not summaries); an 'In short' box written exactly as a blockquote whose first line is `> **In short**` followed by lines like `> - point` (the bold label sits inside the blockquote, on its own `>` line); a final section headed exactly '## FAQ'; at least 2 outbound https links to two DIFFERENT official docs or primary sources (for example a spec and a vendor doc); at least one internal link to /services or /contact; no emoji; at most 2 em dashes.",
     "Output only the markdown file: frontmatter first (slug, title, excerpt, lang, pillar, tags as [a, b]), then the body. The slug is short, lowercase-hyphen, keyword-first.",
   ].filter(Boolean).join("\n\n");
@@ -99,7 +99,7 @@ function fitExcerpt(markdown) {
 }
 
 const repairPrompt = (guide, post, failures) => ({
-  system: `You fix specific lint failures in a blog post. Change only what is needed to fix them. Keep every fact, link and heading. Keep every [[ADD:]] slot unless it is listed below; to fix a listed slot, delete the sentence, or say plainly that the detail was not measured; never invent a value. Never add invented experience or first-person claims. Keep the frontmatter keys. Output only the full markdown file.\n\n${guide}`,
+  system: `You fix specific lint failures in a blog post. Change only what is needed to fix them. Keep every fact, link and heading. Keep every [[ADD:]] slot unless it is listed below; to fix a listed slot, delete the sentence, or say plainly that the detail was not measured; never invent a value. Never add invented experience or first-person claims. To fix an 'Unsupported experience claim', rewrite that sentence as plain advice or a general observation (\"teams often...\", \"check X\"), or say plainly that it was not measured; do not just reword the claim. Keep the frontmatter keys. Output only the full markdown file.\n\n${guide}`,
   user: `Lint failures to fix:\n${failures.map((f) => `- ${f}`).join("\n")}\n\nPost:\n${post}`,
 });
 
@@ -158,13 +158,13 @@ async function main() {
   if (existingSlugs.includes(slug)) throw new Error(`Slug already exists: ${slug}.`);
 
   let finalText = fitExcerpt(text);
-  let failures = lintPost(finalText, { existingSlugs, slug });
+  let failures = lintPost(finalText, { existingSlugs, slug, hasAngle: Boolean(input.angle) });
   const fixable = failures.filter((failure) => isModelFixable(failure, Boolean(input.angle)));
   if (fixable.length > 0) {
     const repairRequest = repairPrompt(guide, finalText, fixable);
     const repaired = stripFences(await callClaude(repairRequest.system, repairRequest.user));
     const candidate = fitExcerpt(finalize(repaired, today, slug).text);
-    const remaining = lintPost(candidate, { existingSlugs, slug });
+    const remaining = lintPost(candidate, { existingSlugs, slug, hasAngle: Boolean(input.angle) });
     // Keep the repair only if it did not make things worse.
     if (remaining.length <= failures.length) {
       finalText = candidate;

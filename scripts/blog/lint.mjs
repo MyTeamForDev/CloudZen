@@ -34,13 +34,66 @@ function sentenceLengthStdev(body) {
   return Math.sqrt(lengths.reduce((a, b) => a + (b - mean) ** 2, 0) / lengths.length);
 }
 
+// Experience-claim gate. The post is written as the owner, so a first-person claim about past work that the
+// owner never supplied is fabricated experience. Regex cannot verify truth, so two tiers:
+//  - no angle supplied: ANY claim of past work, clients, habits or tenure fails;
+//  - angle supplied: only aggregate / unverifiable claims fail (the owner's own angle rarely backs
+//    "most of my clients" or "across my projects"; the model must phrase those as advice).
+const PAST_WORK_VERBS =
+  "worked|built|shipped|migrated|deployed|delivered|audited|helped|watched|learned|found|fixed|replaced|ran|led|saw|seen|spent|rewrote|reviewed|inherited|launched|debugged|measured|tested";
+const EXPERIENCE_CLAIMS = [
+  new RegExp(`\\b(?:I|we)(?:'ve| have)\\s+(?:been|${PAST_WORK_VERBS})\\b`, "i"),
+  new RegExp(`\\b(?:I|we)\\s+(?:${PAST_WORK_VERBS})\\b`, "i"),
+  /\b(?:I|we)\s+(?:usually|always|typically|normally|often|still|tend to|prefer to)\b/i,
+  /\b(?:the|my|our)\s+(?:approach|method|process|setup|stack|checklist)\s+(?:I|we)\s+(?:use|follow|run|take)\b/i,
+  /\bin my (?:experience|projects?|work|career|years|practice)\b/i,
+  /\b(?:my|our)\s+(?:clients?|customers?|projects?|engagements?|team|past|previous|last|own)\b/i,
+  /\b(?:\d+|several|many|few|decades? of)\s+years?\b[^.]{0,40}\b(?:experience|working|building|doing)\b/i,
+];
+const AGGREGATE_CLAIMS = [
+  /\bacross (?:my|our)\b/i,
+  /\b(?:most|many|every|all|some) (?:of )?(?:my|our) (?:clients?|customers?|projects?|engagements?)\b/i,
+  /\b(?:I|we)(?:'ve| have)?\s+(?:see|saw|seen)\b[^.]{0,60}\b(?:most often|often|again and again|every time|repeatedly|usually|many times)\b/i,
+  /\b(?:most often|again and again|every time)\s+(?:I|we)\s+(?:see|saw|look|review|audit)\b/i,
+  /\bin (?:most|many|every|all) (?:of )?(?:the )?(?:projects|engagements|jobs|cases) (?:I|we)\b/i,
+  /\bin my (?:experience|years|career)\b/i,
+];
+// Questions (FAQ headings) are not claims. A sentence that admits a gap ("I have not measured", "I don't have a number") is honest, not a claim.
+const ADMITS_GAP = /\b(?:I|we)\s+(?:have not|haven't|have no|don't have|do not have|can't|cannot|didn't|did not|never)\b/i;
+
+function proseSentences(body) {
+  return body
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/`[^`]*`/g, " ")
+    .replace(/\]\([^)]*\)/g, "]")
+    .replace(/[\u2018\u2019]/g, "'")
+    .split(/\n+|(?<=[.!?])\s+/)
+    .map((sentence) => sentence.replace(/^[#>\-*\s]+/, "").trim())
+    .filter(Boolean);
+}
+
+/** @returns {string[]} one failure per offending sentence (max 5) */
+export function experienceClaimFailures(body, { hasAngle = false } = {}) {
+  const patterns = hasAngle ? AGGREGATE_CLAIMS : [...EXPERIENCE_CLAIMS, ...AGGREGATE_CLAIMS];
+  const hits = proseSentences(body).filter(
+    (sentence) => !sentence.includes("?") && !ADMITS_GAP.test(sentence) && patterns.some((pattern) => pattern.test(sentence)),
+  );
+  const shown = hits.slice(0, 5).map((sentence) => {
+    const text = sentence.length > 110 ? `${sentence.slice(0, 107)}...` : sentence;
+    return `Unsupported experience claim: "${text}" (rewrite as advice or say it was not measured).`;
+  });
+  if (hits.length > 5) shown.push(`...and ${hits.length - 5} more unsupported experience claims.`);
+  return shown;
+}
+
 /** @returns {string[]} failure messages; empty array = pass */
-export function lintPost(markdown, { existingSlugs = [], slug = "" } = {}) {
+export function lintPost(markdown, { existingSlugs = [], slug = "", hasAngle = false } = {}) {
   const { meta, body } = splitFrontmatter(markdown);
   const failures = [];
   const lower = markdown.toLowerCase();
 
   if (markdown.includes("[[ADD:")) failures.push("Unfilled [[ADD: ...]] slot: owner experience missing.");
+  failures.push(...experienceClaimFailures(body, { hasAngle }));
   for (const phrase of BANNED_PHRASES) {
     if (lower.includes(phrase)) failures.push(`Banned phrase: "${phrase}".`);
   }
@@ -80,7 +133,8 @@ export function lintPost(markdown, { existingSlugs = [], slug = "" } = {}) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { readFileSync } = await import("node:fs");
-  const failures = lintPost(readFileSync(process.argv[2], "utf8"));
+  const hasAngle = process.argv.includes("--angle");
+  const failures = lintPost(readFileSync(process.argv[2], "utf8"), { hasAngle });
   console.log(failures.length ? failures.join("\n") : "Lint passed");
   process.exit(failures.length ? 1 : 0);
 }
