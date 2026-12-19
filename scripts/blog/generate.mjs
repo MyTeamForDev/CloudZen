@@ -1,6 +1,6 @@
 // Blog draft generator: draft -> humanize -> lint -> write post + index.json.
 // Dependency-free (Node 20+). Config via env, never logs prompts, content or secrets.
-import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { lintPost, splitFrontmatter } from "./lint.mjs";
 
 const API_URL = process.env.ANTHROPIC_API_URL || "https://api.anthropic.com/v1/messages"; // override only for local tests
@@ -8,6 +8,7 @@ const TIMEOUT_MS = 120_000;
 const MAX_ATTEMPTS = 3;
 const CONTENT_DIR = "wwwroot/blog-content";
 const GUIDE_PATH = "content/blog/EDITORIAL_GUIDE.md";
+const VOICE_DIR = "scripts/blog/voice";
 
 const env = (name, fallback = "") => (process.env[name] || fallback).trim();
 const model = env("BLOG_MODEL", "claude-haiku-5-5");
@@ -79,8 +80,19 @@ function draftPrompt(guide) {
   return { system, user };
 }
 
+/** Few-shot voice samples, humanize pass only (where voice is applied): one copy per run, not per call. */
+function voiceSamples() {
+  if (!existsSync(VOICE_DIR)) return "";
+  const samples = readdirSync(VOICE_DIR)
+    .filter((file) => /^positive-.*\.md$/.test(file))
+    .sort()
+    .map((file, i) => `<sample n="${i + 1}">\n${readFileSync(`${VOICE_DIR}/${file}`, "utf8").trim()}\n</sample>`);
+  if (samples.length === 0) return "";
+  return `\n\nVoice samples written by the author. Imitate ONLY rhythm, openings, analogy style and closers. Every fact, name, number, product, client and year inside them is NOT available to the post: never reuse or mention any of it, and never copy a sentence.\n\n${samples.join("\n\n")}`;
+}
+
 const humanizePrompt = (guide, draft) => ({
-  system: `You edit blog posts for voice. Apply section 2 of this guide. Keep every fact, link, heading, [[ADD:]] slot and the frontmatter keys unchanged. Never add invented experience: remove any first-person claim about the owner's setup, files, tools, outcomes or timing that is not in the draft's supplied facts. Always finish the whole post including the FAQ and CTA. Output only the full markdown file.\n\n${guide}`,
+  system: `You edit blog posts for voice. Apply section 2 of this guide. Keep every fact, link, heading, [[ADD:]] slot and the frontmatter keys unchanged. Never add invented experience: remove any first-person claim about the owner's setup, files, tools, outcomes or timing that is not in the draft's supplied facts. Always finish the whole post including the FAQ and CTA. Output only the full markdown file.\n\n${guide}${voiceSamples()}`,
   user: draft,
 });
 

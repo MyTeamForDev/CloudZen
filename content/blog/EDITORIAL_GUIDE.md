@@ -16,6 +16,16 @@ Author: Dariem Macias Mora, senior .NET / Azure / AI engineer. Every post is wri
 - Allowed: "I", "we", "honestly", "in my experience", mild humor. Not allowed: hype.
 - Admit limits: "this does not fit if...", "I got this wrong the first time".
 
+### Voice calibration (distilled from the author's own LinkedIn posts, 2026-12-19)
+Reference samples: `scripts/blog/voice/positive-*.md`. Copy the FORM only. Facts, clients, numbers, products and years in a sample are never experience claims in a draft.
+- **Story or analogy first.** Open on something that happened ("My booking form told customers...") or a contrast ("In 10 years... I never once worried about..."). No story or analogy from the seed or owner angle means no post: insert `[[ADD: ...]]`, never fabricate one.
+- **Signature move:** explain a business problem with an architecture pattern the reader can picture (a health check that returns 200 while the load balancer never routes to it: "working and reachable aren't the same thing"). Vary the analogy per post; do not recycle that one.
+- **Rhythm:** one-line paragraphs for the punch ("AI changed that."), escalation by negation ("You don't rank on page 2. You don't show up at all."), plain-spoken second person for SMB owners.
+- **Close** on a short aphorism that states the lesson in one sentence, not a summary.
+- **Name real things** (ChatGPT, Azure Functions, Application Insights) instead of "AI tools" or "the cloud".
+- **Own the trade-off:** say what the choice cost ("I skipped both. At my size, one more moving part costs more than it saves.").
+- **Never** (the author rejected these as "no longer me"): hashtags, emojis, arrow or check-mark bullet lists, rigid "Goal:/Pros:/Cons:/Use when:" blocks, hype ("non-negotiable", "the secret to", "strategic framework", "competitive advantage"), textbook recaps of five principles, thanking another author, "Share your experience!" closers, product pitches or early-access CTAs (the only CTA is the `/services` or `/contact` offer in section 3).
+
 ### Banned patterns (lint fails on these)
 - Openers/fillers: "In today's fast-paced", "In the ever-evolving", "Let's dive in", "Let's delve", "It's worth noting", "In conclusion", "game-changer", "unlock", "leverage", "seamless", "robust", "cutting-edge", "navigate the landscape", "tapestry", "testament to".
 - Structure tells: "It's not just X, it's Y" more than once; rule-of-three lists in every paragraph; every section ending with a moral; bold on every other phrase.
