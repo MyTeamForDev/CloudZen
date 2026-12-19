@@ -40,7 +40,7 @@ function sentenceLengthStdev(body) {
 //  - angle supplied: only aggregate / unverifiable claims fail (the owner's own angle rarely backs
 //    "most of my clients" or "across my projects"; the model must phrase those as advice).
 const PAST_WORK_VERBS =
-  "worked|built|shipped|migrated|deployed|delivered|audited|helped|watched|learned|found|fixed|replaced|ran|led|saw|seen|spent|rewrote|reviewed|inherited|launched|debugged|measured|tested";
+  "worked|built|shipped|migrated|deployed|delivered|audited|helped|watched|learned|found|fixed|replaced|ran|led|saw|seen|spent|rewrote|reviewed|inherited|launched|debugged|measured|tested|checked|kept";
 const EXPERIENCE_CLAIMS = [
   new RegExp(`\\b(?:I|we)(?:'ve| have)\\s+(?:been|${PAST_WORK_VERBS})\\b`, "i"),
   new RegExp(`\\b(?:I|we)\\s+(?:${PAST_WORK_VERBS})\\b`, "i"),
@@ -92,14 +92,68 @@ export function experienceClaimFailures(body, { hasAngle = false } = {}) {
   return shown;
 }
 
+// Names that exist only in scripts/blog/voice samples. Style samples must never leak facts: a post
+// may use one only if the topic or the owner's angle supplied it.
+const SAMPLE_ONLY_TERMS = ["geofixly", "miami-dade", "mdcps"];
+
+/** @returns {string[]} one failure per sample-only term the post uses without the topic or angle backing it */
+export function sampleLeakFailures(markdown, allowedText = "") {
+  const lower = markdown.toLowerCase();
+  const allowed = allowedText.toLowerCase();
+  return SAMPLE_ONLY_TERMS.filter((term) => lower.includes(term) && !allowed.includes(term)).map(
+    (term) => `Sample-only fact "${term}" is not in the topic or owner angle (remove it).`,
+  );
+}
+
+const SHINGLE_WORDS = 8;
+
+const normalizedWords = (text) =>
+  text.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/'/g, "").split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+
+/** Every run of SHINGLE_WORDS consecutive words inside one sentence, as strings. */
+function shingles(text) {
+  const result = new Set();
+  for (const sentence of proseSentences(text)) {
+    const words = normalizedWords(sentence);
+    for (let i = 0; i + SHINGLE_WORDS <= words.length; i++) result.add(words.slice(i, i + SHINGLE_WORDS).join(" "));
+  }
+  return result;
+}
+
+/**
+ * Voice samples are style references: a post must not reuse their sentences or closers, even reworded.
+ * Wording that the topic or owner angle itself supplies is allowed (the samples were written from it).
+ * @returns {string[]} one failure per post sentence that shares an 8-word run with a sample (max 3)
+ */
+export function sampleCopyFailures(markdown, voiceSamples = [], allowedText = "") {
+  if (voiceSamples.length === 0) return [];
+  const sampleRuns = new Set(voiceSamples.flatMap((sample) => [...shingles(sample)]));
+  const allowedRuns = shingles(allowedText);
+  const { body } = splitFrontmatter(markdown);
+  const copied = proseSentences(body).filter((sentence) => {
+    const words = normalizedWords(sentence);
+    for (let i = 0; i + SHINGLE_WORDS <= words.length; i++) {
+      const run = words.slice(i, i + SHINGLE_WORDS).join(" ");
+      if (sampleRuns.has(run) && !allowedRuns.has(run)) return true;
+    }
+    return false;
+  });
+  return copied.slice(0, 3).map((sentence) => {
+    const text = sentence.length > 110 ? `${sentence.slice(0, 107)}...` : sentence;
+    return `Copied from a voice sample: "${text}" (write it in new words).`;
+  });
+}
+
 /** @returns {string[]} failure messages; empty array = pass */
-export function lintPost(markdown, { existingSlugs = [], slug = "", hasAngle = false } = {}) {
+export function lintPost(markdown, { existingSlugs = [], slug = "", hasAngle = false, allowedText = "", voiceSamples = [] } = {}) {
   const { meta, body } = splitFrontmatter(markdown);
   const failures = [];
   const lower = markdown.toLowerCase();
 
   if (markdown.includes("[[ADD:")) failures.push("Unfilled [[ADD: ...]] slot: owner experience missing.");
   failures.push(...experienceClaimFailures(body, { hasAngle }));
+  failures.push(...sampleLeakFailures(markdown, allowedText));
+  failures.push(...sampleCopyFailures(markdown, voiceSamples, allowedText));
   for (const phrase of BANNED_PHRASES) {
     if (lower.includes(phrase)) failures.push(`Banned phrase: "${phrase}".`);
   }

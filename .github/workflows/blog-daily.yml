@@ -30,6 +30,10 @@ on:
         description: 'Optional source to learn from (original wording only)'
         required: false
         type: string
+      humanize_model:
+        description: 'Optional model for the voice (humanize) pass only; empty = same as BLOG_MODEL'
+        required: false
+        type: string
       dry_run:
         description: 'Generate and lint only; upload the draft as an artifact, no PR'
         required: false
@@ -84,6 +88,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_BLOG_KEY }}
           BLOG_MODEL: ${{ vars.BLOG_MODEL }}
+          BLOG_HUMANIZE_MODEL: ${{ inputs.humanize_model || vars.BLOG_HUMANIZE_MODEL }}
           TOPIC: ${{ inputs.topic || steps.pick.outputs.topic }}
           ANGLE: ${{ inputs.angle }}
           PILLAR: ${{ inputs.pillar || steps.pick.outputs.pillar }}
