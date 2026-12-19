@@ -38,6 +38,13 @@ test("with an angle, only aggregate claims fail", () => {
   assert.equal(flagged("The mistake I see most often is skipping scope.", true), 1);
 });
 
+test("a gap admission exempts only its own clause", () => {
+  assert.equal(flagged("In 10 years building enterprise systems for government clients, I never once worried about search."), 1);
+  assert.equal(flagged("I have not measured it, but I built this for my clients."), 1);
+  assert.equal(flagged("I have not measured it, so treat the number as a guess."), 0);
+  assert.equal(flagged("I never measured it."), 0);
+});
+
 test("flags past-work verbs used by the voice samples when no angle was supplied", () => {
   assert.equal(flagged("I checked the Azure Function first."), 1);
   assert.equal(flagged("I kept looking at the service that was working."), 1);
