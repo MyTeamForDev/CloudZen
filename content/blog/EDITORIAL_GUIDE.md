@@ -24,6 +24,10 @@ Reference samples: `scripts/blog/voice/positive-*.md`. Copy the FORM only. Facts
 - **Close** on a short aphorism that states the lesson in one sentence, not a summary.
 - **Name real things** (ChatGPT, Azure Functions, Application Insights) instead of "AI tools" or "the cloud".
 - **Own the trade-off:** say what the choice cost ("I skipped both. At my size, one more moving part costs more than it saves.").
+- **Long form keeps the voice.** The answer-first intro and "In short" box stay (section 3). Right after the answer paragraph, tell the owner's real story from the angle in 2-4 short lines. Close the last H2 before the FAQ with a one-line aphorism, not a recap.
+- **Rhythm check:** at least 4 sentences of 6 words or fewer, each on its own line or ending a paragraph, so the lint's length variance passes without padding.
+- **Prose over labels:** no bold-label bullets ("**CORS.** ...") and no numbered checklists unless a table or code block fits better; explain in short paragraphs.
+- **Decisions are facts:** a decision, trigger, threshold or reason for the owner's choice must come from the angle. If it is missing, give it as advice ("a good trigger is...") or leave it out. Never write "mine is...", "my rule is...", "I revisit when..." unless supplied.
 - **Never** (the author rejected these as "no longer me"): hashtags, emojis, arrow or check-mark bullet lists, rigid "Goal:/Pros:/Cons:/Use when:" blocks, hype ("non-negotiable", "the secret to", "strategic framework", "competitive advantage"), textbook recaps of five principles, thanking another author, "Share your experience!" closers, product pitches or early-access CTAs (the only CTA is the `/services` or `/contact` offer in section 3).
 
 ### Banned patterns (lint fails on these)
