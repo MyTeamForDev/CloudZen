@@ -94,6 +94,10 @@ jobs:
           PILLAR: ${{ inputs.pillar || steps.pick.outputs.pillar }}
           SOURCE_URL: ${{ inputs.source_url }}
 
+      - name: Build share-card shell + SWA route
+        if: steps.generate.outcome == 'success'
+        run: node scripts/blog/og-shell.mjs "${{ steps.generate.outputs.slug }}"
+
       - name: Upload draft (dry run)
         if: steps.generate.outcome == 'success' && inputs.dry_run
         uses: actions/upload-artifact@v4
@@ -101,6 +105,7 @@ jobs:
           name: blog-draft-${{ steps.generate.outputs.slug }}
           path: |
             wwwroot/blog-content/${{ steps.generate.outputs.slug }}.md
+            wwwroot/blog-og/${{ steps.generate.outputs.slug }}.html
             blog-lint-report.md
 
       - name: Open pull request
@@ -112,7 +117,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
-          git add "wwwroot/blog-content/$slug.md" wwwroot/blog-content/index.json
+          git add "wwwroot/blog-content/$slug.md" wwwroot/blog-content/index.json "wwwroot/blog-og/$slug.html" wwwroot/staticwebapp.config.json
           git commit -m "feat(blog): add draft post $slug"
           git push origin "$branch"
 
@@ -127,7 +132,7 @@ jobs:
             echo
             echo "### Before merging"
             echo "- [ ] Read the post; replace anything that is not your real experience"
-            echo "- [ ] Add \`wwwroot/blog-og/$slug.html\` and its SWA route (LinkedIn preview, manual until generated)"
+            echo "- [ ] After merge, check the share card in LinkedIn Post Inspector"
             echo "- [ ] Merge = publish"
           } > pr-body.md
 
