@@ -56,6 +56,12 @@ else
                     </p>
                 </header>
 
+                @if (!string.IsNullOrEmpty(_post.CoverUrl))
+                {
+                    <img src="@_post.CoverUrl" alt="" width="1200" height="630" fetchpriority="high"
+                         class="mt-8 h-auto w-full rounded-2xl border border-gray-200" />
+                }
+
                 <div class="blog-prose mt-8">@((MarkupString)_post.BodyHtml)</div>
 
                 <div class="mt-10 border-t border-gray-200 pt-6">
