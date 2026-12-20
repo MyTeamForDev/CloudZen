@@ -1,8 +1,8 @@
-My booking form once told customers: "We received an empty response from the server."
+My booking flow returned an empty response in production.
 
-The server never said that. It never heard anything.
+The code was fine. One webhook setting was missing on the Function App.
 
-That bug taught me how to pick what to automate first.
+That bug changed how I pick what to automate first.
 
 Every booking on CloudZen runs through one flow. The site calls an Azure Function, the Function calls an n8n webhook, n8n creates the calendar event and sends the emails. Nothing fancy.
 
@@ -15,7 +15,7 @@ Look at the miss cost first. A task that happens twice a month but loses you a c
 
 If you can't write the steps on one page, it's not ready. Document it first.
 
-And the empty response? A missing webhook setting on the Function App. The code was fine. App settings are part of the automation, so review them like code.
+App settings are part of the automation, so review them like code, not like an afterthought.
 
 I haven't measured time saved or running cost yet, so this is an approach, not a benchmark.
 

@@ -369,9 +369,10 @@ cron Mon-Fri 11:00 UTC  (or manual dispatch: topic, angle, pillar, dry_run)
   ├─ pick-topic.mjs    pillar by weekday from content/blog/topics.yml; skips ideas already covered
   ├─ generate.mjs      draft → humanize (voice) → lint → 1 repair pass (fixable failures only)
   ├─ lint.mjs          hard gate: length, "In short" box, FAQ, links, no emoji, no invented experience
+  ├─ linkedin.mjs      LinkedIn text for the post (Haiku, voice samples) → {slug}.linkedin.txt, own lint (hook, 1-3 hashtags, closing question, no URL); never blocks the post
   ├─ og-shell.mjs      static share-card shell wwwroot/blog-og/{slug}.html + SWA route for crawlers
-  ├─ branch blog/draft-YYYY-MM-DD → {slug}.md + index.json + shell + staticwebapp.config.json → PR to master (label blog-draft)
-  │     lint fail → draft PR + needs-work label
+  ├─ branch blog/draft-YYYY-MM-DD → {slug}.md + {slug}.linkedin.txt + index.json + shell + staticwebapp.config.json → PR to master (label blog-draft)
+  │     lint fail → draft PR + needs-work label (LinkedIn lint misses are listed in the PR body)
   ├─ notify.mjs        Telegram: "draft ready" (PR link) or "generation FAILED" (run link)
   │
   ▼  Owner (~5 min): read, replace [[ADD: ...]] slots with real experience, merge
@@ -393,6 +394,8 @@ cron Mon-Fri 11:00 UTC  (or manual dispatch: topic, angle, pillar, dry_run)
 - `og-shell.mjs` uses it as `og:image` / `twitter:image` when the file exists, otherwise falls back to `/images/whoiam-og.jpg`.
 - The post page shows it only if the post's front matter has `cover: /images/blog/{slug}.png` (site-relative path; anything else is ignored). Today only `what-to-automate-first-small-business` has one.
 - Crawlers read the shell, browsers read the WASM page, so after changing a cover refresh LinkedIn Post Inspector and hard-reload (the PWA service worker caches `index.html`).
+
+**LinkedIn text:** the "Copy post text" button on a post copies `wwwroot/blog-content/{slug}.linkedin.txt` as HTML (LinkedIn drops blank lines from plain-text pastes); without that file it copies title + excerpt. Edit the generated file in the draft PR.
 
 **Run locally:** `node --test scripts/blog/*.test.mjs` · lint one file: `node scripts/blog/lint.mjs wwwroot/blog-content/<slug>.md` · build a shell and route for an existing post: `node scripts/blog/og-shell.mjs <slug>`.
 
