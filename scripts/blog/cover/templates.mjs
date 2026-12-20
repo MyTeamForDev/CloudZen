@@ -53,6 +53,8 @@ body{font-family:"Segoe UI",Inter,"Helvetica Neue",Arial,"Liberation Sans",sans-
 .slide-b{font-size:calc(var(--body)*1.05);line-height:1.45;color:var(--fg)}
 .cta{flex:1;display:flex;flex-direction:column;justify-content:center;gap:.5em}
 .cta .url{color:var(--key);font-weight:900;font-size:calc(var(--h)*.7)}
+.cta .url .host{display:block;white-space:nowrap}
+.cta .url .path{overflow-wrap:anywhere}
 @page{size:1080px 1350px;margin:0}
 .page{page-break-after:always;break-after:page;width:1080px;height:1350px}
 `;
@@ -85,8 +87,14 @@ export const coverCard = (spec, size, assets) => card(size, spec.theme, eyebrow(
 const slideCard = (spec, slide, index, total, assets) =>
   card("feed", spec.theme, `<div class="slide-n">${index} / ${total}</div><div class="slide-h">${esc(slide.heading)}</div><div class="slide-b">${esc(slide.body)}</div>`, assets);
 
+// Keep the domain on one line: a bare URL breaks at the hyphen in "cloud-zen.net".
+const urlParts = (url) => {
+  const [, host, path] = url.match(/^((?:https?:\/\/)?[^/]+)(.*)$/);
+  return `<span class="host">${esc(host)}</span><span class="path">${esc(path)}</span>`;
+};
+
 const ctaCard = (spec, assets, postUrl) =>
-  card("feed", spec.theme, `${eyebrow(spec)}<div class="cta"><div class="hook">Read the full post</div><div class="slide-b">The details, the trade-offs and the FAQ.</div><div class="url">${esc(postUrl)}</div></div>`, assets);
+  card("feed", spec.theme, `${eyebrow(spec)}<div class="cta"><div class="hook">Read the full post</div><div class="slide-b">The details, the trade-offs and the FAQ.</div><div class="url">${urlParts(postUrl)}</div></div>`, assets);
 
 const htmlPage = (body, size) =>
   `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body style="width:${size.width}px;height:${size.height}px">${body}</body></html>`;
