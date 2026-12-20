@@ -121,9 +121,14 @@ public sealed class BlogService(HttpClient http, ILogger<BlogService> logger) : 
             Tags = ParseList(meta.GetValueOrDefault("tags")),
             PublishedUtc = published,
             ReadingMinutes = Math.Max(1, (int)Math.Ceiling(words / (double)WordsPerMinute)),
+            CoverUrl = ParseCover(meta.GetValueOrDefault("cover")),
             BodyHtml = Markdown.ToHtml(body, Pipeline)
         };
     }
+
+    // Only same-site absolute paths: the value comes from frontmatter and ends up in an <img src>.
+    private static string? ParseCover(string? value) =>
+        value is { Length: > 1 } && value[0] == '/' && value[1] != '/' && !value.Contains(':') ? value : null;
 
     private static string[] ParseList(string? value) =>
         string.IsNullOrWhiteSpace(value)

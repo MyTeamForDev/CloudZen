@@ -10,5 +10,8 @@ public sealed record BlogPost
     public IReadOnlyList<string> Tags { get; init; } = [];
     public DateTimeOffset PublishedUtc { get; init; }
     public int ReadingMinutes { get; init; } = 1;
+
+    /// <summary>Site-relative cover image (1200x630), from the optional `cover` frontmatter key. Null = no cover.</summary>
+    public string? CoverUrl { get; init; }
     public string BodyHtml { get; init; } = string.Empty;
 }

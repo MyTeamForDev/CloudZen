@@ -3,6 +3,7 @@ title: What should a small business automate first?
 excerpt: Automate the task that repeats most, follows the same steps, and hurts most when missed. Here is how I pick it, what I use n8n for, and what to leave manual.
 lang: en
 pillar: Automation
+cover: /images/blog/what-to-automate-first-small-business.png
 tags: [automation, azure, n8n]
 publishedUtc: 2026-12-18
 updatedUtc: 2026-12-18
