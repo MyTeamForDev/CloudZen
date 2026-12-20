@@ -78,18 +78,19 @@ public sealed partial class ShareBar
 
     private async Task CopyPostTextAsync()
     {
-        _textCopyState = await WriteClipboardAsync(PostText);
+        _textCopyState = await WriteClipboardAsync(PostText, rich: true);
         StateHasChanged();
         string shownFor = _lastUrl;
         await Task.Delay(4000);
         if (shownFor == _lastUrl) _textCopyState = CopyState.Idle;
     }
 
-    private async Task<CopyState> WriteClipboardAsync(string text)
+    private async Task<CopyState> WriteClipboardAsync(string text, bool rich = false)
     {
         try
         {
-            await JS.InvokeVoidAsync("navigator.clipboard.writeText", text);
+            if (rich) await JS.InvokeVoidAsync("czClipboard.writeRichText", text);
+            else await JS.InvokeVoidAsync("navigator.clipboard.writeText", text);
             return CopyState.Copied;
         }
         catch (JSException)
