@@ -3,7 +3,7 @@ import { pathToFileURL } from "node:url";
 // Deterministic lint gate for blog drafts (EDITORIAL_GUIDE.md section 6).
 // Pure functions, no I/O: importable by generate.mjs and runnable via `node lint.mjs <file.md>`.
 
-const BANNED_PHRASES = [
+export const BANNED_PHRASES = [
   "in today's fast-paced", "in the ever-evolving", "let's dive in", "let's delve",
   "it's worth noting", "in conclusion", "game-changer", "unlock", "leverage",
   "seamless", "robust", "cutting-edge", "navigate the landscape", "tapestry", "testament to",

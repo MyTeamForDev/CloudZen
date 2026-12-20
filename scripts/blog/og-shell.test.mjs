@@ -21,7 +21,8 @@ test("buildShell reproduces the committed shell for an existing post", () => {
   const slug = "what-to-automate-first-small-business";
   const front = parseFrontMatter(readFileSync(`wwwroot/blog-content/${slug}.md`, "utf8"));
   const committed = readFileSync(`wwwroot/blog-og/${slug}.html`, "utf8");
-  assert.equal(buildShell({ slug, ...front }, indexHtml).replace(/\r\n/g, "\n"), committed.replace(/\r\n/g, "\n"));
+  const image = { ...pickImage(slug), alt: front.title };
+  assert.equal(buildShell({ slug, ...front, image }, indexHtml).replace(/\r\n/g, "\n"), committed.replace(/\r\n/g, "\n"));
 });
 
 test("buildShell escapes quotes, ampersands and angle brackets", () => {

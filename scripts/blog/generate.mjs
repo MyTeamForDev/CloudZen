@@ -2,6 +2,7 @@
 // Dependency-free (Node 20+). Config via env, never logs prompts, content or secrets.
 import { appendFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { lintPost, splitFrontmatter } from "./lint.mjs";
+import { lintLinkedIn, linkedinPrompt, linkedinRepairPrompt } from "./linkedin.mjs";
 
 const API_URL = process.env.ANTHROPIC_API_URL || "https://api.anthropic.com/v1/messages"; // override only for local tests
 const TIMEOUT_MS = 120_000;
@@ -157,6 +158,34 @@ function finalize(markdown, today, knownSlug = "") {
   return { slug, text: `${front}\n${body.trim()}\n` };
 }
 
+/**
+ * LinkedIn copy text for the finished post (same Haiku model as the draft). Never blocks the post:
+ * an API error or a lint miss is reported in the PR for the author to fix.
+ * @returns {{text: string, failures: string[]} | {error: string}}
+ */
+async function generateLinkedIn(postMarkdown) {
+  try {
+    const samples = loadVoiceSamples();
+    const postBody = splitFrontmatter(postMarkdown).body;
+    const lintOptions = { postBody: `${postBody}\n${input.topic}\n${input.angle}`, voiceSamples: samples };
+    const request = linkedinPrompt(postMarkdown, samples);
+    let text = stripFences(await callClaude(request.system, request.user));
+    let failures = lintLinkedIn(text, lintOptions);
+    if (failures.length > 0) {
+      const repair = linkedinRepairPrompt(text, failures);
+      const candidate = stripFences(await callClaude(repair.system, repair.user));
+      const remaining = lintLinkedIn(candidate, lintOptions);
+      if (remaining.length <= failures.length) {
+        text = candidate;
+        failures = remaining;
+      }
+    }
+    return { text, failures };
+  } catch (error) {
+    return { error: error.message };
+  }
+}
+
 function setOutput(name, value) {
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `${name}=${value}\n`);
 }
@@ -199,10 +228,19 @@ async function main() {
   writeFileSync(postPath, finalText);
   writeFileSync(indexPath, `${JSON.stringify([...index, `${slug}.md`].sort(), null, 2)}\n`);
 
+  const linkedin = await generateLinkedIn(finalText);
+  if (linkedin.text) writeFileSync(`${CONTENT_DIR}/${slug}.linkedin.txt`, `${linkedin.text}\n`);
+  const linkedinOk = Boolean(linkedin.text) && linkedin.failures.length === 0;
+  const linkedinReport = linkedin.error
+    ? `LinkedIn text NOT generated (${linkedin.error}). Write wwwroot/blog-content/${slug}.linkedin.txt by hand.`
+    : linkedinOk ? "LinkedIn text: lint passed." : `LinkedIn text lint failures:\n${linkedin.failures.map((f) => `- ${f}`).join("\n")}`;
+
   const report = failures.length ? failures.map((f) => `- ${f}`).join("\n") : "Lint passed.";
-  writeFileSync("blog-lint-report.md", `${report}\n`);
+  writeFileSync("blog-lint-report.md", `${report}\n\n${linkedinReport}\n`);
   setOutput("slug", slug);
   setOutput("lint_ok", String(failures.length === 0));
+  setOutput("linkedin_file", String(Boolean(linkedin.text)));
+  setOutput("linkedin_ok", String(linkedinOk));
   console.log(`Draft written: ${postPath} (${failures.length} lint failures, model ${model}, humanize ${humanizeModel}).`);
 }
 

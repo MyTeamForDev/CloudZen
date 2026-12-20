@@ -105,6 +105,7 @@ jobs:
           name: blog-draft-${{ steps.generate.outputs.slug }}
           path: |
             wwwroot/blog-content/${{ steps.generate.outputs.slug }}.md
+            wwwroot/blog-content/${{ steps.generate.outputs.slug }}.linkedin.txt
             wwwroot/blog-og/${{ steps.generate.outputs.slug }}.html
             blog-lint-report.md
 
@@ -118,6 +119,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
           git add "wwwroot/blog-content/$slug.md" wwwroot/blog-content/index.json "wwwroot/blog-og/$slug.html" wwwroot/staticwebapp.config.json
+          if [ -f "wwwroot/blog-content/$slug.linkedin.txt" ]; then git add "wwwroot/blog-content/$slug.linkedin.txt"; fi
           git commit -m "feat(blog): add draft post $slug"
           git push origin "$branch"
 
@@ -132,6 +134,7 @@ jobs:
             echo
             echo "### Before merging"
             echo "- [ ] Read the post; replace anything that is not your real experience"
+            echo "- [ ] Read wwwroot/blog-content/$slug.linkedin.txt (the text \"Copy post text\" gives); edit hook and question in your voice"
             echo "- [ ] After merge, check the share card in LinkedIn Post Inspector"
             echo "- [ ] Merge = publish"
           } > pr-body.md
