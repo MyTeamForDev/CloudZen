@@ -67,129 +67,35 @@ A modern Blazor WebAssembly portfolio and consulting showcase built with .NET 8,
 - [x] **Brevo SMTP Relay** - Transactional email delivery via MailKit/MimeKit through Azure Functions API
 - [x] **MailKit / MimeKit** (v4.15.0) - Cross-platform .NET SMTP client for secure email delivery
 - [x] **Polly** (v8.6.5) - Resilience and transient fault handling (rate limiting, circuit breaker)
-- [x] **Azure Storage SDK** - Client libraries for Blob, Queue, File Share, and Table operations
-  - [x] `Azure.Storage.Blobs` (v12.24.0)
-  - [x] `Azure.Storage.Queues` (v12.22.0)
-  - [x] `Azure.Storage.Files.Shares` (v12.22.0)
-  - [x] `Azure.Data.Tables` (v12.10.0)
+- [ ] **Azure Storage SDK** - Package versions are pinned in `Directory.Packages.props` but no project references them yet; the resume is downloaded from a plain URL (`BlobStorageOptions.ResumeUrl`)
+  - [ ] `Azure.Storage.Blobs` (v12.24.0)
+  - [ ] `Azure.Storage.Queues` (v12.22.0)
+  - [ ] `Azure.Storage.Files.Shares` (v12.22.0)
+  - [ ] `Azure.Data.Tables` (v12.10.0)
 
 ### Authentication & Security
-- [x] **Azure Identity** - Managed Identity and credential management (v1.13.2 client, v1.18.0 API)
+- [x] **Azure Identity** - Managed Identity and credential management (v1.18.0, Functions API only)
 - [x] **Azure Key Vault Configuration** - Secure runtime configuration loading via `AddAzureKeyVault()` in Functions API
 - [ ] **SAS Tokens** - Secure, time-limited access to blob storage resources
 - [x] **CORS Configuration** - Cross-origin resource sharing with configurable allowed origins in Azure Functions
-- [x] **Content Security Policy** - HTTP headers for XSS protection configured in `staticwebapp.config.json`
+- [x] **Content Security Policy** - HTTP headers for XSS protection configured in `wwwroot/staticwebapp.config.json`
 - [x] **Input Validation & Sanitization** - `InputValidator` with XSS pattern detection in Azure Functions API
-- [x] **Rate Limiting** - Per-client fixed window rate limiting with Polly in Azure Functions API
+- [x] **Rate Limiting** - Per-client fixed window rate limiting with Polly in Azure Functions API (`PollyRateLimiterService`)
 
 ### Development & Build Tools
 - [x] **.NET 8 SDK** - Latest LTS version with performance improvements
-- [x] **Microsoft.Extensions.Azure** (v1.11.0) - Azure SDK client factory extensions
+- [ ] **Microsoft.Extensions.Azure** (v1.11.0) - Version pinned centrally, not referenced by any project yet
 - [x] **User Secrets** - Local development secrets management (not deployed)
 - [x] **Service Worker** - PWA capabilities with offline caching
 
 ### Tailwind CSS Setup & Architecture
 
-#### **How Tailwind is Set Up**
-This project uses **Tailwind CSS via CDN** (zero-configuration approach) loaded in `wwwroot/index.html`:
-```html
-<script src="https://cdn.tailwindcss.com"></script>
-```
+Tailwind runs from the **CDN** (JIT in the browser), loaded in `wwwroot/index.html` with an inline `tailwind.config` block. There is no npm, PostCSS or build step.
 
-**What this means:**
-- ✅ **Zero build complexity** - No npm, webpack, PostCSS, or Node.js dependencies required
-- ✅ **Instant availability** - All Tailwind utility classes work out of the box
-- ✅ **Blazor-native** - Integrates seamlessly with Blazor WebAssembly static file serving
-- ✅ **Fast prototyping** - Full Tailwind feature set available immediately
-- ⚠️ **Larger bundle** - ~3.5MB uncompressed CSS (not optimized via PurgeCSS)
-- ⚠️ **No theme extension** - Cannot customize default Tailwind theme without inline config
-
-#### **Usage Pattern: Hybrid Approach**
-The application combines **Tailwind utility classes** (primary styling) with **custom CSS** (`wwwroot/css/app.css`) for:
-- Blazor-specific styles (`#blazor-error-ui`, `.loading-progress`)
-- Custom animations (`.hamburger-active`, `.scroll-to-top`)
-- Brand-specific classes (`.cloudzen-hover`, `.progress-bar-fill`)
-- Bootstrap compatibility (legacy `.btn-primary`, form controls)
-
-**Tailwind Coverage:** 100% of Razor components use Tailwind utilities extensively.
-
-#### **Architecture Decision: Why CDN Instead of npm/Config?**
-
-**Advantages of CDN approach:**
-- **Simplicity** - Pure .NET 8 project with no JavaScript toolchain
-- **Developer experience** - No build step delays during development
-- **Deployment** - Single `dotnet publish` command with no additional bundling
-- **Maintenance** - No package.json, node_modules, or npm version conflicts
-
-**Trade-offs:**
-- **Performance** - Unoptimized CSS bundle (~3.5MB minified to ~300KB in production)
-- **Customization** - Limited theme extensions without inline configuration
-- **Production optimization** - No automatic unused class removal
-
-#### **Recommendations**
-
-**Option 1: Keep CDN (Current Approach) ✅**  
-**Best for:** Small-to-medium projects, rapid development, zero build complexity
-
-**To optimize current setup:**
-1. **Add custom theme colors** via inline Tailwind config in `index.html`:
-```html
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        colors: {
-          'cloudzen-teal': '#61C2C8',
-          'cloudzen-teal-hover': '#74b7bb',
-        }
-      }
-    }
-  }
-</script>
-```
-
-2. **Use CSS custom properties** for brand consistency (already implemented):
-```css
-/* app.css */
-:root {
-  --cloudzen-primary: #61C2C8;
-}
-```
-
-**Option 2: Migrate to npm + tailwind.config.js**  
-**Best for:** Production apps, performance optimization, advanced customization
-
-**Benefits:**
-- 📦 **90% smaller CSS** - PurgeCSS removes unused classes (reduces to ~10-30KB)
-- 🎨 **Full theme control** - Custom colors, fonts, spacing, breakpoints
-- ⚡ **JIT mode** - Only generate classes you actually use
-- 🔧 **Plugins** - Access official Tailwind plugins (forms, typography, aspect-ratio)
-
-**Migration steps** (future enhancement):
-```bash
-# Install Tailwind
-npm install -D tailwindcss postcss autoprefixer
-
-# Create config
-npx tailwindcss init
-
-# Update tailwind.config.js
-module.exports = {
-  content: ["./**/*.razor", "./**/*.html"],
-  theme: {
-    extend: {
-      colors: {
-        'cloudzen-teal': '#61C2C8',
-      }
-    }
-  }
-}
-
-# Build CSS
-npx tailwindcss -i ./wwwroot/css/app.css -o ./wwwroot/css/output.css --minify
-```
-
-**Current recommendation:** Keep CDN approach for now. The application's current bundle size is acceptable for a portfolio site, and the development simplicity outweighs the performance gains from npm-based setup. Consider migrating when adding significant new features or optimizing for production performance.
+- **Theme:** the inline config extends the palette with `teal-cyan-aqua`, the `cloudzen-*` brand colors and an Ember orange override (`orange-400` `#F0642A` is the primary CTA). Edit it in `index.html`.
+- **Hybrid styling:** utilities first, then `wwwroot/css/app.css` and `wwwroot/css/motion.css` (Blazor error UI, loading progress, scroll-to-top, scroll-reveal motion), then component-scoped `.razor.css`.
+- **Bootstrap** was removed to avoid specificity conflicts with Tailwind.
+- **Trade-off:** the CDN script compiles CSS at runtime, ships no purge step and cannot use SRI. Acceptable for a portfolio site; move to a Tailwind CLI build if page weight or CSP hardening becomes a priority (the CSP currently has to allow the CDN script).
 
 ### Design Patterns & Principles Implemented
 
@@ -219,9 +125,9 @@ npx tailwindcss -i ./wwwroot/css/app.css -o ./wwwroot/css/output.css --minify
 - [x] **Service Layer Pattern** - Business logic separation per slice (`ProjectService`, `ResumeService`, `TicketService`, `ApiEmailService`, `BookingService`, `AppointmentService`, `ChatbotService`, `BlogService`)
 - [x] **Repository Pattern** - Data access abstraction for projects and services with centralized data management
 - [x] **Event Callback Pattern** - Type-safe parent-child component communication in Blazor
-- [x] **Scoped and typed-client services** - `IHttpClientFactory` typed clients for API-calling services (`ApiEmailService`, `ChatbotService`, `AppointmentService`, `BlogService`); scoped services for local logic; API `RateLimiterService` registered in `Api/Program.cs`
+- [x] **Scoped and typed-client services** - `IHttpClientFactory` typed clients for API-calling services (`ApiEmailService`, `ChatbotService`, `AppointmentService`, `BlogService`); scoped services for local logic; API `PollyRateLimiterService` registered in `Api/Program.cs`
 - [x] **Record Pattern** - Immutable data transfer objects (`ServiceInfo` record type)
-- [x] **Resilience Pattern** - Polly-based rate limiting and circuit breaker in Azure Functions API
+- [x] **Resilience Pattern** - Polly-based rate limiting in Azure Functions API, with an optional circuit breaker (`RateLimiting:EnableCircuitBreaker`, off by default)
 
 #### **Advanced Techniques**
 - [x] **Async/Await Pattern** - Non-blocking operations throughout (`SendEmailAsync`, `DownloadResumeAsync`)
@@ -248,16 +154,16 @@ npx tailwindcss -i ./wwwroot/css/app.css -o ./wwwroot/css/output.css --minify
 - [ ] **Custom telemetry** - Track user interactions, feature usage, and performance bottlenecks
 
 ### Resilience & Error Handling
-- [ ] **Retry Logic** - Implemented in distributed systems projects (RabbitMQ, Azure Functions)
-- [ ] **Connection Resiliency** - Auto-reconnect for messaging systems and database connections
-- [x] **Circuit Breaker** - Polly-based circuit breaker in Azure Functions API rate limiter service
+- [ ] **Retry Logic** - No retry policy on outbound calls (Brevo, Anthropic, n8n) yet; failures return 5xx/504 to the client
+- [ ] **Connection Resiliency** - Not applicable today: no database or message broker
+- [ ] **Circuit Breaker** - Implemented in the rate limiter (`RateLimiting:EnableCircuitBreaker`) but disabled by default
 - [ ] **Health Checks** - Continuous monitoring of dependent services (databases, message queues, APIs)
 - [ ] **Graceful Degradation** - Application continues functioning when non-critical services fail
 - [x] **Exception Handling** - Structured error handling with specific exception types
 - [x] **Configuration Validation** - Throws `InvalidOperationException` for missing critical settings
 - [x] **Timeout Management** - Configurable timeouts for HTTP clients (30s default) in Azure Functions API
 - [ ] **Idempotency** - Ensures operations can be safely retried without side effects
-- [x] **Polly Integration** - Rate limiting (`FixedWindowRateLimiter`) and circuit breaker via Polly resilience pipelines in API
+- [x] **Polly Integration** - Rate limiting (`FixedWindowRateLimiter`) and optional circuit breaker via Polly resilience pipelines in API
 - [x] **Async-safe Patterns** - All async operations properly handle cancellation and exceptions
 
 ## 📚 Documentation
@@ -326,7 +232,7 @@ CloudZen/
 │   │   ├── Booking/                # BookAppointmentFunction -> n8n webhook
 │   │   ├── Chat/                   # ChatFunction -> Anthropic Claude
 │   │   └── Contact/                # SendEmailFunction -> Brevo SMTP
-│   ├── Shared/                     # Models (rate-limit types), Security (InputValidator), Services (RateLimiterService)
+│   ├── Shared/                     # Models (rate-limit types), Security (InputValidator), Services (PollyRateLimiterService)
 │   └── Program.cs                  # Functions host, DI, Key Vault, Application Insights
 ├── Features/                        # Vertical slices (components + models + services each)
 │   ├── Blog/  Booking/  Chat/  Contact/  Landing/
@@ -395,7 +301,7 @@ Required configuration (never in the WASM client):
 - [x] **Animated UI elements** including gradient counters and smooth transitions
 - [x] **Mobile-first responsive design** - Optimized for 320px to 4K displays
 - [x] **Accessibility compliance** with semantic HTML and ARIA labels
-- [x] **Fast page loads** - Service worker caching reduces repeat visit load time by 70%
+- [x] **Fast repeat visits** - Service worker caches app assets
 - [x] **Interactive automation progress card** with state management
 
 ### Security & Best Practices
@@ -403,7 +309,7 @@ Required configuration (never in the WASM client):
 - [x] **SOLID principles** applied across all services and components for maintainability
 - [x] **Dependency injection** throughout the application for testability and loose coupling
 - [x] **Interface-driven design** (`IEmailService`, `ITicketService`, `IRateLimiterService`) for flexibility and testing
-- [x] **Nullable reference types** enabled project-wide reducing null reference exceptions by 40%
+- [x] **Nullable reference types** enabled project-wide
 - [x] **Environment-based configuration** separating development, staging, and production settings
 - [ ] **SAS token authentication** for secure, time-limited public blob access
 - [x] **CSP headers** and security-first static web app configuration preventing XSS attacks
@@ -412,7 +318,7 @@ Required configuration (never in the WASM client):
 - [x] **Encapsulation** - Private fields with public property accessors (e.g., `ResumeService.ResumeBlobUrl`)
 - [x] **Immutable data models** using C# records for thread-safe data transfer (`ServiceInfo`)
 - [x] **Async-first design** - All I/O operations use async/await for scalability
-- [x] **Resilience patterns** - Polly-based rate limiting and circuit breaker in Azure Functions API
+- [x] **Resilience patterns** - Polly-based rate limiting (optional circuit breaker, off by default) in Azure Functions API
 - [x] **Configuration validation** - Exception throwing for missing critical configuration values
 
 ### Business Value Delivered
