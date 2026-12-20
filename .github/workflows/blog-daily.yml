@@ -94,6 +94,11 @@ jobs:
           PILLAR: ${{ inputs.pillar || steps.pick.outputs.pillar }}
           SOURCE_URL: ${{ inputs.source_url }}
 
+      - name: Render cover images + carousel
+        if: steps.generate.outcome == 'success' && steps.generate.outputs.cover_spec == 'true'
+        continue-on-error: true
+        run: node scripts/blog/cover/render.mjs "${{ steps.generate.outputs.slug }}"
+
       - name: Build share-card shell + SWA route
         if: steps.generate.outcome == 'success'
         run: node scripts/blog/og-shell.mjs "${{ steps.generate.outputs.slug }}"
@@ -107,6 +112,8 @@ jobs:
             wwwroot/blog-content/${{ steps.generate.outputs.slug }}.md
             wwwroot/blog-content/${{ steps.generate.outputs.slug }}.linkedin.txt
             wwwroot/blog-og/${{ steps.generate.outputs.slug }}.html
+            content/blog/covers/${{ steps.generate.outputs.slug }}.json
+            wwwroot/images/blog/${{ steps.generate.outputs.slug }}*
             blog-lint-report.md
 
       - name: Open pull request
@@ -120,6 +127,9 @@ jobs:
           git checkout -b "$branch"
           git add "wwwroot/blog-content/$slug.md" wwwroot/blog-content/index.json "wwwroot/blog-og/$slug.html" wwwroot/staticwebapp.config.json
           if [ -f "wwwroot/blog-content/$slug.linkedin.txt" ]; then git add "wwwroot/blog-content/$slug.linkedin.txt"; fi
+          for f in "content/blog/covers/$slug.json" wwwroot/images/blog/"$slug"*; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
           git commit -m "feat(blog): add draft post $slug"
           git push origin "$branch"
 

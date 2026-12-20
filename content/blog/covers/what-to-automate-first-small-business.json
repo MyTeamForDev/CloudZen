@@ -1,0 +1,12 @@
+{
+  "format": "checklist",
+  "theme": "dark",
+  "eyebrow": "Automation",
+  "hook": "Automate the task that hurts most",
+  "items": ["It repeats the most often", "It follows the same steps", "It hurts most when missed"],
+  "slides": [
+    { "heading": "Pick one task", "body": "Automate the task that repeats most, follows the same steps, and hurts most when missed." },
+    { "heading": "Split the work", "body": "Keep secrets and business rules in a small function. Keep the plumbing in the workflow tool." },
+    { "heading": "Go slowly", "body": "Run the task by hand first, then add one automation at a time and alert on failure." }
+  ]
+}
