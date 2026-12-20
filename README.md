@@ -1,6 +1,98 @@
-﻿#  CloudZen
+﻿<div align="center">
 
-A modern Blazor WebAssembly portfolio and consulting showcase built with .NET 8, demonstrating expertise in building scalable, secure cloud applications with Azure integration.
+# CloudZen
+
+**AI automation, system modernization and custom software for small and medium businesses, delivered on a flat fee.**
+
+![Blazor WASM](https://img.shields.io/badge/Blazor_WASM-.NET_8-512BD4?style=for-the-badge&logo=blazor&logoColor=white)
+![C#](https://img.shields.io/badge/C%23-12-239120?style=for-the-badge&logo=csharp&logoColor=white)
+![Azure Functions](https://img.shields.io/badge/Azure_Functions-v4_Isolated-0062AD?style=for-the-badge&logo=azurefunctions&logoColor=white)
+![Azure Static Web Apps](https://img.shields.io/badge/Azure_Static_Web_Apps-CDN-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
+![Key Vault](https://img.shields.io/badge/Key_Vault-Secrets-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
+![App Insights](https://img.shields.io/badge/App_Insights-Telemetry-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-CDN_JIT-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES_Modules-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-20-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Anthropic](https://img.shields.io/badge/Anthropic-Claude-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+![n8n](https://img.shields.io/badge/n8n-Workflows-EA4B71?style=for-the-badge&logo=n8n&logoColor=white)
+![Brevo](https://img.shields.io/badge/Brevo-SMTP-0B996E?style=for-the-badge&logo=brevo&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-CI/CD-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
+![Telegram](https://img.shields.io/badge/Telegram-Bot_API-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)
+![Headless Chrome](https://img.shields.io/badge/Headless_Chrome-Cover_Render-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)
+![PWA](https://img.shields.io/badge/PWA-Offline-5A0FC8?style=for-the-badge&logo=pwa&logoColor=white)
+![Google Calendar](https://img.shields.io/badge/Google_Calendar-Links-4285F4?style=for-the-badge&logo=googlecalendar&logoColor=white)
+![Markdown](https://img.shields.io/badge/Markdown-Markdig-000000?style=for-the-badge&logo=markdown&logoColor=white)
+![Polly](https://img.shields.io/badge/Polly-Resilience-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge&logo=opensourceinitiative&logoColor=white)
+
+[Live site](https://www.cloud-zen.net) · [Blog](https://www.cloud-zen.net/blog) · [Docs](#-documentation) · [Platform map](#-platform-map-apps-sub-applications-and-automations)
+
+</div>
+
+---
+
+## 📌 What is CloudZen?
+
+CloudZen is the digital front door of a one-person technology consultancy, and a production reference for how it builds software. It is a **Blazor WebAssembly** single-page app on **Azure Static Web Apps**, backed by a secrets-free **Azure Functions** API, and wired to AI and workflow automation.
+
+It does five jobs at once:
+
+| Job | How the platform does it |
+|---|---|
+| **Sell** | Services, mission, FAQ, case studies and a project portfolio that convert visitors into leads |
+| **Qualify** | An AI chatbot (Anthropic Claude) scoped to CloudZen's business that steers visitors to a free consultation |
+| **Schedule** | A booking engine with cancel and reschedule, backed by an n8n workflow and Google Calendar |
+| **Publish** | A weekday AI-assisted blog pipeline where a human merge is the only publish gate |
+| **Prove** | A recruiter-ready profile page and a live codebase that shows vertical slices, Polly resilience and a security-first API |
+
+Design principles: no secrets in the browser, every `/api/*` call validated and rate limited, one vertical slice per feature, and automation that never publishes without a human.
+
+## 🧩 Platform Map: Apps, Sub-Applications and Automations
+
+CloudZen is one site, but several parts run as self-contained sub-applications or unattended automations.
+
+### Sub-applications (own route, UI, services and flow)
+
+| Sub-app | Route | What it does | Slice / key files | Backend |
+|---|---|---|---|---|
+| **Landing site** | `/`, `/services`, `/mission`, `/faq`, `/privacy`, `/terms` | Hero, services, tools, case studies, feature highlights, CTA, legal and trust pages | `Features/Landing`, `Features/Legal` | Static |
+| **AI Chatbot** | Floating widget on every page | Claude assistant limited to CloudZen's services; 1-2 sentence replies, always proposes a next step, converts to booking | `Features/Chat` | `/api/chat` (Anthropic) |
+| **Appointment Booking** | `/contact` | Multi-step flow: calendar, time slots, time-zone picker, details, confirmation, add-to-Google-Calendar link | `Features/Booking` (`BookingContact` orchestrator) | `/api/book-appointment` (n8n) |
+| **Manage Appointment** | `/manage-appointment` | Cancel or reschedule an existing booking after booking-ID and email verification | `ManageAppointmentCancel`, `ManageAppointmentReschedule` | `/api/book-appointment` (`verify`, `cancel`, `reschedule`) |
+| **Contact form** | `/contact` | Validated message form; email relayed through Brevo SMTP | `Features/Contact` | `/api/send-email` |
+| **Blog** | `/blog`, `/blog/{slug}` | Markdown posts (Markdig), share bar (LinkedIn, X, email, copy link), copy-ready LinkedIn text, static OG share cards | `Features/Blog` | Static content |
+| **Profile (Who I Am)** | `/whoiam` | Recruiter-ready profile: header, about, services, architecture, experience, skills, highlights, resume download | `Features/Profile` | Static + `ResumeService` |
+| **Projects portfolio** | `/projects` | Case studies with filters (technology, status, type), pagination and a featured flag | `Features/Projects` | Static |
+| **Tickets dashboard** | `/tickets` | Support-incident dashboard (demo data, in-memory) | `Features/Tickets` | None |
+
+### Automation workflows
+
+| Workflow | Trigger | What it automates | Tooling | State |
+|---|---|---|---|---|
+| **Blog daily draft** | Cron Mon-Fri 11:00 UTC, or manual dispatch | Picks a topic, drafts, humanizes, lints, writes LinkedIn text, builds cover art, opens a PR | GitHub Actions, Node 20 scripts, Claude Haiku | Live |
+| **Cover system** | Inside the blog pipeline | 6 cover formats (stat, before-after, quote, diagram, checklist, code) rendered to OG PNG 1200x630, feed PNG 1080x1350 and a carousel PDF | Headless Chrome, `scripts/blog/cover/` | Live |
+| **OG share shells** | Inside the blog pipeline | Static HTML per post plus a Static Web Apps route so LinkedIn and other crawlers get a real preview card | `og-shell.mjs` | Live |
+| **Blog published alert** | After a successful SWA deploy | Telegram message with the live URL | `blog-published.yml`, Telegram Bot API | Live |
+| **Draft notifications** | End of the daily run | Telegram "draft ready" (PR link) or "generation failed" (run link) | `notify.mjs` | Live |
+| **Static Web Apps CI/CD** | Push to `master`, PR check | Build and deploy the Blazor WASM client | GitHub Actions, `Azure/static-web-apps-deploy` | Live |
+| **Functions CI/CD** | Push to `master` touching `Api/` | Build, publish and deploy the Function App | GitHub Actions, `Azure/functions-action` | Live |
+| **Booking orchestration** | `book`, `cancel`, `reschedule`, `verify` requests | Calendar events and confirmation email behind the booking proxy | n8n webhook, Google Calendar | `verify` branch documented, implementation pending |
+| **Appointment reminders** | Hourly schedule | 24 h and 1 h reminders by email, WhatsApp and SMS, with duplicate-send protection | n8n, PostgreSQL | Designed, workflow inactive |
+
+> Status reflects the repo and `docs/08-N8N/`. Booking `verify` and reminders are not live yet; do not rely on them in production.
+
+### Cross-cutting capabilities
+
+| Capability | Where |
+|---|---|
+| Rate limiting and optional circuit breaker | `Api/Shared/Services` (Polly) |
+| Input validation and XSS pattern detection | `Api/Shared/Security/InputValidator` |
+| Secrets from Key Vault, never in WASM | `Api/Program.cs`, `DefaultAzureCredential` |
+| Telemetry with adaptive sampling | Application Insights |
+| PWA and offline caching | `service-worker*.js`, `manifest.webmanifest` |
+| SEO and AI discoverability | `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, OG shells |
+| Motion system | `wwwroot/css/motion.css`, `wwwroot/js/scroll-reveal.js` |
+| Component convention | `.razor` markup + `.razor.cs` logic + `.razor.css` scoped styles per component |
 
 ## 🚀 Features
 
