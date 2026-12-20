@@ -1,7 +1,10 @@
 // Blog draft generator: draft -> humanize -> lint -> write post + index.json.
 // Dependency-free (Node 20+). Config via env, never logs prompts, content or secrets.
-import { appendFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { lintPost, splitFrontmatter } from "./lint.mjs";
+import { allowedFormats, lintSpec, themeFor } from "./cover/spec.mjs";
+import { COVERS_DIR, coverCount, recentFormats } from "./cover/history.mjs";
+import { coverPrompt, coverRepairPrompt } from "./cover/prompt.mjs";
 import { lintLinkedIn, linkedinPrompt, linkedinRepairPrompt } from "./linkedin.mjs";
 
 const API_URL = process.env.ANTHROPIC_API_URL || "https://api.anthropic.com/v1/messages"; // override only for local tests
@@ -186,6 +189,31 @@ async function generateLinkedIn(postMarkdown) {
   }
 }
 
+/**
+ * Cover spec JSON for the finished post. Never blocks the post: on any error or a spec that
+ * fails lint after one repair, no spec is written and the PR report says so (default cover stays).
+ * @returns {{spec: object} | {error: string}}
+ */
+async function generateCoverSpec(postMarkdown) {
+  try {
+    const postBody = splitFrontmatter(postMarkdown).body;
+    const recent = recentFormats();
+    const lintOptions = { postBody, recentFormats: recent };
+    const parse = (raw) => JSON.parse(stripFences(raw));
+    const request = coverPrompt(postMarkdown, allowedFormats(recent), themeFor(coverCount()));
+    let spec = parse(await callClaude(request.system, request.user));
+    let failures = lintSpec(spec, lintOptions);
+    if (failures.length > 0) {
+      const repair = coverRepairPrompt(JSON.stringify(spec), failures);
+      spec = parse(await callClaude(repair.system, repair.user));
+      failures = lintSpec(spec, lintOptions);
+    }
+    return failures.length === 0 ? { spec } : { error: `lint failed: ${failures.join("; ")}` };
+  } catch (error) {
+    return { error: error.message };
+  }
+}
+
 function setOutput(name, value) {
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `${name}=${value}\n`);
 }
@@ -235,8 +263,18 @@ async function main() {
     ? `LinkedIn text NOT generated (${linkedin.error}). Write wwwroot/blog-content/${slug}.linkedin.txt by hand.`
     : linkedinOk ? "LinkedIn text: lint passed." : `LinkedIn text lint failures:\n${linkedin.failures.map((f) => `- ${f}`).join("\n")}`;
 
+  const cover = await generateCoverSpec(finalText);
+  if (cover.spec) {
+    mkdirSync(COVERS_DIR, { recursive: true });
+    writeFileSync(`${COVERS_DIR}/${slug}.json`, `${JSON.stringify(cover.spec, null, 2)}\n`);
+  }
+  const coverReport = cover.spec
+    ? `Cover spec: ${cover.spec.format}, ${cover.spec.theme}.`
+    : `Cover spec NOT generated (${cover.error}). Default cover is used; add content/blog/covers/${slug}.json by hand.`;
+
   const report = failures.length ? failures.map((f) => `- ${f}`).join("\n") : "Lint passed.";
-  writeFileSync("blog-lint-report.md", `${report}\n\n${linkedinReport}\n`);
+  writeFileSync("blog-lint-report.md", `${report}\n\n${linkedinReport}\n\n${coverReport}\n`);
+  setOutput("cover_spec", String(Boolean(cover.spec)));
   setOutput("slug", slug);
   setOutput("lint_ok", String(failures.length === 0));
   setOutput("linkedin_file", String(Boolean(linkedin.text)));

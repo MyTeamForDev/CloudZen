@@ -241,8 +241,8 @@ CloudZen/
 ├── Layout/                          # MainLayout, Header, Footer
 ├── Pages/                           # Routable shells: Index, Contact, ManageAppointment
 ├── wwwroot/                         # index.html, staticwebapp.config.json (routes, headers, CSP), blog-content/, blog-og/, css/, js/, llms.txt, sitemap.xml
-├── content/blog/                    # EDITORIAL_GUIDE.md, topics.yml
-├── scripts/blog/                    # Blog generation pipeline (Node, no dependencies) + tests
+├── content/blog/                    # EDITORIAL_GUIDE.md, topics.yml, covers/ (cover spec JSONs)
+├── scripts/blog/                    # Blog generation pipeline (Node, no dependencies) + tests; cover/ = cover templates + renderer
 ├── .github/workflows/               # azure-static-web-apps, azure-functions, blog-daily, blog-published
 ├── AGENTS.md  PRODUCT.md  DESIGN.md # Contributor, product and design guidance
 └── Program.cs                       # Blazor WASM entry point and DI registrations
@@ -370,8 +370,10 @@ cron Mon-Fri 11:00 UTC  (or manual dispatch: topic, angle, pillar, dry_run)
   ├─ generate.mjs      draft → humanize (voice) → lint → 1 repair pass (fixable failures only)
   ├─ lint.mjs          hard gate: length, "In short" box, FAQ, links, no emoji, no invented experience
   ├─ linkedin.mjs      LinkedIn text for the post (Haiku, voice samples) → {slug}.linkedin.txt, own lint (hook, 1-3 hashtags, closing question, no URL); never blocks the post
+  ├─ cover/            cover spec JSON (Haiku, 6 formats: stat, before-after, quote, diagram, checklist, code; no repeat within 2 posts; light theme every 5th) → content/blog/covers/{slug}.json, own lint (no invented numbers); never blocks the post
+  ├─ cover/render.mjs  headless Chrome → OG PNG 1200x630, feed PNG 1080x1350, carousel PDF (wwwroot/images/blog/) + `cover:` in the post; render failure keeps the default card
   ├─ og-shell.mjs      static share-card shell wwwroot/blog-og/{slug}.html + SWA route for crawlers
-  ├─ branch blog/draft-YYYY-MM-DD → {slug}.md + {slug}.linkedin.txt + index.json + shell + staticwebapp.config.json → PR to master (label blog-draft)
+  ├─ branch blog/draft-YYYY-MM-DD → {slug}.md + {slug}.linkedin.txt + cover spec/images + index.json + shell + staticwebapp.config.json → PR to master (label blog-draft)
   │     lint fail → draft PR + needs-work label (LinkedIn lint misses are listed in the PR body)
   ├─ notify.mjs        Telegram: "draft ready" (PR link) or "generation FAILED" (run link)
   │

@@ -1,0 +1,12 @@
+{
+  "format": "quote",
+  "theme": "light",
+  "eyebrow": "Modernization",
+  "hook": "Legacy .NET, one phase at a time",
+  "quote": "You don't modernize a legacy .NET app with one big rewrite.",
+  "slides": [
+    { "heading": "Add a facade", "body": "A facade keeps the pages' public contract stable while the internals change behind it." },
+    { "heading": "Move in phases", "body": "Migrate in phases, and finish each phase before you start the next." },
+    { "heading": "Watch token size", "body": "A large groups claim can push the session cookie past its limit and start a login loop." }
+  ]
+}

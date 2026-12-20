@@ -1,0 +1,13 @@
+{
+  "format": "before-after",
+  "theme": "dark",
+  "eyebrow": ".NET",
+  "hook": "Where should your Blazor code run?",
+  "before": { "label": "WebAssembly", "items": ["Runs in the browser", "Hosts as static files"] },
+  "after": { "label": "Server", "items": ["Live connection per visitor", "Runs on your server"] },
+  "slides": [
+    { "heading": "WebAssembly", "body": "WebAssembly runs in the browser and hosts as static files." },
+    { "heading": "Server", "body": "Server keeps a live connection per visitor and runs code on your server." },
+    { "heading": "Either way", "body": "Sensitive work belongs behind an API in both models." }
+  ]
+}
