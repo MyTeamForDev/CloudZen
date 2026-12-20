@@ -1,0 +1,120 @@
+// Static SEO shell + SWA route for one blog post (crawlers do not run WASM).
+// Spec: docs/specs/blog-og-shell.md. Dependency-free, idempotent.
+// CLI: node scripts/blog/og-shell.mjs <slug>
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+
+const SITE = "https://www.cloud-zen.net";
+const AUTHOR = "Dariem C. Macias";
+const FALLBACK_IMAGE = { path: "/images/whoiam-og.jpg", alt: `${AUTHOR}, Senior Software Engineer` };
+
+const escapeAttr = (value) =>
+  String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/** Replace exactly one tag matching `pattern`; throw if index.html drifted. */
+function swapTag(html, pattern, replacement, label) {
+  if (!pattern.test(html)) throw new Error(`og-shell: tag not found in index.html: ${label}`);
+  return html.replace(pattern, () => replacement);
+}
+
+/**
+ * Build the shell from index.html: only head tags differ, body is untouched.
+ * `image` = { path, alt }; defaults to the shared profile card.
+ */
+export function buildShell({ slug, title, excerpt, publishedUtc, image = FALLBACK_IMAGE }, indexHtml) {
+  const fullTitle = `${title} — ${AUTHOR}`;
+  const url = `${SITE}/blog/${slug}`;
+  const imageUrl = `${SITE}${image.path}`;
+  const t = escapeAttr(fullTitle);
+  const d = escapeAttr(excerpt);
+  const m = (attr, name) => new RegExp(`<meta ${attr}="${name}" content="[^"]*" />`);
+
+  let html = indexHtml;
+  html = swapTag(html, /<title>[^<]*<\/title>/, `<title>${t.replace(/&quot;/g, '"')}</title>`, "title");
+  html = swapTag(html, m("name", "description"), `<meta name="description" content="${d}" />`, "description");
+  html = swapTag(html, /<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${url}" />`, "canonical");
+  html = swapTag(
+    html,
+    m("property", "og:type"),
+    `<meta property="og:type" content="article" />\n    <meta property="article:published_time" content="${escapeAttr(publishedUtc)}" />\n    <meta property="article:author" content="${AUTHOR}" />`,
+    "og:type",
+  );
+  html = swapTag(html, m("property", "og:title"), `<meta property="og:title" content="${t}" />`, "og:title");
+  html = swapTag(html, m("property", "og:description"), `<meta property="og:description" content="${d}" />`, "og:description");
+  html = swapTag(
+    html,
+    m("property", "og:image"),
+    `<meta property="og:image" content="${imageUrl}" />\n    <meta property="og:image:width" content="1200" />\n    <meta property="og:image:height" content="630" />\n    <meta property="og:image:alt" content="${escapeAttr(image.alt)}" />`,
+    "og:image",
+  );
+  html = swapTag(html, m("property", "og:url"), `<meta property="og:url" content="${url}" />`, "og:url");
+  html = swapTag(html, m("name", "twitter:title"), `<meta name="twitter:title" content="${t}" />`, "twitter:title");
+  html = swapTag(html, m("name", "twitter:description"), `<meta name="twitter:description" content="${d}" />`, "twitter:description");
+  html = swapTag(html, m("name", "twitter:image"), `<meta name="twitter:image" content="${imageUrl}" />`, "twitter:image");
+
+  const comment = `<!-- Static SEO shell for /blog/${slug} (crawlers do not run WASM). Generated from index.html: only title/meta in <head> differ. Served via route rewrite in staticwebapp.config.json. Re-generate when index.html changes. -->`;
+  const withComment = html.replace(/(<!DOCTYPE html>\r?\n)/i, (_, doctype) => `${doctype}${comment}\n`);
+  // Inserted lines use \n; match index.html's line endings so the file is not mixed.
+  return indexHtml.includes("\r\n") ? withComment.replace(/\r?\n/g, "\r\n") : withComment;
+}
+
+/**
+ * Insert the /blog/{slug} rewrite after the last /blog/ route, as one line in the
+ * file's existing style (no re-serialization, so the diff stays one line). No-op if present.
+ */
+export function addRoute(configText, slug) {
+  const route = `/blog/${slug}`;
+  const existing = JSON.parse(configText).routes;
+  if (existing.some((r) => r.route === route)) return configText;
+  const lines = configText.split("\n");
+  let at = -1;
+  lines.forEach((line, i) => { if (/"route":\s*"\/blog(\/[^"]*)?"/.test(line)) at = i; });
+  if (at === -1) throw new Error("og-shell: no /blog route found in staticwebapp.config.json");
+  const eol = lines[at].endsWith("\r") ? "\r" : "";
+  const indent = lines[at].match(/^\s*/)[0];
+  const body = lines[at].replace(/\r$/, "");
+  if (!body.trimEnd().endsWith(",")) lines[at] = `${body},${eol}`;
+  lines.splice(at + 1, 0, `${indent}{ "route": "${route}", "rewrite": "/blog-og/${slug}.html" }${body.trimEnd().endsWith(",") ? "," : ""}${eol}`);
+  const result = lines.join("\n");
+  JSON.parse(result); // fail loud if the edit broke the config
+  return result;
+}
+
+/** Minimal frontmatter reader: flat `key: value` lines between the first two `---`. */
+export function parseFrontMatter(markdown) {
+  const match = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!match) throw new Error("og-shell: no frontmatter found");
+  const out = {};
+  for (const line of match[1].split(/\r?\n/)) {
+    const kv = line.match(/^([A-Za-z]+):\s*(.*)$/);
+    if (kv) out[kv[1]] = kv[2].trim().replace(/^(["'])(.*)\1$/, "$2");
+  }
+  return out;
+}
+
+/** Per-post cover if `wwwroot/images/blog/{slug}.png` exists, else shared card. */
+export function pickImage(slug, exists = existsSync) {
+  const cover = `/images/blog/${slug}.png`;
+  return exists(`wwwroot${cover}`) ? { path: cover, alt: "" } : FALLBACK_IMAGE;
+}
+
+function main(slug) {
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug ?? "")) throw new Error("usage: node scripts/blog/og-shell.mjs <slug>");
+  const front = parseFrontMatter(readFileSync(`wwwroot/blog-content/${slug}.md`, "utf8"));
+  for (const key of ["title", "excerpt", "publishedUtc"]) {
+    if (!front[key]) throw new Error(`og-shell: frontmatter missing ${key}`);
+  }
+  const image = pickImage(slug);
+  if (image !== FALLBACK_IMAGE) image.alt = front.title;
+  const shellPath = `wwwroot/blog-og/${slug}.html`;
+  if (!existsSync(shellPath)) {
+    writeFileSync(shellPath, buildShell({ slug, ...front, image }, readFileSync("wwwroot/index.html", "utf8")));
+  }
+  const configPath = "wwwroot/staticwebapp.config.json";
+  const config = readFileSync(configPath, "utf8");
+  const updated = addRoute(config, slug);
+  if (updated !== config) writeFileSync(configPath, updated);
+  console.log(`og-shell: ${shellPath} + route /blog/${slug} ready (image ${image.path})`);
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) main(process.argv[2]);
