@@ -43,30 +43,36 @@ A modern Blazor WebAssembly portfolio and consulting showcase built with .NET 8,
 ## 🛠️ Tech Stack
 
 ### Frontend Technologies
-- [x] **Blazor WebAssembly (.NET 8)** - Modern SPA framework with C# instead of JavaScript
+- [x] **Blazor WebAssembly (.NET 8, `Microsoft.AspNetCore.Components.WebAssembly` 8.0.17)** - Modern SPA framework with C# instead of JavaScript
 - [x] **C# 12** - Latest language features with nullable reference types enabled
 - [x] **Tailwind CSS** - Utility-first CSS framework for rapid UI development
-- [x] **Markdig** - Markdown to HTML for blog posts in the WASM client
-- [x] **Bootstrap Icons** - Comprehensive icon library for UI elements
+- [x] **Markdig** (v0.41.3) - Markdown to HTML for blog posts in the WASM client
+- [x] **Bootstrap Icons** (1.11.3, jsDelivr CDN with SRI) - Icon font only; Bootstrap CSS itself is not used
+- [x] **IBM Plex Sans** - Web font via Google Fonts
+- [x] **Vanilla JS interop modules** - `wwwroot/js/` (`anim.js`, `clipboard.js`, `scroll-reveal.js`, `timeline-observer.js`) for animation, clipboard and scroll-reveal
+- [x] **PWA** - `manifest.webmanifest` + service worker (`service-worker.js` / `service-worker.published.js`) for offline caching
+- [x] **SEO & AI discoverability** - `sitemap.xml`, `robots.txt`, `llms.txt` / `llms-full.txt`, static Open Graph share shells (`wwwroot/blog-og/`, `whoiam.html`)
 - [x] **HTML5 & CSS3** - Semantic markup and modern styling capabilities
 
 ### Cloud Infrastructure (Azure)
 - [x] **Azure Static Web Apps** - Serverless hosting with global CDN distribution
 - [x] **Azure Blob Storage** - Scalable object storage for resumes and file assets
 - [x] **Azure Key Vault** - Centralized secrets management accessed via Functions with `DefaultAzureCredential`
-- [x] **Azure Functions (Isolated Worker, .NET 8)** - Serverless backend: email relay, AI chatbot proxy, and booking proxy to n8n
+- [x] **Azure Functions v4 (Isolated Worker, .NET 8)** - Serverless backend: email relay, AI chatbot proxy, and booking proxy to n8n. `Microsoft.Azure.Functions.Worker` 2.51.0, `.Sdk` 2.0.7, `.Extensions.Http.AspNetCore` 2.1.0 (ASP.NET Core integration model)
 - [ ] **Azure Table Storage** - NoSQL storage for ticket/incident data
-- [x] **Azure Application Insights** - Real-time monitoring and telemetry with adaptive sampling
+- [x] **Azure Application Insights** (`Microsoft.ApplicationInsights.WorkerService` 2.23.0) - Real-time monitoring and telemetry with adaptive sampling
 
 ### External APIs
-- [x] **Anthropic Claude API** (`claude-sonnet-5-5`) - AI chatbot backend with server-side knowledge base and system prompt; separate key and spend-capped workspace for the blog generator
+- [x] **Anthropic Claude API** - Chatbot backend on `claude-sonnet-5-5` (server-side knowledge base and system prompt). The blog generator uses `claude-haiku-5-5` by default (repo variable `BLOG_MODEL`) with a separate key and spend-capped workspace
 - [x] **n8n** - Booking workflow (webhook target of `BookAppointment`). Configured via `N8N_WEBHOOK_URL` on the Function App
 - [x] **Telegram Bot API** - Blog alerts (draft ready, failed, published) sent from GitHub Actions
 
 ### Backend Services & APIs
-- [x] **Brevo SMTP Relay** - Transactional email delivery via MailKit/MimeKit through Azure Functions API
-- [x] **MailKit / MimeKit** (v4.15.0) - Cross-platform .NET SMTP client for secure email delivery
-- [x] **Polly** (v8.6.5) - Resilience and transient fault handling (rate limiting, circuit breaker)
+- [x] **Brevo SMTP Relay** - Transactional email delivery via MailKit/MimeKit through Azure Functions API (`sib_api_v3_sdk` 4.0.2 referenced in the API project)
+- [x] **MailKit / MimeKit** (v4.18.2) - Cross-platform .NET SMTP client for secure email delivery
+- [x] **Polly + Polly.RateLimiting** (v8.6.5) - Resilience and transient fault handling (rate limiting, circuit breaker)
+- [x] **Azure.Extensions.AspNetCore.Configuration.Secrets** (v1.4.0) - Key Vault as a configuration provider
+- [ ] **SendGrid** (v9.29.3) - Version pinned in `Directory.Packages.props` but not referenced; email goes through Brevo
 - [ ] **Azure Storage SDK** - Package versions are pinned in `Directory.Packages.props` but no project references them yet; the resume is downloaded from a plain URL (`BlobStorageOptions.ResumeUrl`)
   - [ ] `Azure.Storage.Blobs` (v12.24.0)
   - [ ] `Azure.Storage.Queues` (v12.22.0)
@@ -83,7 +89,7 @@ A modern Blazor WebAssembly portfolio and consulting showcase built with .NET 8,
 - [x] **Rate Limiting** - Per-client fixed window rate limiting with Polly in Azure Functions API (`PollyRateLimiterService`)
 
 ### Development & Build Tools
-- [x] **.NET 8 SDK** - Latest LTS version with performance improvements
+- [x] **.NET 8 SDK** - LTS; `Directory.Packages.props` with central package management (`ManagePackageVersionsCentrally`), solution in `CloudZen.sln` / `.slnx`
 - [ ] **Microsoft.Extensions.Azure** (v1.11.0) - Version pinned centrally, not referenced by any project yet
 - [x] **User Secrets** - Local development secrets management (not deployed)
 - [x] **Service Worker** - PWA capabilities with offline caching
@@ -141,8 +147,18 @@ Tailwind runs from the **CDN** (JIT in the browser), loaded in `wwwroot/index.ht
 - [x] **Input Sanitization** - `InputValidator` with regex-based XSS pattern detection and HTML encoding
 - [x] **Correlation ID Tracking** - Request tracing across Azure Functions for debugging and monitoring
 
+### Blog Content Pipeline & Automation
+- [x] **Markdown + front matter** - Posts in `wwwroot/blog-content/{slug}.md`, indexed by `index.json`, rendered client-side with Markdig
+- [x] **Node.js 20** - Dependency-free ES modules in `scripts/blog/` (`pick-topic`, `generate`, `lint`, `linkedin`, `og-shell`, `notify`, `cover/`); no `package.json`, no npm install
+- [x] **Anthropic Messages API (`claude-haiku-5-5`)** - Draft, voice (humanize) pass, LinkedIn text and cover spec, each gated by its own lint
+- [x] **Headless Chrome** - Renders HTML cover templates to OG PNG (1200x630), feed PNG (1080x1350) and carousel PDF on the `ubuntu-latest` runner
+- [x] **`node:test`** - Built-in test runner for the blog scripts (`node --test scripts/blog/*.test.mjs scripts/blog/cover/*.test.mjs`)
+- [x] **Telegram Bot API** - Alerts for draft ready, failed and published
+- [x] **Azure Static Web Apps routes** - Generated `staticwebapp.config.json` routes serve static share-card shells to crawlers
+
 ### DevOps & CI/CD
-- [x] **GitHub Actions** - Automated CI/CD workflows (Static Web Apps + Azure Functions deployment)
+- [x] **GitHub Actions** - Four workflows: `azure-static-web-apps.yml` (`Azure/static-web-apps-deploy@v1`), `azure-functions.yml` (`Azure/functions-action@v1`, .NET `8.0.x`), `blog-daily.yml` (weekday cron, manual dispatch) and `blog-published.yml`; uses `actions/checkout@v4`, `setup-dotnet@v4`, `setup-node@v4`, `upload/download-artifact@v4`
+- [x] **GitHub CLI (`gh`)** - Opens the daily blog draft PR from the workflow
 - [ ] **Azure Static Web Apps CLI** - Local development and testing
 - [ ] **Docker** - Container support for reproducible builds (optional)
 - [x] **Git** - Version control with branch-based deployment strategies
