@@ -1,0 +1,24 @@
+I moved a WebForms app from Active Directory to Entra ID. About 15 pages, zero page edits.
+
+No rewrite. A thin facade.
+
+The pages read UserLogin, UserFullName and UserAccessLevel. Those names never changed. Behind them, User.cs handed the work to a new UserEntraId class. I marked the old ActiveDirectory class [Obsolete] and the compiler listed every caller left.
+
+Old and new logins ran side by side for three months.
+
+The surprise was not the code. It was the token.
+
+Entra ID can put a groups claim in the token. For a user in many groups, that claim is big. It rode in the session cookie, the cookie passed its ~4 KB limit, and sign-in started over and over. An authentication loop.
+
+The fix:
+- strip the groups claims before they reach the cookie
+- stop saving the raw tokens
+- read group membership from Microsoft Graph once per login
+
+What I'd do differently: test the cookie size with a real user in many groups before writing the facade. I did it after the loop showed up.
+
+A rewrite only makes sense when nobody can explain what the system does, or the platform can't run at all. Short of that, move it in pieces.
+
+What's the surprise that hit your last migration late?
+
+#dotnet #EntraID #LegacyModernization

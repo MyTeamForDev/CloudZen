@@ -1,0 +1,23 @@
+Blazor WebAssembly or Blazor Server for a small business site?
+
+For most of them, I'd pick WebAssembly. It's what I run my own site on.
+
+CloudZen is static files on Azure Static Web Apps. A small Azure Functions API sits behind it for anything that needs a secret: email, chat, bookings.
+
+Why WebAssembly usually wins for small sites:
+- static hosting, no process to keep warm
+- no live connection per visitor, so cost follows requests, not open tabs
+- it keeps responding on a bad connection after the first load
+
+Where Server is the better call:
+- internal tool, known and small user count
+- first download must be tiny
+- hosting allows long-lived SignalR connections
+
+One rule holds in both models: secrets and permission checks never live in the browser. Hiding a menu item is not authorization. The check belongs in the API.
+
+Two honest gaps. I haven't measured hosting cost or load time for CloudZen yet. And I've never shipped a Blazor Server app, so that half of the comparison comes from Microsoft's docs, not from running one.
+
+If you had to choose today for a public site with spiky traffic, which would you pick?
+
+#Blazor #dotnet #Azure

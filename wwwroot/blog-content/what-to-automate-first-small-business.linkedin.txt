@@ -1,0 +1,24 @@
+My booking form once told customers: "We received an empty response from the server."
+
+The server never said that. It never heard anything.
+
+That bug taught me how to pick what to automate first.
+
+Every booking on CloudZen runs through one flow. The site calls an Azure Function, the Function calls an n8n webhook, n8n creates the calendar event and sends the emails. Nothing fancy.
+
+How I chose it, in three questions:
+1. How often does it happen?
+2. Are the steps the same every time?
+3. What does a miss cost?
+
+Look at the miss cost first. A task that happens twice a month but loses you a client when it slips can beat a daily task nobody minds running late.
+
+If you can't write the steps on one page, it's not ready. Document it first.
+
+And the empty response? A missing webhook setting on the Function App. The code was fine. App settings are part of the automation, so review them like code.
+
+I haven't measured time saved or running cost yet, so this is an approach, not a benchmark.
+
+What's the one task in your week you'd automate first?
+
+#automation #n8n #SmallBusiness
