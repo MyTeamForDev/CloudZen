@@ -1,0 +1,15 @@
+Swashbuckle was never broken. It was just doing a job the framework now does itself.
+
+The article's point: .NET 8, 9 and 10 generate the OpenAPI document with Microsoft.AspNetCore.OpenApi, and Scalar.AspNetCore gives you the UI on top.
+
+- Two packages and a few lines in Program.cs replace a stack of generator, UI and filter setup.
+- The spec comes from the same pipeline that already knows your routing, model binding and response types.
+- Scalar adds an explorer where you can send a real request and inspect the response.
+
+One thing I did not measure: startup and build time before and after the switch. I can only point to the structural gain, fewer packages and fewer places for docs config to drift from the real endpoints.
+
+Before you remove Swashbuckle, check your operation filters, schema filters and security scheme code. They need rewriting, not copying. Also look for hard-coded `/swagger/v1/swagger.json` links in gateways and smoke tests.
+
+Which of your APIs would you migrate first: a new project, or an existing one that already has a framework upgrade planned?
+
+#dotnet #OpenAPI
