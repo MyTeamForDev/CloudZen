@@ -25,7 +25,7 @@ test("committed hand-written texts pass the lint", () => {
   for (const file of files) {
     const slug = file.replace(".linkedin.txt", "");
     const postBody = readFileSync(`${CONTENT_DIR}/${slug}.md`, "utf8");
-    assert.deepEqual(lintLinkedIn(readFileSync(`${CONTENT_DIR}/${file}`, "utf8"), { postBody, voiceSamples }), [], file);
+    assert.deepEqual(lintLinkedIn(readFileSync(`${CONTENT_DIR}/${file}`, "utf8"), { postBody, voiceSamples, hasAngle: true }), [], file);
   }
 });
 
@@ -44,6 +44,17 @@ test("rejects structural problems", () => {
   assert.ok(has(good.replace("I moved", "Excited to share: I moved"), "Banned phrase"));
   assert.ok(has(`${"A".repeat(230)}\n\n${good}`, "hook"));
   assert.ok(has(good.replace(/\n\n/g, "\n"), "paragraphs"));
+});
+
+test("without an owner angle, first-person claims of past work fail", () => {
+  const text = good.replace("No rewrite.", "The code I wrote uses a fixed window and I set QueueLimit to 0.");
+  assert.ok(lintLinkedIn(text).some((f) => f.includes("experience claim")));
+  assert.deepEqual(lintLinkedIn(text, { hasAngle: true }).filter((f) => f.includes("experience claim")), []);
+});
+
+test("rejects a two-question closing", () => {
+  const text = good.replace("What is the surprise that hit your last migration late?", "Which layer do you use today? Have you tested it?");
+  assert.ok(lintLinkedIn(text).some((f) => f.includes("exactly one")));
 });
 
 test("rejects unverifiable aggregate claims and sample-only facts", () => {
