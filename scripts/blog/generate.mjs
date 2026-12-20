@@ -194,6 +194,8 @@ async function generateLinkedIn(postMarkdown) {
  * fails lint after one repair, no spec is written and the PR report says so (default cover stays).
  * @returns {{spec: object} | {error: string}}
  */
+const COVER_REPAIR_ATTEMPTS = 2;
+
 async function generateCoverSpec(postMarkdown) {
   try {
     const postBody = splitFrontmatter(postMarkdown).body;
@@ -203,12 +205,15 @@ async function generateCoverSpec(postMarkdown) {
     const request = coverPrompt(postMarkdown, allowedFormats(recent), themeFor(coverCount()));
     let spec = parse(await callClaude(request.system, request.user));
     let failures = lintSpec(spec, lintOptions);
-    if (failures.length > 0) {
+    for (let attempt = 0; attempt < COVER_REPAIR_ATTEMPTS && failures.length > 0; attempt++) {
       const repair = coverRepairPrompt(JSON.stringify(spec), failures);
       spec = parse(await callClaude(repair.system, repair.user));
       failures = lintSpec(spec, lintOptions);
     }
-    return failures.length === 0 ? { spec } : { error: `lint failed: ${failures.join("; ")}` };
+    // The rejected spec goes in the error so the PR report shows what the model produced.
+    return failures.length === 0
+      ? { spec }
+      : { error: `lint failed: ${failures.join("; ")}. Last spec: ${JSON.stringify(spec)}` };
   } catch (error) {
     return { error: error.message };
   }
