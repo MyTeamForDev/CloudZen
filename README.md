@@ -9,13 +9,18 @@ A modern Blazor WebAssembly portfolio and consulting showcase built with .NET 8,
 - [x] **Professional Portfolio Page** - Comprehensive "Who I Am" section with profile header, approach, and highlighted achievements
 - [x] **Animated UI Components** - Counter circles with gradient fills and smooth animations for metrics display
 - [x] **Responsive Design** - Mobile-first approach with Tailwind CSS, optimized for all screen sizes
-- [x] **Interactive SDLC Process** - Visual representation of Planning, Automation, and Deployment phases
+- [x] **Automation Progress Card** - Visual representation of the automation workflow on the landing page
+- [x] **Mission, FAQ, Privacy and Terms pages** - Legal and trust content under `Features/Legal` and `Features/Landing`
 
 ### Business Features
-- [x] **Contact Form** - Validated contact form with email integration via Brevo/SendGrid/SMTP providers
-- [x] **AI Chatbot** - Embedded conversational assistant powered by Anthropic Claude, with knowledge base, lead conversion, and abuse protection (see [AI_CHATBOT_DOCUMENTATION.md](AI_CHATBOT_DOCUMENTATION.md))
-- [x] **Resume Download** - Secure resume delivery from Azure Blob Storage with SAS token authentication
+- [x] **Contact Form** - Validated contact form; the API relays email through Brevo SMTP (MailKit)
+- [x] **AI Chatbot** - Embedded assistant powered by Anthropic Claude via the `/api/chat` proxy, with server-side knowledge base, lead conversion, and abuse protection
+- [x] **Resume Download** - Resume delivery from Azure Blob Storage (`ResumeService`)
 - [x] **Service Offerings Display** - Dynamic service cards showcasing consulting capabilities
+- [x] **Appointment Booking** - Calendar, time slots, time-zone picker and confirmation (`Features/Booking`); the `/api/book-appointment` function forwards `book`, `cancel`, `reschedule` and `verify` actions to an n8n webhook
+- [x] **Manage Appointment** - `/manage-appointment` cancel and reschedule flow with booking-ID verification
+- [x] **Blog** - `/blog` and `/blog/{slug}`: Markdown posts in `wwwroot/blog-content/` rendered with Markdig, LinkedIn/X/email/copy-link sharing, static OG shells for link previews (see the Blog Publishing Automation section below)
+- [x] **Projects page** - `/projects` portfolio with filtering and a featured flag
 - [ ] **Testimonials Section** - Client feedback display (currently disabled, ready for activation)
 - [x] **Call-to-Action Components** - Strategic CTAs throughout the site for lead generation
 
@@ -23,16 +28,16 @@ A modern Blazor WebAssembly portfolio and consulting showcase built with .NET 8,
 - [x] **Progressive Web App (PWA)** - Service worker enabled for offline capability and fast loading
 - [x] **Component-Based Architecture** - Reusable Blazor components with clear separation of concerns
 - [x] **Secure API Backend** - Email and AI chatbot operations routed through Azure Functions API with rate limiting, input validation, and token controls
-- [x] **Centralized Data Management** - Service layer pattern with ProjectService and PersonalService
+- [x] **Vertical-slice architecture** - Each feature owns its `Components/`, `Models/` and `Services/` under `Features/{Feature}`; only Booking, Contact and Chat have API endpoints
 - [x] **Type-Safe Event Handling** - EventCallback pattern for parent-child component communication
-- [x] **Google Calendar Integration** - URL service for scheduling consultation bookings
+- [x] **Google Calendar Integration** - `GoogleCalendarUrlService` builds add-to-calendar links for confirmed bookings
 - [x] **Ticket Management System** - Dashboard for tracking support incidents (demo implementation)
 
 ### Cloud & DevOps
-- [x] **Azure Static Web Apps** - Automated deployment with GitHub Actions workflow
+- [x] **Azure Static Web Apps** - Automated deployment with GitHub Actions; `staticwebapp.config.json` holds routes, security headers and the OG shell routes for `/whoiam` and `/blog`
 - [x] **Azure Blob Storage** - Cloud file storage with CORS configuration for cross-origin access
 - [x] **Azure Key Vault Integration** - Secrets management via Azure Functions backend with `DefaultAzureCredential`
-- [x] **CI/CD Pipeline** - Automated build, test, and deployment on push to master (Static Web Apps + Azure Functions)
+- [x] **CI/CD Pipeline** - Four workflows: SWA deploy, Functions deploy, blog daily draft, blog published alert
 - [x] **Service Worker** - Automatic caching and offline support for enhanced performance
 
 ## 🛠️ Tech Stack
@@ -41,6 +46,7 @@ A modern Blazor WebAssembly portfolio and consulting showcase built with .NET 8,
 - [x] **Blazor WebAssembly (.NET 8)** - Modern SPA framework with C# instead of JavaScript
 - [x] **C# 12** - Latest language features with nullable reference types enabled
 - [x] **Tailwind CSS** - Utility-first CSS framework for rapid UI development
+- [x] **Markdig** - Markdown to HTML for blog posts in the WASM client
 - [x] **Bootstrap Icons** - Comprehensive icon library for UI elements
 - [x] **HTML5 & CSS3** - Semantic markup and modern styling capabilities
 
@@ -48,12 +54,14 @@ A modern Blazor WebAssembly portfolio and consulting showcase built with .NET 8,
 - [x] **Azure Static Web Apps** - Serverless hosting with global CDN distribution
 - [x] **Azure Blob Storage** - Scalable object storage for resumes and file assets
 - [x] **Azure Key Vault** - Centralized secrets management accessed via Functions with `DefaultAzureCredential`
-- [x] **Azure Functions (Isolated Worker, .NET 8)** - Serverless backend for secure email API and AI chatbot proxy
+- [x] **Azure Functions (Isolated Worker, .NET 8)** - Serverless backend: email relay, AI chatbot proxy, and booking proxy to n8n
 - [ ] **Azure Table Storage** - NoSQL storage for ticket/incident data
 - [x] **Azure Application Insights** - Real-time monitoring and telemetry with adaptive sampling
 
 ### External APIs
-- [x] **Anthropic Claude API** (`claude-sonnet-5-5`) - AI chatbot backend with server-side knowledge base and system prompt
+- [x] **Anthropic Claude API** (`claude-sonnet-5-5`) - AI chatbot backend with server-side knowledge base and system prompt; separate key and spend-capped workspace for the blog generator
+- [x] **n8n** - Booking workflow (webhook target of `BookAppointment`). Configured via `N8N_WEBHOOK_URL` on the Function App
+- [x] **Telegram Bot API** - Blog alerts (draft ready, failed, published) sent from GitHub Actions
 
 ### Backend Services & APIs
 - [x] **Brevo SMTP Relay** - Transactional email delivery via MailKit/MimeKit through Azure Functions API
@@ -187,7 +195,7 @@ npx tailwindcss -i ./wwwroot/css/app.css -o ./wwwroot/css/output.css --minify
 
 #### **SOLID Principles**
 - [x] **Single Responsibility Principle (SRP)** 
-  - [x] Each service has one reason to change (`ProjectService`, `ResumeService`, `EmailServiceFactory`)
+  - [x] Each service has one reason to change (`ProjectService`, `ResumeService`, `ApiEmailService`)
   - [x] Components have single, well-defined purposes (`ProfileHeader`, `ProjectCard`)
   - [x] Models represent single entities (`ProjectInfo`, `ServiceInfo`, `TicketDto`)
 - [x] **Open/Closed Principle (OCP)**
@@ -207,11 +215,11 @@ npx tailwindcss -i ./wwwroot/css/app.css -o ./wwwroot/css/output.css --minify
 
 #### **Design Patterns**
 - [x] **API Gateway Pattern** - Blazor WASM delegates sensitive operations to Azure Functions API (`ApiEmailService` → `SendEmailFunction`)
-- [x] **Options Pattern** - Strongly-typed configuration with `IOptions<T>` (`EmailServiceOptions`, `BlobStorageOptions`, `EmailSettings`, `RateLimitOptions`)
-- [x] **Service Layer Pattern** - Business logic separation (`ProjectService`, `PersonalService`, `ResumeService`, `TicketService`, `ApiEmailService`)
+- [x] **Options Pattern** - Strongly-typed configuration with `IOptions<T>` (`EmailServiceOptions`, `BookingServiceOptions`, `ChatbotOptions`, `BlobStorageOptions`, API `EmailSettings`, `RateLimitOptions`)
+- [x] **Service Layer Pattern** - Business logic separation per slice (`ProjectService`, `ResumeService`, `TicketService`, `ApiEmailService`, `BookingService`, `AppointmentService`, `ChatbotService`, `BlogService`)
 - [x] **Repository Pattern** - Data access abstraction for projects and services with centralized data management
 - [x] **Event Callback Pattern** - Type-safe parent-child component communication in Blazor
-- [x] **Singleton Pattern** - Long-lived services (`GoogleCalendarUrlService`, `TicketService`, `PollyRateLimiterService`) registered as singletons
+- [x] **Scoped and typed-client services** - `IHttpClientFactory` typed clients for API-calling services (`ApiEmailService`, `ChatbotService`, `AppointmentService`, `BlogService`); scoped services for local logic; API `RateLimiterService` registered in `Api/Program.cs`
 - [x] **Record Pattern** - Immutable data transfer objects (`ServiceInfo` record type)
 - [x] **Resilience Pattern** - Polly-based rate limiting and circuit breaker in Azure Functions API
 
@@ -254,39 +262,21 @@ npx tailwindcss -i ./wwwroot/css/app.css -o ./wwwroot/css/output.css --minify
 
 ## 📚 Documentation
 
-This project includes comprehensive documentation to help you understand the architecture, deploy to Azure, and maintain security:
+Project guidance that ships with the repository:
 
-- **[AI Chatbot Documentation](AI_CHATBOT_DOCUMENTATION.md)** - Complete technical documentation for the AI chatbot including architecture, security layers, token controls, lead conversion strategy, and testing guide.
+- **[AGENTS.md](AGENTS.md)** - Architecture, component rules, security baseline and conventions for contributors and AI agents.
+- **[PRODUCT.md](PRODUCT.md)** - Product positioning and audience.
+- **[DESIGN.md](DESIGN.md)** - Design system: color, type, motion and component guidelines.
+- **[content/blog/EDITORIAL_GUIDE.md](content/blog/EDITORIAL_GUIDE.md)** - Voice, SEO and lint rules for blog posts.
+- **[.github/workflows/](.github/workflows/)** - CI/CD definitions (see [Deployment](#-deployment)).
 
-- **[Component Architecture](COMPONENT_ARCHITECTURE.md)** - Detailed breakdown of the component-based design, including the WhoIAm page refactoring that reduced code by 90%.
-
-- **[Tailwind Custom Colors](TAILWIND_CUSTOM_COLORS.md)** - Reference guide for CloudZen's custom Tailwind CSS utilities, brand colors, and custom fonts.
-
-- **[Deployment Guide](DEPLOYMENT_GUIDE.md)** - Step-by-step instructions for deploying to Azure (Static Web Apps, Blob Storage, Key Vault, Azure Functions).
-
-- **[Deployment Checklist](DEPLOYMENT_CHECKLIST.md)** - Quick reference checklist for deployment tasks, common issues, and success criteria.
-
-- **[Security Alert](SECURITY_ALERT.md)** - Critical security information about Blazor WebAssembly limitations and proper secret management. **Read this first.**
-
-- **[Azure Functions Deployment](AZURE_FUNCTION_DEPLOYMENT.md)** - Guide for deploying the Azure Functions API backend.
-
-- **[Azure Functions Hosting Models](AZURE_FUNCTIONS_HOSTING_MODELS.md)** - Comparison of Azure Functions hosting models.
-
-- **[Brevo SMTP Migration](docs/BREVO_SMTP_MIGRATION.md)** - Migration guide from Brevo REST API to SMTP relay via MailKit.
-
-- **[Configuration Best Practices](CONFIGURATION_BEST_PRACTICES.md)** - Guidelines for managing configuration across client and API projects.
-
-- **[Configuration Management](docs/CONFIGURATION_MANAGEMENT.md)** - Detailed configuration management documentation.
-
-- **[API Security Enhancements](Api/SECURITY_ENHANCEMENTS.md)** - Security features implemented in the Azure Functions API (rate limiting, input validation, CORS).
-
-- **[API Local Testing](Api/TESTING_LOCALLY.md)** - Instructions for testing the Azure Functions API locally.
+Detailed architecture, feature, security and troubleshooting notes are kept in a local-only `docs/` folder (not published with this repository).
 
 ## ⚡ Quick Start
 
 ```bash
 # Clone the repository
-git clone https://github.com/dariemcarlosdev/CloudZen.git
+git clone https://github.com/MyTeamForDev/CloudZen.git
 
 # Navigate to project
 cd CloudZen
@@ -304,83 +294,92 @@ func start
 
 ## 🔐 Security First
 
-**Important:** Blazor WebAssembly runs entirely in the browser. Never store secrets in `appsettings.json`. Use Azure Functions backend with Key Vault for secure operations. See [SECURITY_ALERT.md](SECURITY_ALERT.md) for details.
+**Important:** Blazor WebAssembly runs entirely in the browser. Never store secrets in `appsettings.json`. Sensitive operations (email, chat, booking, blog generation) go through Azure Functions or GitHub Actions, with secrets in Azure Key Vault, Function App settings or GitHub Secrets. See the security baseline in [AGENTS.md](AGENTS.md).
 
 ## 🏗️ Architecture
 
 ```
-Blazor WASM (Client)  ──→  Azure Functions API (Backend)  ──→  Brevo SMTP Relay
-   (CloudZen)                 (CloudZen.Api)                     (Email Delivery)
-        │                          │
-        │                          ├──→ Azure Key Vault (Secrets)
-        │                          ├──→ Application Insights (Telemetry)
-        │                          └──→ Anthropic Claude API (AI Chatbot)
-        │
-        └──→  Azure Blob Storage (Resume/Files)
+Browser ── Blazor WASM (.NET 8, Azure Static Web Apps, CDN)
+              │   static assets: blog-content/*.md, blog-og/*.html (OG shells), llms.txt, sitemap.xml
+              │
+              └─ /api/*  ──→  Azure Functions API (Isolated Worker, .NET 8)
+                               ├─ SendEmail       ──→ Brevo SMTP relay (MailKit)
+                               ├─ Chat            ──→ Anthropic Claude API
+                               ├─ BookAppointment ──→ n8n webhook (book / cancel / reschedule / verify)
+                               ├─ Azure Key Vault (secrets), Application Insights (telemetry)
+                               └─ Polly rate limiting + InputValidator on every endpoint
+
+GitHub Actions
+   ├─ Azure Static Web Apps CI/CD  (push to master → WASM deploy)
+   ├─ Deploy Azure Function        (push to master, Api/ changes)
+   └─ Blog daily draft → PR → merge → deploy → Blog published alert (Telegram)
 ```
 
-See [COMPONENT_ARCHITECTURE.md](COMPONENT_ARCHITECTURE.md) for detailed component breakdown and data flow.
+**Vertical slices:** every feature owns its components, models and services. Full-stack slices (Booking, Contact, Chat) also own an `Api/Features/{Feature}` endpoint; frontend-only slices (Landing, Profile, Projects, Tickets, Legal, Blog) ship as static content and WASM code. See [AGENTS.md](AGENTS.md) for the rules each slice follows.
 
 ## 📦 Project Structure
 
 ```
 CloudZen/
-├── Api/                             # Azure Functions API backend (CloudZen.Api)
-│   ├── Functions/                  # Azure Function endpoints
-│   │   ├── SendEmailFunction.cs    # Email proxy to Brevo SMTP
-│   │   └── ChatFunction.cs         # AI chatbot proxy to Anthropic Claude
-│   ├── Models/                     # API models (EmailRequest, ChatRequest, ChatResponse, RateLimitOptions)
-│   ├── Security/                   # Input validation and sanitization (InputValidator)
-│   ├── Services/                   # API services (PollyRateLimiterService)
-│   └── Program.cs                  # Functions host entry point
-├── Layout/                          # Layout components (MainLayout, Header, Footer)
-├── Models/                          # Data models (ProjectInfo, ServiceInfo, EmailApiRequest)
-│   └── Options/                    # IOptions configuration classes
-├── Pages/                           # Routable pages (Index)
-├── Services/                        # Business logic (ProjectService, ApiEmailService, ResumeService)
-│   └── Abstractions/               # Service interfaces (IEmailService, ITicketService)
-├── Shared/                          # Reusable Blazor components
-│   ├── Chatbot/                    # AI chatbot widget (CloudZenChatbot)
-│   ├── Common/                     # Shared UI (AnimatedCounterCircle, ScrollToTopButton, Tickets)
-│   ├── Landing/                    # Landing page sections (Hero, Services, CaseStudies, ContactForm, CTA)
-│   ├── Profile/                    # Profile components (ProfileHeader, ProfileApproach, SDLCProcess, WhoIAm)
-│   └── Projects/                   # Project display (ProjectCard, ProjectFilter)
-├── wwwroot/                         # Static assets, configuration, and index.html
-├── .github/workflows/               # CI/CD (azure-functions.yml)
-└── Program.cs                       # Blazor WASM entry point
+├── Api/                             # Azure Functions API (CloudZen.Api)
+│   ├── Features/
+│   │   ├── Booking/                # BookAppointmentFunction -> n8n webhook
+│   │   ├── Chat/                   # ChatFunction -> Anthropic Claude
+│   │   └── Contact/                # SendEmailFunction -> Brevo SMTP
+│   ├── Shared/                     # Models (rate-limit types), Security (InputValidator), Services (RateLimiterService)
+│   └── Program.cs                  # Functions host, DI, Key Vault, Application Insights
+├── Features/                        # Vertical slices (components + models + services each)
+│   ├── Blog/  Booking/  Chat/  Contact/  Landing/
+│   └── Legal/  Profile/  Projects/  Tickets/
+├── Common/                          # Shared components (Pagination, ScrollToTopButton, ...) and options
+├── Layout/                          # MainLayout, Header, Footer
+├── Pages/                           # Routable shells: Index, Contact, ManageAppointment
+├── wwwroot/                         # index.html, staticwebapp.config.json (routes, headers, CSP), blog-content/, blog-og/, css/, js/, llms.txt, sitemap.xml
+├── content/blog/                    # EDITORIAL_GUIDE.md, topics.yml
+├── scripts/blog/                    # Blog generation pipeline (Node, no dependencies) + tests
+├── .github/workflows/               # azure-static-web-apps, azure-functions, blog-daily, blog-published
+├── AGENTS.md  PRODUCT.md  DESIGN.md # Contributor, product and design guidance
+└── Program.cs                       # Blazor WASM entry point and DI registrations
 ```
 
 ## 🚀 Deployment
 
-Ready to deploy? Follow these steps:
+GitHub Actions deploy on push to `master`:
 
-1. Read [SECURITY_ALERT.md](SECURITY_ALERT.md) - Critical security information
-2. Follow [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md) - Complete setup instructions
-3. Follow [AZURE_FUNCTION_DEPLOYMENT.md](AZURE_FUNCTION_DEPLOYMENT.md) - Deploy the API backend
-4. Use [DEPLOYMENT_CHECKLIST.md](DEPLOYMENT_CHECKLIST.md) - Track your progress
+| Workflow | Deploys | Trigger |
+|---|---|---|
+| `azure-static-web-apps.yml` | Blazor WASM to Azure Static Web Apps | Push to `master` |
+| `azure-functions.yml` | `Api/` to the Azure Function App | Push to `master` when `Api/` changes |
+| `blog-daily.yml` | Opens a draft blog PR (no deploy) | Cron Mon-Fri 11:00 UTC or manual |
+| `blog-published.yml` | Telegram alert with the live URL | After a successful SWA deploy |
 
-GitHub Actions workflows automatically deploy:
-- **Blazor WASM** → Azure Static Web Apps (on push to `master`)
-- **Azure Functions API** → Azure Function App (on push to `master` when `Api/` changes)
+Required configuration (never in the WASM client):
+- **Function App settings / Key Vault:** `BREVO_SMTP_KEY` (email), `ANTHROPIC_API_KEY` (chat), `N8N_WEBHOOK_URL` (booking).
+- **GitHub Secrets:** deploy tokens, `ANTHROPIC_BLOG_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`; variable `BLOG_MODEL`.
+- **Client `appsettings.Production.json`:** public API base URLs only (for example `BookingService:ApiBaseUrl`).
 
 ## 📊 Project Highlights
 
 ### Architecture & Design Excellence
-- [x] **90% code reduction** in WhoIAm page through strategic component decomposition
+- [x] **90% code reduction** in the WhoIAm page through component decomposition into `Profile*` components
 - [x] **20+ reusable Blazor components** with single responsibility principle
-  - [x] Profile components: `ProfileHeader`, `ProfileApproach`, `ProfileHighlights`, `SDLCProcess`, `WhoIAm`
-  - [x] Project components: `ProjectCard`, `ProjectFilter`
-  - [x] Landing components: `Hero`, `Services`, `CaseStudies`, `ContactForm`, `CTA`, `Mission`, `Testimonials`, `ValueProposition`
+  - [x] Profile components: `ProfileHeader`, `ProfileAbout`, `ProfileExperience`, `ProfileHighlights`, `ProfileSkills`, `ProfileServices`, `ProfileArchitecture`, `WhoIAm`
+  - [x] Project components: `ProjectsPage`, `ProjectCard`, `ProjectFilter`
+  - [x] Landing components: `Services`, `CaseStudies`, `FeaturesShowcase`, `ToolsOverview`, `Mission`, `Testimonials`, `CTA`, `HeroWarmTealWash`
   - [x] Layout components: `MainLayout`, `Header`, `Footer`
-  - [x] Common components: `AnimatedCounterCircle`, `ScrollToTopButton`, `Tickets`
+  - [x] Common components: `AnimatedCounterCircle`, `AutomationProgressCard`, `Pagination`, `ScrollToTopButton`
+  - [x] Booking components: `BookingCalendar`, `BookingTimeSlots`, `BookingTimeZonePicker`, `BookingDetailsForm`, `BookingConfirmation`, `ManageAppointmentCancel`, `ManageAppointmentReschedule`
+  - [x] Blog and chat components: `BlogIndex`, `BlogPostPage`, `PostCard`, `ShareBar`, `CloudZenChatbot`
 - [x] **Component-based architecture** enabling 85% code reusability across pages
 - [x] **Centralized business logic** with dedicated service layer
   - [x] `ProjectService` - Portfolio project management and filtering
-  - [x] `PersonalService` - Service offerings and company information
+  - [x] `ServiceOfferingsService` - Service offerings shown on the landing page
   - [x] `ResumeService` - Azure Blob integration for document delivery
   - [x] `ApiEmailService` - Secure email via Azure Functions API backend
   - [x] `TicketService` - Support incident tracking
-  - [x] `GoogleCalendarUrlService` - Booking integration
+  - [x] `GoogleCalendarUrlService` - Add-to-calendar links
+  - [x] `BookingService` / `AppointmentService` - Booking UI state and calls to `/api/book-appointment`
+  - [x] `ChatbotService` / `BlogService` - Chat proxy client; blog index and post loader
 
 ### Cloud-Native Implementation
 - [x] **Serverless architecture** with Azure Static Web Apps + Azure Functions (Isolated Worker)
@@ -397,7 +396,7 @@ GitHub Actions workflows automatically deploy:
 - [x] **Mobile-first responsive design** - Optimized for 320px to 4K displays
 - [x] **Accessibility compliance** with semantic HTML and ARIA labels
 - [x] **Fast page loads** - Service worker caching reduces repeat visit load time by 70%
-- [x] **Interactive process visualization** - SDLC workflow with state management
+- [x] **Interactive automation progress card** with state management
 
 ### Security & Best Practices
 - [x] **API-first security** - Sensitive operations (email, secrets) handled by Azure Functions backend, never in client
