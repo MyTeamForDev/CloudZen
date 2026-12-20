@@ -13,10 +13,12 @@ public sealed partial class ShareBar
 
     [Parameter, EditorRequired] public string Url { get; set; } = string.Empty;
     [Parameter, EditorRequired] public string Title { get; set; } = string.Empty;
+    [Parameter] public string Excerpt { get; set; } = string.Empty;
 
     private enum CopyState { Idle, Copied, Failed }
 
     private CopyState _copyState = CopyState.Idle;
+    private CopyState _textCopyState = CopyState.Idle;
     private string _lastUrl = string.Empty;
 
     private bool _copied => _copyState == CopyState.Copied;
@@ -27,12 +29,25 @@ public sealed partial class ShareBar
         _ => "Copy link"
     };
 
+    private bool _textCopied => _textCopyState == CopyState.Copied;
+    private string TextCopyLabel => _textCopyState switch
+    {
+        CopyState.Copied => "Copied, paste it into LinkedIn",
+        CopyState.Failed => "Copy failed, select the text manually",
+        _ => "Copy post text"
+    };
+
+    // LinkedIn ignores any text in the share URL and attaches the link card itself,
+    // so the suggested text omits the URL to avoid a duplicated link.
+    internal string PostText => string.IsNullOrWhiteSpace(Excerpt) ? Title : $"{Title}\n\n{Excerpt}";
+
     // Same component instance is reused between posts: drop the old confirmation.
     protected override void OnParametersSet()
     {
         if (Url == _lastUrl) return;
         _lastUrl = Url;
         _copyState = CopyState.Idle;
+        _textCopyState = CopyState.Idle;
     }
 
     private string LinkedInUrl => $"https://www.linkedin.com/sharing/share-offsite/?url={Uri.EscapeDataString(Url)}";
@@ -41,20 +56,33 @@ public sealed partial class ShareBar
 
     private async Task CopyAsync()
     {
-        try
-        {
-            await JS.InvokeVoidAsync("navigator.clipboard.writeText", Url);
-            _copyState = CopyState.Copied;
-        }
-        catch (JSException)
-        {
-            // Clipboard blocked (permissions/insecure context): say so, the share links still work.
-            _copyState = CopyState.Failed;
-        }
-
+        _copyState = await WriteClipboardAsync(Url);
         StateHasChanged();
         string shownFor = _lastUrl;
         await Task.Delay(2500);
         if (shownFor == _lastUrl) _copyState = CopyState.Idle;
+    }
+
+    private async Task CopyPostTextAsync()
+    {
+        _textCopyState = await WriteClipboardAsync(PostText);
+        StateHasChanged();
+        string shownFor = _lastUrl;
+        await Task.Delay(4000);
+        if (shownFor == _lastUrl) _textCopyState = CopyState.Idle;
+    }
+
+    private async Task<CopyState> WriteClipboardAsync(string text)
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("navigator.clipboard.writeText", text);
+            return CopyState.Copied;
+        }
+        catch (JSException)
+        {
+            // Clipboard blocked (permissions/insecure context): say so, the share links still work.
+            return CopyState.Failed;
+        }
     }
 }
