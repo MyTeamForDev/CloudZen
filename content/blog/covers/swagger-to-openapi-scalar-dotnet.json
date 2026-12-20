@@ -1,0 +1,42 @@
+{
+  "format": "before-after",
+  "theme": "dark",
+  "eyebrow": "Modernization",
+  "hook": "Drop Swashbuckle, keep your API docs",
+  "slides": [
+    {
+      "heading": "Why Swashbuckle stopped being default",
+      "body": "Built-in OpenAPI since .NET 9 generates the spec, so a second library is no longer required."
+    },
+    {
+      "heading": "The new setup is small",
+      "body": "AddOpenApi, MapOpenApi and MapScalarApiReference replace most of the old wiring and extra packages."
+    },
+    {
+      "heading": "Fewer packages, fewer conflicts",
+      "body": "Less configuration to pin and upgrade, and the spec comes from the same pipeline as your routing."
+    },
+    {
+      "heading": "Check before you remove it",
+      "body": "Review operation and schema filters, security schemes, hard-coded Swagger URLs, and production exposure."
+    }
+  ],
+  "before": {
+    "label": "Swashbuckle setup",
+    "items": [
+      "Generator package to pin",
+      "UI package to configure",
+      "Custom filters via reflection",
+      "Hard-coded /swagger URLs"
+    ]
+  },
+  "after": {
+    "label": "Built-in + Scalar",
+    "items": [
+      "AddOpenApi and MapOpenApi",
+      "Scalar.AspNetCore UI",
+      "Spec from framework pipeline",
+      "Standard /openapi/v1.json"
+    ]
+  }
+}
