@@ -2,6 +2,7 @@
 title: Blazor WebAssembly or Blazor Server for a small business?
 excerpt: Blazor WebAssembly fits most small business sites: static hosting, low cost, no live connection. Here is when Blazor Server is the better call.
 lang: en
+cover: /images/blog/blazor-wasm-vs-server-small-business.png
 pillar: .NET
 tags: [blazor, dotnet, azure]
 publishedUtc: 2026-12-18

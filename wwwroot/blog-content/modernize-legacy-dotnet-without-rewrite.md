@@ -2,6 +2,7 @@
 title: How do you modernize a legacy .NET app without a rewrite?
 excerpt: A WebForms app moved from Active Directory logins to Entra ID in phases. The pages kept their API, and a token-size bug was the surprise that mattered most.
 lang: en
+cover: /images/blog/modernize-legacy-dotnet-without-rewrite.png
 pillar: Modernization
 tags: [dotnet, legacy, migration]
 publishedUtc: 2026-12-18
