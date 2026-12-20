@@ -52,6 +52,29 @@ public sealed class BlogService(HttpClient http, ILogger<BlogService> logger) : 
         return posts.FirstOrDefault(p => string.Equals(p.Slug, slug, StringComparison.OrdinalIgnoreCase));
     }
 
+    public async Task<string?> GetLinkedInTextAsync(string slug, CancellationToken cancellationToken = default)
+    {
+        // Slug comes from the route: allow only slug characters so it cannot alter the fetched path.
+        if (string.IsNullOrWhiteSpace(slug) || !slug.All(c => char.IsAsciiLetterOrDigit(c) || c == '-')) return null;
+
+        try
+        {
+            using HttpResponseMessage response = await http.GetAsync($"{ContentRoot}{slug}.linkedin.txt", cancellationToken);
+            if (!response.IsSuccessStatusCode) return null;
+
+            // The SPA fallback can answer a missing file with index.html and a 200: never copy that.
+            if (response.Content.Headers.ContentType?.MediaType != "text/plain") return null;
+
+            string text = (await response.Content.ReadAsStringAsync(cancellationToken)).Replace("\r\n", "\n").Trim();
+            return text.Length == 0 ? null : text;
+        }
+        catch (HttpRequestException ex)
+        {
+            logger.LogWarning(ex, "LinkedIn text for {Slug} could not be loaded, using fallback", slug);
+            return null;
+        }
+    }
+
     private async Task<IReadOnlyList<BlogPost>> LoadAsync()
     {
         try
