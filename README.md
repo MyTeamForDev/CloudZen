@@ -369,7 +369,8 @@ cron Mon-Fri 11:00 UTC  (or manual dispatch: topic, angle, pillar, dry_run)
   ├─ pick-topic.mjs    pillar by weekday from content/blog/topics.yml; skips ideas already covered
   ├─ generate.mjs      draft → humanize (voice) → lint → 1 repair pass (fixable failures only)
   ├─ lint.mjs          hard gate: length, "In short" box, FAQ, links, no emoji, no invented experience
-  ├─ branch blog/draft-YYYY-MM-DD → {slug}.md + index.json → PR to master (label blog-draft)
+  ├─ og-shell.mjs      static share-card shell wwwroot/blog-og/{slug}.html + SWA route for crawlers
+  ├─ branch blog/draft-YYYY-MM-DD → {slug}.md + index.json + shell + staticwebapp.config.json → PR to master (label blog-draft)
   │     lint fail → draft PR + needs-work label
   ├─ notify.mjs        Telegram: "draft ready" (PR link) or "generation FAILED" (run link)
   │
@@ -388,7 +389,12 @@ cron Mon-Fri 11:00 UTC  (or manual dispatch: topic, angle, pillar, dry_run)
 | Cost cap | Dedicated Anthropic workspace with a monthly hard cap; the key is used by nothing else |
 | Secrets | `ANTHROPIC_BLOG_KEY`, `TELEGRAM_*` in GitHub Secrets only; model chosen via repo variable `BLOG_MODEL` |
 
-**Run locally:** `node --test scripts/blog/lint.test.mjs scripts/blog/pick-topic.test.mjs` · lint one file: `node scripts/blog/lint.mjs wwwroot/blog-content/<slug>.md`.
+**Cover image (optional, per post):** put a 1200x630 PNG at `wwwroot/images/blog/{slug}.png`.
+- `og-shell.mjs` uses it as `og:image` / `twitter:image` when the file exists, otherwise falls back to `/images/whoiam-og.jpg`.
+- The post page shows it only if the post's front matter has `cover: /images/blog/{slug}.png` (site-relative path; anything else is ignored). Today only `what-to-automate-first-small-business` has one.
+- Crawlers read the shell, browsers read the WASM page, so after changing a cover refresh LinkedIn Post Inspector and hard-reload (the PWA service worker caches `index.html`).
+
+**Run locally:** `node --test scripts/blog/*.test.mjs` · lint one file: `node scripts/blog/lint.mjs wwwroot/blog-content/<slug>.md` · build a shell and route for an existing post: `node scripts/blog/og-shell.mjs <slug>`.
 
 ### Scalability: when to move beyond GitHub Actions
 
