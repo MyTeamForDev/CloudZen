@@ -65,7 +65,7 @@ else
                 <div class="blog-prose mt-8">@((MarkupString)_post.BodyHtml)</div>
 
                 <div class="mt-10 border-t border-gray-200 pt-6">
-                    <ShareBar Url="@CanonicalUrl" Title="@_post.Title" />
+                    <ShareBar Url="@CanonicalUrl" Title="@_post.Title" Excerpt="@_post.Excerpt" />
                 </div>
             </article>
 
