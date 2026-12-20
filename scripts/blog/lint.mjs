@@ -40,7 +40,7 @@ function sentenceLengthStdev(body) {
 //  - angle supplied: only aggregate / unverifiable claims fail (the owner's own angle rarely backs
 //    "most of my clients" or "across my projects"; the model must phrase those as advice).
 const PAST_WORK_VERBS =
-  "worked|built|shipped|migrated|deployed|delivered|audited|helped|watched|learned|found|fixed|replaced|ran|led|saw|seen|spent|rewrote|reviewed|inherited|launched|debugged|measured|tested|checked|kept";
+  "worked|built|shipped|migrated|deployed|delivered|audited|helped|watched|learned|found|fixed|replaced|ran|led|saw|seen|spent|rewrote|reviewed|inherited|launched|debugged|measured|tested|checked|kept|wrote|set|chose|picked|configured|tuned|tried|added|wired";
 const EXPERIENCE_CLAIMS = [
   new RegExp(`\\b(?:I|we)(?:'ve| have)\\s+(?:been|${PAST_WORK_VERBS})\\b`, "i"),
   new RegExp(`\\b(?:I|we)\\s+(?:${PAST_WORK_VERBS})\\b`, "i"),

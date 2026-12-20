@@ -167,7 +167,7 @@ async function generateLinkedIn(postMarkdown) {
   try {
     const samples = loadVoiceSamples();
     const postBody = splitFrontmatter(postMarkdown).body;
-    const lintOptions = { postBody: `${postBody}\n${input.topic}\n${input.angle}`, voiceSamples: samples };
+    const lintOptions = { postBody: `${postBody}\n${input.topic}\n${input.angle}`, voiceSamples: samples, hasAngle: Boolean(input.angle) };
     const request = linkedinPrompt(postMarkdown, samples);
     let text = stripFences(await callClaude(request.system, request.user));
     let failures = lintLinkedIn(text, lintOptions);

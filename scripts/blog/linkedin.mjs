@@ -22,10 +22,11 @@ const isHashtagLine = (paragraph) => paragraph.split(/\s+/).every((word) => word
 
 /**
  * @param {string} text LinkedIn post text (plain, blank line between paragraphs)
- * @param {{postBody?: string, voiceSamples?: string[]}} options postBody backs the facts; voiceSamples guard copying
+ * @param {{postBody?: string, voiceSamples?: string[], hasAngle?: boolean}} options postBody backs the facts; voiceSamples guard copying;
+ *   hasAngle = the owner supplied real experience (without it, any first-person claim of past work fails)
  * @returns {string[]} failure messages; empty array = pass
  */
-export function lintLinkedIn(text, { postBody = "", voiceSamples = [] } = {}) {
+export function lintLinkedIn(text, { postBody = "", voiceSamples = [], hasAngle = false } = {}) {
   const failures = [];
   const trimmed = text.replace(/\r\n/g, "\n").trim(); // files may be CRLF on Windows checkouts
   const paragraphs = paragraphsOf(trimmed);
@@ -52,14 +53,16 @@ export function lintLinkedIn(text, { postBody = "", voiceSamples = [] } = {}) {
   if (hashtags.length > 0 && !isHashtagLine(last)) failures.push("Hashtags go on the last line only.");
 
   const closing = [...paragraphs].reverse().find((p) => !isHashtagLine(p)) ?? "";
-  if (!closing.endsWith("?")) failures.push("The text must end (before the hashtags) with one specific question.");
+  if (!closing.endsWith("?") || (closing.match(/\?/g) ?? []).length !== 1) {
+    failures.push("The text must end (before the hashtags) with exactly one specific question.");
+  }
 
   for (const phrase of [...BANNED_PHRASES, ...BANNED_LINKEDIN]) {
     if (lower.includes(phrase)) failures.push(`Banned phrase "${phrase}".`);
   }
 
-  // Facts come from the post, so only aggregate claims ("most of my clients") are unverifiable here.
-  failures.push(...experienceClaimFailures(trimmed, { hasAngle: true }));
+  // Without an owner angle the post's code and examples are not the author's work: no "I wrote/set/built".
+  failures.push(...experienceClaimFailures(trimmed, { hasAngle }));
   failures.push(...sampleLeakFailures(trimmed, postBody));
   failures.push(...sampleCopyFailures(trimmed, voiceSamples, postBody));
   return failures;
@@ -76,8 +79,8 @@ export function linkedinPrompt(markdown, voiceSamples = []) {
   const { meta, body } = splitFrontmatter(markdown);
   const system = [
     "You write one LinkedIn post that promotes a blog article, as its author (first person, plain, direct).",
-    "Use ONLY facts that appear in the article. Never invent experience, numbers, clients, tools or timing. If the article admits something was not measured or never done, keep that honesty in one short line.",
-    `Format rules (a lint enforces them): ${MIN_CHARS}-${MAX_CHARS} characters; hook in the first line, at most ${MAX_HOOK_CHARS} characters, a concrete result, problem or surprising fact (not a greeting, not "excited to share"); one or two lines per paragraph with a blank line between paragraphs; one concrete detail or number from the article; a short list with "- " lines is fine; the last paragraph before the hashtags is ONE specific question a reader can answer from their own experience (not "thoughts?"); then one final line with 1 to ${MAX_HASHTAGS} hashtags; no URL, no emoji, no em dashes, no headings, no bold or markdown.`,
+    "Use ONLY facts that appear in the article. Never invent experience, numbers, clients, tools or timing. Code samples and examples in the article are not proof the author did something: write \"the sample sets X\", never \"I wrote / I set / I chose\" unless the article itself says the author did it. If the article admits something was not measured or never done, keep that honesty in one short line.",
+    `Format rules (a lint enforces them): ${MIN_CHARS}-${MAX_CHARS} characters; hook in the first line, at most ${MAX_HOOK_CHARS} characters, a concrete result, problem or surprising fact (not a greeting, not "excited to share"); one or two lines per paragraph with a blank line between paragraphs; one concrete detail or number from the article; a short list with "- " lines is fine; the last paragraph before the hashtags is exactly ONE specific question (one question mark in the whole paragraph) a reader can answer from their own experience (not "thoughts?"); then one final line with 1 to ${MAX_HASHTAGS} hashtags; no URL, no emoji, no em dashes, no headings, no bold or markdown.`,
     "Output only the post text.",
   ].join("\n") + voiceBlock(voiceSamples);
   const user = `Title: ${meta.title ?? ""}\nExcerpt: ${meta.excerpt ?? ""}\n\nArticle:\n${body.trim()}`;
