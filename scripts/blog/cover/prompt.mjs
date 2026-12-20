@@ -10,7 +10,7 @@ const SHAPES = `Shapes by format (include only the keys of the chosen format):
 const SYSTEM = `You design social cover cards for a software blog. Reply with ONE JSON object and nothing else.
 Common keys: "format", "theme", "eyebrow" (<=24 chars, topic label), "hook" (<=8 words, <=60 chars, the card headline), "slides" (3-5 of {"heading": <=48 chars, "body": <=160 chars}) summarising the post for a carousel.
 ${SHAPES}
-Rules: use only facts and numbers that appear in the post. Never invent metrics. No markdown fences.`;
+Length limits are HARD: count characters and shorten any string that is near its limit. Prefer terse fragments, not sentences, for items and labels.\nRules: use only facts and numbers that appear in the post. Never invent metrics. No markdown fences.`;
 
 const summarize = (failures) => failures.map((failure) => `- ${failure}`).join("\n");
 
@@ -25,6 +25,6 @@ export function coverPrompt(postMarkdown, allowed, theme) {
 export function coverRepairPrompt(specJson, failures) {
   return {
     system: SYSTEM,
-    user: `Fix these problems and return the corrected JSON only:\n${summarize(failures)}\n\nJSON:\n${specJson}`,
+    user: `Fix these problems and return the corrected JSON only. Shorten every flagged string well below its limit (aim for 70% of it), keep the same format:\n${summarize(failures)}\n\nJSON:\n${specJson}`,
   };
 }
