@@ -87,6 +87,13 @@ test("templates escape spec text and render every format at both sizes", () => {
   assert.match(carouselPage(specs.quote, assets, "https://cloud-zen.net/blog/x"), /cloud-zen\.net/);
 });
 
+test("carousel CTA keeps the domain on one unbreakable line", () => {
+  const assets = { avatar: "data:,", logo: "data:,", url: "cloud-zen.net" };
+  const html = carouselPage(specs.quote, assets, "cloud-zen.net/blog/some-post");
+  assert.match(html, /<span class="host">cloud-zen\.net<\/span><span class="path">\/blog\/some-post<\/span>/);
+  assert.match(html, /\.host\{display:block;white-space:nowrap\}/);
+});
+
 test("withCover inserts after lang, is idempotent and keeps CRLF", () => {
   const md = "---\r\ntitle: T\r\nlang: en\r\ntags: [a]\r\n---\r\nBody";
   const out = withCover(md, "/images/blog/x.png");
