@@ -34,7 +34,7 @@ A modern Blazor WebAssembly portfolio and consulting showcase built with .NET 8,
 - [x] **Ticket Management System** - Dashboard for tracking support incidents (demo implementation)
 
 ### Cloud & DevOps
-- [x] **Azure Static Web Apps** - Automated deployment with GitHub Actions; `staticwebapp.config.json` holds routes, security headers and the OG shell routes for `/whoiam` and `/blog`
+- [x] **Azure Static Web Apps** - Automated deployment with GitHub Actions; `wwwroot/staticwebapp.config.json` holds routes, security headers and the OG shell routes for `/whoiam` and `/blog`
 - [x] **Azure Blob Storage** - Cloud file storage with CORS configuration for cross-origin access
 - [x] **Azure Key Vault Integration** - Secrets management via Azure Functions backend with `DefaultAzureCredential`
 - [x] **CI/CD Pipeline** - Four workflows: SWA deploy, Functions deploy, blog daily draft, blog published alert
@@ -346,7 +346,7 @@ Required configuration (never in the WASM client):
 - [x] **Secure email pipeline** - Client → Azure Functions API → Brevo SMTP relay with rate limiting and input validation
 - [x] **AI chatbot pipeline** - Blazor WASM → Azure Functions → Anthropic Claude API with token controls, history trimming, and response truncation
 - [x] **Multi-layer abuse prevention** - Client-side conversation cap + API rate limiting + input validation + system prompt hardening
-- [x] **SPA with SEO optimization** - Static Web Apps routing and fallback for search engine visibility (`staticwebapp.config.json`)
+- [x] **SPA with SEO optimization** - Static Web Apps routing and fallback for search engine visibility (`wwwroot/staticwebapp.config.json`)
 - [ ] **Retry mechanisms** - Implemented in side projects (RabbitMQ connection resiliency, SSIS retry logic)
 - [x] **Circuit breaker patterns** - Polly-based circuit breaker in Azure Functions rate limiter service
 - [ ] **Health monitoring** - Integrated health checks for distributed systems (RabbitMQ, Azure Functions)
