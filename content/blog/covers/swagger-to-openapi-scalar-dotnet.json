@@ -6,7 +6,7 @@
   "slides": [
     {
       "heading": "Why Swashbuckle stopped being default",
-      "body": "Built-in OpenAPI in .NET 8, 9 and 10 generates the spec, so a second library is no longer required."
+      "body": "Built-in OpenAPI since .NET 9 generates the spec, so a second library is no longer required."
     },
     {
       "heading": "The new setup is small",

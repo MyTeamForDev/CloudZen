@@ -13,10 +13,10 @@ aiAssisted: true
 
 # Swagger to OpenAPI and Scalar in .NET
 
-You don't need Swashbuckle anymore. .NET 8, 9 and 10 generate the OpenAPI document with `Microsoft.AspNetCore.OpenApi`, and `Scalar.AspNetCore` gives you a modern UI on top of it. I moved to that combination, and this post covers why, what the setup looks like, and what to check before you do the same.
+You don't need Swashbuckle anymore. Starting with .NET 9, ASP.NET Core can generate the OpenAPI document with `Microsoft.AspNetCore.OpenApi`, and `Scalar.AspNetCore` gives you a modern UI on top of it. I moved to that combination, and this post covers why, what the setup looks like, and what to check before you do the same.
 
 > **In short**
-> - .NET 8, 9 and 10 generate the OpenAPI document with `Microsoft.AspNetCore.OpenApi`, so Swashbuckle is no longer required.
+> - Starting with .NET 9, ASP.NET Core generates the OpenAPI document with `Microsoft.AspNetCore.OpenApi`, so Swashbuckle is no longer required.
 > - `Scalar.AspNetCore` gives you a modern interactive reference UI with request and response preview.
 > - Fewer dependencies, less configuration, and the spec is the same artifact your client generators read.
 > - Check your existing filters and custom schema code before you remove Swashbuckle.
@@ -87,7 +87,7 @@ The best dependency is the one the framework already ships.
 
 ## FAQ
 
-**Do I still need Swashbuckle in .NET 8 or later?**
+**Do I still need Swashbuckle in .NET 9 or later?**
 No, not for basic document generation. The framework provides `Microsoft.AspNetCore.OpenApi`, and you can add Scalar for the interactive UI. You may still need a custom replacement for specific filters you relied on.
 
 **Is Scalar a replacement for Swagger UI?**

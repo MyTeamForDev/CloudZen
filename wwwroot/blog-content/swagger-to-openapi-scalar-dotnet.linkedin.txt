@@ -1,6 +1,6 @@
 Swashbuckle was never broken. It was just doing a job the framework now does itself.
 
-The article's point: .NET 8, 9 and 10 generate the OpenAPI document with Microsoft.AspNetCore.OpenApi, and Scalar.AspNetCore gives you the UI on top.
+The article's point: from .NET 9 on, ASP.NET Core generates the OpenAPI document with Microsoft.AspNetCore.OpenApi, and Scalar.AspNetCore gives you the UI on top.
 
 - Two packages and a few lines in Program.cs replace a stack of generator, UI and filter setup.
 - The spec comes from the same pipeline that already knows your routing, model binding and response types.
