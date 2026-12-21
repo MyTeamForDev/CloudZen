@@ -1,0 +1,73 @@
+[
+  {
+    "path": "/", "file": "home",
+    "title": "CloudZen — Smart Technology Solutions for Growing Businesses",
+    "description": "CloudZen empowers small businesses with smart, scalable technology solutions. We modernize systems, automate workflows, and deliver practical AI — so you can focus on growing.",
+    "h1": "CloudZen — AI automation, modernization and custom software for small businesses",
+    "body": [
+      "CloudZen is the practice of Dariem C. Macias, a Senior Software Engineer in Miami, Florida. It brings AI automation, system modernization and custom software to small businesses on a flat fee.",
+      "Services: system modernization, smart automation, cloud migration, custom software development and AI-powered solutions."
+    ]
+  },
+  {
+    "path": "/services", "file": "services",
+    "title": "Services — CloudZen | Technology Solutions, Automation & System Modernization",
+    "description": "CloudZen handles your technology so you can focus on growing. We offer system modernization, smart automation, cloud migration, custom software, and AI-powered solutions for growing businesses.",
+    "h1": "CloudZen services: modernization, automation, cloud migration, custom software and AI",
+    "body": [
+      "CloudZen handles your technology so you can focus on growing. Core solutions: system modernization, smart automation, cloud migration, custom software development and AI-powered solutions.",
+      "How we work: Discover, Build, Launch & Grow. Work is priced as a flat fee."
+    ]
+  },
+  {
+    "path": "/mission", "file": "mission",
+    "title": "About Us — CloudZen | Smart Technology for Growing Businesses",
+    "description": "CloudZen specializes in bringing smart technology to growing businesses. We modernize legacy systems, automate repetitive tasks, and deliver tools that streamline operations.",
+    "h1": "About CloudZen: smart technology for growing businesses",
+    "body": [
+      "CloudZen's goal is to help businesses break free from slow, outdated systems and missed opportunities, making day-to-day operations smoother and helping everyone grow.",
+      "CloudZen is built by the person you talk to: Dariem C. Macias, a Senior Software Engineer in Miami, Florida."
+    ]
+  },
+  {
+    "path": "/faq", "file": "faq",
+    "title": "FAQ — CloudZen | Frequently Asked Questions",
+    "description": "Frequently asked questions about CloudZen's technology consulting services, pricing, process, and more.",
+    "h1": "CloudZen frequently asked questions",
+    "body": [
+      "Answers to common questions about CloudZen's technology consulting services, pricing, process and how to work with us. The full questions and answers load with JavaScript; for anything else, use the contact page."
+    ]
+  },
+  {
+    "path": "/contact", "file": "contact",
+    "title": "Contact Us — CloudZen | Schedule a Free Consultation",
+    "description": "Get in touch with CloudZen. Schedule a free consultation to discuss how we can modernize your systems, automate workflows, and help your business grow with smart technology.",
+    "h1": "Contact CloudZen: schedule a free consultation",
+    "body": [
+      "Get in touch with CloudZen to discuss how to modernize your systems, automate workflows and help your business grow with smart technology. The contact form and appointment booking load with JavaScript."
+    ]
+  },
+  {
+    "path": "/projects", "file": "projects",
+    "title": "All work — Dariem C. Macias",
+    "description": "Every project by Dariem C. Macias: enterprise .NET and Azure work, AI automation and side projects. Filter by status and type.",
+    "h1": "All work by Dariem C. Macias",
+    "body": [
+      "Every project by Dariem C. Macias: enterprise .NET and Azure work, AI automation and side projects, including CloudZen and GeoFixly. The filterable list loads with JavaScript."
+    ]
+  },
+  {
+    "path": "/privacy", "file": "privacy",
+    "title": "Privacy Policy — CloudZen",
+    "description": "CloudZen Privacy Policy — how we collect, use, and protect your information.",
+    "h1": "CloudZen privacy policy",
+    "body": ["How CloudZen collects, uses and protects your information. The full policy loads with JavaScript."]
+  },
+  {
+    "path": "/terms", "file": "terms",
+    "title": "Terms of Service — CloudZen",
+    "description": "CloudZen Terms of Service — the rules governing your use of our website and services.",
+    "h1": "CloudZen terms of service",
+    "body": ["The rules governing your use of the CloudZen website and services. The full terms load with JavaScript."]
+  }
+]

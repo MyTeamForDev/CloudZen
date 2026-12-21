@@ -1,0 +1,49 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { buildRouteShell, addRoutes } from "./route-shells.mjs";
+
+const indexHtml = readFileSync("wwwroot/index.html", "utf8");
+const routes = JSON.parse(readFileSync("scripts/seo/routes.json", "utf8"));
+const count = (html, re) => (html.match(re) ?? []).length;
+
+test("every shell has unique title, one canonical, one h1, one description", () => {
+  const titles = new Set();
+  for (const route of routes) {
+    const html = buildRouteShell(route, indexHtml);
+    titles.add(html.match(/<title>([^<]*)<\/title>/)[1]);
+    assert.equal(count(html, /<link rel="canonical"/g), 1, route.path);
+    assert.equal(count(html, /<h1>/g), 1, route.path);
+    assert.equal(count(html, /<meta name="description"/g), 1, route.path);
+    assert.equal(count(html, /<meta property="og:url"/g), 1, route.path);
+    assert.ok(html.includes('<div id="app"></div>'), route.path);
+  }
+  assert.equal(titles.size, routes.length);
+});
+
+test("canonical matches path; home keeps trailing slash", () => {
+  const home = buildRouteShell(routes[0], indexHtml);
+  assert.ok(home.includes('<link rel="canonical" href="https://www.cloud-zen.net/" />'));
+  const services = buildRouteShell(routes.find((r) => r.path === "/services"), indexHtml);
+  assert.ok(services.includes('<link rel="canonical" href="https://www.cloud-zen.net/services" />'));
+});
+
+test("build is idempotent and CRLF-safe", () => {
+  const crlf = indexHtml.replace(/\r?\n/g, "\r\n");
+  const out = buildRouteShell(routes[1], crlf);
+  assert.ok(!/[^\r]\n/.test(out), "mixed line endings");
+  assert.equal(buildRouteShell(routes[1], indexHtml), buildRouteShell(routes[1], indexHtml));
+});
+
+test("escapes quotes and angle brackets in attributes", () => {
+  const html = buildRouteShell({ ...routes[0], description: 'a "b" <c>' }, indexHtml);
+  assert.ok(html.includes('content="a &quot;b&quot; &lt;c&gt;"'));
+});
+
+test("addRoutes inserts missing, skips existing, keeps valid JSON", () => {
+  const config = readFileSync("wwwroot/staticwebapp.config.json", "utf8");
+  const once = addRoutes(config, routes);
+  assert.equal(addRoutes(once, routes), once);
+  const rewrites = JSON.parse(once).routes.filter((r) => r.rewrite.startsWith("/shells/"));
+  assert.equal(rewrites.length, routes.length);
+});
