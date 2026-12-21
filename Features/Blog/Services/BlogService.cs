@@ -3,6 +3,7 @@ using System.Net;
 using System.Net.Http.Json;
 using CloudZen.Features.Blog.Models;
 using Markdig;
+using Microsoft.AspNetCore.Components.WebAssembly.Services;
 using Microsoft.Extensions.Logging;
 
 namespace CloudZen.Features.Blog.Services;
@@ -11,17 +12,14 @@ namespace CloudZen.Features.Blog.Services;
 /// Loads posts from /blog-content/index.json (list of file names) and each Markdown file,
 /// parses frontmatter, renders HTML with Markdig. Result is cached for the app lifetime.
 /// </summary>
-public sealed class BlogService(HttpClient http, ILogger<BlogService> logger) : IBlogService
+public sealed class BlogService(HttpClient http, LazyAssemblyLoader assemblyLoader, ILogger<BlogService> logger) : IBlogService
 {
     private const int WordsPerMinute = 220;
     private const string ContentRoot = "blog-content/";
 
-    // Raw HTML in Markdown is disabled: content is ours, but keep the render path safe by default.
-    private static readonly MarkdownPipeline Pipeline = new MarkdownPipelineBuilder()
-        .UseAdvancedExtensions()
-        .UseAutoIdentifiers()
-        .DisableHtml()
-        .Build();
+    // Markdig is a lazy-loaded assembly (see CloudZen.csproj): only the blog needs it, so the landing
+    // page does not download it. Names are webcil (.wasm) files.
+    private static readonly string[] MarkdigAssemblies = ["Markdig.wasm"];
 
     // Static: typed HttpClient services are transient, so an instance cache would be lost per injection.
     private static Task<IReadOnlyList<BlogPost>>? _cache;
@@ -79,6 +77,7 @@ public sealed class BlogService(HttpClient http, ILogger<BlogService> logger) : 
     {
         try
         {
+            await assemblyLoader.LoadAssembliesAsync(MarkdigAssemblies);
             string[] files = await http.GetFromJsonAsync<string[]>($"{ContentRoot}index.json") ?? [];
             BlogPost?[] parsed = await Task.WhenAll(files.Select(LoadPostAsync));
             return parsed
@@ -145,7 +144,7 @@ public sealed class BlogService(HttpClient http, ILogger<BlogService> logger) : 
             PublishedUtc = published,
             ReadingMinutes = Math.Max(1, (int)Math.Ceiling(words / (double)WordsPerMinute)),
             CoverUrl = ParseCover(meta.GetValueOrDefault("cover")),
-            BodyHtml = Markdown.ToHtml(body, Pipeline)
+            BodyHtml = MarkdownRenderer.ToHtml(body)
         };
     }
 
@@ -160,4 +159,17 @@ public sealed class BlogService(HttpClient http, ILogger<BlogService> logger) : 
                    .Select(t => t.Trim('"', '\''))
                    .Where(t => t.Length > 0)
                    .ToArray();
+
+    /// <summary>Isolates Markdig types so BlogService itself loads without the lazy assembly.</summary>
+    private static class MarkdownRenderer
+    {
+        // Raw HTML in Markdown is disabled: content is ours, but keep the render path safe by default.
+        private static readonly MarkdownPipeline Pipeline = new MarkdownPipelineBuilder()
+            .UseAdvancedExtensions()
+            .UseAutoIdentifiers()
+            .DisableHtml()
+            .Build();
+
+        public static string ToHtml(string markdown) => Markdown.ToHtml(markdown, Pipeline);
+    }
 }

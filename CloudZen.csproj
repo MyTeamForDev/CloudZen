@@ -27,6 +27,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Only the blog renders Markdown: fetch Markdig on demand instead of at boot (BlogService). -->
+    <BlazorWebAssemblyLazyLoad Include="Markdig.wasm" />
     <PackageReference Include="System.Private.Uri" />
     <ServiceWorker Include="wwwroot\service-worker.js" PublishedContent="wwwroot\service-worker.published.js" />
   </ItemGroup>
