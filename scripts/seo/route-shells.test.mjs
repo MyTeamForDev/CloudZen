@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildRouteShell, addRoutes, applyStaticContent } from "./route-shells.mjs";
+import { buildRouteShell, addRoutes, applyStaticContent, renderMarkdown, withMarkdownLink } from "./route-shells.mjs";
 
 const indexHtml = readFileSync("wwwroot/index.html", "utf8");
 const routes = JSON.parse(readFileSync("scripts/seo/routes.json", "utf8"));
@@ -64,4 +64,21 @@ test("static content: real text, FAQ pairs, date and JSON-LD live in raw HTML ou
 test("applyStaticContent is idempotent", () => {
   const once = applyStaticContent(indexHtml, routes[0]);
   assert.equal(applyStaticContent(once, routes[0]), once);
+});
+
+test("markdown alternate: one link per shell, matching .md twin with the same text", () => {
+  for (const route of routes) {
+    const html = buildRouteShell(route, indexHtml);
+    assert.equal(count(html, /<link rel="alternate" type="text\/markdown"/g), 1, route.path);
+    assert.ok(html.includes(`href="/md/${route.file}.md"`), route.path);
+  }
+  const faq = routes.find((r) => r.path === "/faq");
+  const md = renderMarkdown(faq);
+  assert.ok(md.startsWith(`# ${faq.h1}`));
+  for (const item of faq.faq) assert.ok(md.includes(`## ${item.q}\n\n${item.a}`), item.q);
+});
+
+test("withMarkdownLink is idempotent", () => {
+  const once = withMarkdownLink(buildRouteShell(routes[0], indexHtml), "/md/home.md");
+  assert.equal(withMarkdownLink(once, "/md/home.md"), once);
 });
