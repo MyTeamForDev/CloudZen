@@ -16,7 +16,12 @@
       "/*.txt",
       "/*.xml",
       "/_framework/*",
-      "/blog-content/*"
+      "/blog-content/*",
+      "/.well-known/*",
+      "/js/*",
+      "/*.md",
+      "/*.json",
+      "/*.{png,jpg,jpeg,gif,svg,webp,ico}"
     ]
   },
   "globalHeaders": {
