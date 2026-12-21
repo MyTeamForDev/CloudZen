@@ -64,6 +64,6 @@ CloudZen works with [.NET](https://dotnet.microsoft.com/), [Blazor](https://lear
 
 ---
 
-Written by [Dariem C. Macias](https://www.linkedin.com/in/dariemcarlos/), Senior Software Engineer. Last updated 2026-12-21.
+Written by Dariem C. Macias, Senior Software Engineer. Last updated 2026-12-21.
 
 Canonical page: https://www.cloud-zen.net/services

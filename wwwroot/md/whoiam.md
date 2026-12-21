@@ -30,6 +30,6 @@ Figures come from Dariem's résumé at Miami-Dade County Public Schools; baselin
 
 ---
 
-Written by [Dariem C. Macias](https://www.linkedin.com/in/dariemcarlos/), Senior Software Engineer. Last updated 2026-12-18.
+Written by Dariem C. Macias, Senior Software Engineer. Last updated 2026-12-18.
 
 Canonical page: https://www.cloud-zen.net/whoiam
