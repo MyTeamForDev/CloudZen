@@ -21,7 +21,7 @@
   "globalHeaders": {
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-3vyyj2loQ7BasWTbpqzFSFM+xl9zHdw9zj4UDZrP0bo=' 'sha256-RudlxY68v79NOD8pQFqwNszOUiI6+0zuAuxcpplUf+c=' 'sha256-pG8P/ZNRMGWgO4eYoY3xheraFU1b4CCQ/B5tIglorko='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: https:; font-src 'self' data: https://cdn.jsdelivr.net; connect-src 'self' https://cloudzen-api-func-e4gehdaef9ftdhbn.westus2-01.azurewebsites.net https://cloudzenstorage.blob.core.windows.net https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-/lCOJSbUPMr69odKw6/xb3tacguvUK+837hsdZtkuW4=' 'sha256-3Rhb8xKS91IUnchJsoPXlgCDVNLHsBk/tlzULZolRF4=' 'sha256-Qsmy3bQv0q0tqaNEHpzYGMvPs+3MBXxTAZkYTggEZnw='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: https:; font-src 'self' data: https://cdn.jsdelivr.net; connect-src 'self' https://cloudzen-api-func-e4gehdaef9ftdhbn.westus2-01.azurewebsites.net https://cloudzenstorage.blob.core.windows.net https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
     "Strict-Transport-Security": "max-age=31536000",
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
