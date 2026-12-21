@@ -33,7 +33,9 @@ public partial class WhoIAm
                 ["mainEntity"] = new Dictionary<string, object>
                 {
                     ["@type"] = "Person",
+                    ["@id"] = "https://www.cloud-zen.net/#dariem",
                     ["name"] = "Dariem C. Macias",
+                    ["worksFor"] = new Dictionary<string, object> { ["@id"] = "https://www.cloud-zen.net/#org" },
                     ["jobTitle"] = "Senior Software Engineer",
                     ["description"] = "Senior Software Engineer with 10+ years in enterprise .NET and Azure. Modernizes legacy systems and ships AI-assisted products using a spec-driven method.",
                     ["image"] = "https://www.cloud-zen.net/images/dariem-portrait.jpg",

@@ -56,39 +56,55 @@
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "name": "CloudZen",
-        "url": "https://www.cloud-zen.net",
-        "logo": "https://www.cloud-zen.net/icon-512.png",
-        "description": "Empowering small businesses with smart, scalable technology solutions. System modernization, automation, and AI-powered workflows.",
-        "founder": {
-            "@type": "Person",
-            "name": "Dariem C. Macias",
-            "jobTitle": "Software Engineer and Consultant",
-            "url": "https://www.cloud-zen.net/whoiam",
-            "sameAs": [
-                "https://www.linkedin.com/in/dariemcarlos/",
-                "https://github.com/dariemcarlosdev"
-            ]
-        },
-        "sameAs": [
-            "https://www.linkedin.com/in/dariemcarlos/",
-            "https://github.com/dariemcarlosdev"
-        ],
-        "serviceType": [
-            "System Modernization",
-            "Smart Automation",
-            "Cloud Migration",
-            "Custom Software Development",
-            "AI-Powered Solutions"
-        ],
-        "areaServed": "US",
-        "contactPoint": {
-            "@type": "ContactPoint",
-            "contactType": "customer service",
-            "email": "cloudzen.inc@gmail.com",
-            "url": "https://www.cloud-zen.net/contact"
-        }
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://www.cloud-zen.net/#website",
+                "url": "https://www.cloud-zen.net/",
+                "name": "CloudZen",
+                "inLanguage": "en",
+                "publisher": { "@id": "https://www.cloud-zen.net/#org" }
+            },
+            {
+                "@type": "ProfessionalService",
+                "@id": "https://www.cloud-zen.net/#org",
+                "name": "CloudZen",
+                "url": "https://www.cloud-zen.net/",
+                "logo": "https://www.cloud-zen.net/icon-512.png",
+                "description": "Empowering small businesses with smart, scalable technology solutions. System modernization, automation, and AI-powered workflows.",
+                "founder": { "@id": "https://www.cloud-zen.net/#dariem" },
+                "sameAs": [
+                    "https://www.linkedin.com/in/dariemcarlos/",
+                    "https://github.com/dariemcarlosdev"
+                ],
+                "serviceType": [
+                    "System Modernization",
+                    "Smart Automation",
+                    "Cloud Migration",
+                    "Custom Software Development",
+                    "AI-Powered Solutions"
+                ],
+                "areaServed": "US",
+                "contactPoint": {
+                    "@type": "ContactPoint",
+                    "contactType": "customer service",
+                    "email": "cloudzen.inc@gmail.com",
+                    "url": "https://www.cloud-zen.net/contact"
+                }
+            },
+            {
+                "@type": "Person",
+                "@id": "https://www.cloud-zen.net/#dariem",
+                "name": "Dariem C. Macias",
+                "jobTitle": "Senior Software Engineer",
+                "url": "https://www.cloud-zen.net/whoiam",
+                "worksFor": { "@id": "https://www.cloud-zen.net/#org" },
+                "sameAs": [
+                    "https://www.linkedin.com/in/dariemcarlos/",
+                    "https://github.com/dariemcarlosdev"
+                ]
+            }
+        ]
     }
     </script>
 </head>

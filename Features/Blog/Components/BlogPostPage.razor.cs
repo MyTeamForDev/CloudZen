@@ -38,9 +38,17 @@ public sealed partial class BlogPostPage
             var author = new Dictionary<string, object>
             {
                 ["@type"] = "Person",
+                ["@id"] = $"{SiteOrigin}/#dariem",
                 ["name"] = "Dariem C. Macias",
                 ["url"] = $"{SiteOrigin}/whoiam",
                 ["sameAs"] = new[] { "https://www.linkedin.com/in/dariemcarlos/", "https://github.com/dariemcarlosdev" },
+            };
+            var publisher = new Dictionary<string, object>
+            {
+                ["@type"] = "ProfessionalService",
+                ["@id"] = $"{SiteOrigin}/#org",
+                ["name"] = "CloudZen",
+                ["url"] = $"{SiteOrigin}/",
             };
             var posting = new Dictionary<string, object>
             {
@@ -51,7 +59,8 @@ public sealed partial class BlogPostPage
                 ["description"] = post.Excerpt,
                 ["datePublished"] = post.PublishedUtc.ToString("yyyy-MM-dd"),
                 ["author"] = author,
-                ["publisher"] = author,
+                ["publisher"] = publisher,
+                ["isPartOf"] = new Dictionary<string, object> { ["@id"] = $"{SiteOrigin}/#website" },
                 ["inLanguage"] = "en",
             };
             if (post.Tags.Count > 0) posting["keywords"] = string.Join(", ", post.Tags);
