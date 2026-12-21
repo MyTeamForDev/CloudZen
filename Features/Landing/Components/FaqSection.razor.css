@@ -35,7 +35,7 @@
 
 .faq-section-question:focus-visible {
     outline: 2px solid #61C2C8;
-    outline-offset: 2px;
+    outline-offset: -2px; /* inset: the card clips overflow */
     border-radius: 0.625rem;
 }
 
