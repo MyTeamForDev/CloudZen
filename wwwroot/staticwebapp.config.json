@@ -1,5 +1,13 @@
 {
   "routes": [
+    { "route": "/", "rewrite": "/shells/home.html" },
+    { "route": "/services", "rewrite": "/shells/services.html" },
+    { "route": "/mission", "rewrite": "/shells/mission.html" },
+    { "route": "/faq", "rewrite": "/shells/faq.html" },
+    { "route": "/contact", "rewrite": "/shells/contact.html" },
+    { "route": "/projects", "rewrite": "/shells/projects.html" },
+    { "route": "/privacy", "rewrite": "/shells/privacy.html" },
+    { "route": "/terms", "rewrite": "/shells/terms.html" },
     { "route": "/whoiam", "rewrite": "/whoiam.html" },
     { "route": "/blog", "rewrite": "/blog-og/blog.html" },
     { "route": "/blog/modernize-legacy-dotnet-without-rewrite", "rewrite": "/blog-og/modernize-legacy-dotnet-without-rewrite.html" },

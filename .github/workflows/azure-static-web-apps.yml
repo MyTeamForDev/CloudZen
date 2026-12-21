@@ -43,6 +43,9 @@ jobs:
         with:
           submodules: true
 
+      - name: SEO shells up to date
+        run: node scripts/seo/route-shells.mjs --check
+
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
