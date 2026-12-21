@@ -1,54 +1,164 @@
 [
   {
     "path": "/", "file": "home",
+    "modified": "2026-12-21",
     "title": "CloudZen — Smart Technology Solutions for Growing Businesses",
     "description": "CloudZen empowers small businesses with smart, scalable technology solutions. We modernize systems, automate workflows, and deliver practical AI — so you can focus on growing.",
     "h1": "CloudZen — AI automation, modernization and custom software for small businesses",
     "body": [
-      "CloudZen is the practice of Dariem C. Macias, a Senior Software Engineer in Miami, Florida. It brings AI automation, system modernization and custom software to small businesses on a flat fee.",
-      "Services: system modernization, smart automation, cloud migration, custom software development and AI-powered solutions."
+      "CloudZen is a Miami-based technology consultancy founded by Senior Software Engineer Dariem C. Macias, offering AI automation, system modernization, and custom software development for small businesses under flat-fee project pricing.",
+      "We build custom automation tools designed around your daily routine, whether you run a clinic, agency, hospitality venue, retail store, or any local small business. One partner, clear communication, and outcomes you can measure."
+    ],
+    "sections": [
+      {
+        "h2": "What CloudZen does",
+        "ul": [
+          "System modernization: moving outdated systems to modern platforms in stages, so the business keeps running.",
+          "Smart automation: handling repetitive tasks such as booking, follow-ups and data entry.",
+          "Cloud migration: moving operations online securely so work is reachable from anywhere.",
+          "Custom software development: tools built around your daily routine instead of a generic template.",
+          "AI-powered solutions: chatbots, booking flows and dashboards that remove manual steps."
+        ]
+      },
+      {
+        "h2": "How pricing works",
+        "p": ["CloudZen charges one flat project fee instead of hourly retainers. After a free 30-minute consultation you receive a written proposal with a fixed price based on the project scope. Details are on the Services and FAQ pages."]
+      },
+      {
+        "h2": "How a project runs",
+        "ul": [
+          "Discover: a free consultation about your business, goals and pain points.",
+          "Build: design and development in short stages, with weekly check-ins.",
+          "Launch and Grow: deployment, team training and ongoing support."
+        ]
+      },
+      {
+        "h2": "Who is behind CloudZen",
+        "p": ["Dariem C. Macias is a Senior Software Engineer in Miami, Florida, with more than ten years in enterprise .NET and Azure. At Miami-Dade County Public Schools he leads the modernization of systems used across 300+ schools. You work with him directly, not a sales layer."]
+      }
     ]
   },
   {
     "path": "/services", "file": "services",
+    "modified": "2026-12-21",
     "title": "Services — CloudZen | Technology Solutions, Automation & System Modernization",
     "description": "CloudZen handles your technology so you can focus on growing. We offer system modernization, smart automation, cloud migration, custom software, and AI-powered solutions for growing businesses.",
     "h1": "CloudZen services: modernization, automation, cloud migration, custom software and AI",
     "body": [
-      "CloudZen handles your technology so you can focus on growing. Core solutions: system modernization, smart automation, cloud migration, custom software development and AI-powered solutions.",
-      "How we work: Discover, Build, Launch & Grow. Work is priced as a flat fee."
+      "CloudZen handles your technology so you can focus on growing. Core solutions: system modernization, smart automation, cloud migration, custom software development and AI-powered solutions, all priced as a flat project fee."
+    ],
+    "services": [
+      { "name": "Custom systems built around your routine", "text": "Custom tools designed around your specific daily routine and goals, so your technology supports you instead of getting in your way." },
+      { "name": "Cloud migration", "text": "Move your operations online securely so you can access your work from anywhere, with more flexibility and lower costs." },
+      { "name": "System modernization", "text": "A smooth transition from outdated systems to modern solutions that keep your business running while setting you up for the future." },
+      { "name": "Faster delivery", "text": "Clear the bottlenecks so you can respond to clients and deliver your services quicker." },
+      { "name": "Dashboards and data insights", "text": "Simple, clear dashboards that show how your business is performing at a glance, replacing messy spreadsheets." },
+      { "name": "Smart automation", "text": "Smart systems that handle repetitive tasks so you can focus on the work that makes you money." },
+      { "name": "Partner-led delivery with specialists", "text": "CloudZen leads your project personally and brings in a trusted specialist when a niche skill is needed." },
+      { "name": "Tested before launch", "text": "Your solution is tested thoroughly before your customers see it, so launch day has no surprises." },
+      { "name": "Weekly progress in short stages", "text": "Work happens in short stages so you see progress every week and the final result matches what your business needs." }
+    ],
+    "sections": [
+      {
+        "h2": "How pricing works",
+        "p": ["CloudZen uses a flat-fee project model with no hourly billing and no retainers. After a free consultation you receive a proposal with a fixed price based on your project scope."]
+      },
+      {
+        "h2": "How long projects take",
+        "ul": [
+          "Small automation or dashboard: 2 to 4 weeks.",
+          "System modernization: 1 to 3 months.",
+          "Full custom platform: 3 to 6 months."
+        ],
+        "p": ["Timelines depend on scope. Every project is split into short stages with weekly progress."]
+      },
+      {
+        "h2": "How we work",
+        "ul": [
+          "Discover: a free 30-minute consultation about your goals and pain points.",
+          "Build: short stages with weekly check-ins.",
+          "Launch and Grow: deployment, training and ongoing support."
+        ]
+      },
+      {
+        "h2": "Technologies",
+        "p": ["CloudZen works with .NET, Blazor, Azure cloud services, PostgreSQL and AI-powered tools, and picks the tools that fit your needs."]
+      }
     ]
   },
   {
     "path": "/mission", "file": "mission",
+    "modified": "2026-12-21",
     "title": "About Us — CloudZen | Smart Technology for Growing Businesses",
     "description": "CloudZen specializes in bringing smart technology to growing businesses. We modernize legacy systems, automate repetitive tasks, and deliver tools that streamline operations.",
     "h1": "About CloudZen: smart technology for growing businesses",
     "body": [
       "CloudZen's goal is to help businesses break free from slow, outdated systems and missed opportunities, making day-to-day operations smoother and helping everyone grow.",
       "CloudZen is built by the person you talk to: Dariem C. Macias, a Senior Software Engineer in Miami, Florida."
+    ],
+    "sections": [
+      {
+        "h2": "What CloudZen helps with",
+        "ul": ["System modernization", "Smart automation", "Cloud migration", "Data-driven insights"]
+      },
+      {
+        "h2": "Our standards",
+        "ul": [
+          "Staying relevant: we keep your technology current so you can serve your customers at a higher level.",
+          "Maximum growth: we give you the tools and resources to maximize your business growth.",
+          "Positive impact: we help you amplify the positive impact you have in your community.",
+          "Cross-functional: solutions that let you perform at your best across all platforms.",
+          "Multidisciplinary team: a team diverse in skills and culture, brought in as the project needs.",
+          "Cutting-edge technology: the best tools the market has to offer."
+        ]
+      }
     ]
   },
   {
     "path": "/faq", "file": "faq",
+    "modified": "2026-12-21",
     "title": "FAQ — CloudZen | Frequently Asked Questions",
     "description": "Frequently asked questions about CloudZen's technology consulting services, pricing, process, and more.",
     "h1": "CloudZen frequently asked questions",
     "body": [
-      "Answers to common questions about CloudZen's technology consulting services, pricing, process and how to work with us. The full questions and answers load with JavaScript; for anything else, use the contact page."
+      "Answers to common questions about CloudZen's technology consulting services, pricing, process and how to work with us."
+    ],
+    "faq": [
+      { "q": "What does CloudZen do?", "a": "CloudZen helps small businesses modernize their technology. We build custom systems, migrate to the cloud, automate workflows and create data dashboards, so you can focus on growing your business instead of wrestling with outdated tools." },
+      { "q": "How does the Build & Grow model work?", "a": "There are three stages. Discover: we learn about your business, goals and pain points in a free consultation. Build: we design and develop your solution in short stages, with weekly check-ins. Launch & Grow: we deploy, train your team and provide ongoing support as your business evolves." },
+      { "q": "How much do your services cost?", "a": "CloudZen uses a flat-fee project model with no hourly surprises. After your free consultation we provide a clear proposal with a fixed price based on your project scope. The initial consultation is always free with no obligation." },
+      { "q": "How do I get started?", "a": "Book a free 30-minute consultation on the contact page. We discuss your needs, answer your questions and outline how we can help, with no commitment. You can also email cloudzen.inc@gmail.com and we respond within 24 hours." },
+      { "q": "What technologies do you use?", "a": "We work with modern, proven technologies including .NET, Blazor, Azure cloud services, PostgreSQL and AI-powered tools. We are technology-agnostic and choose the best tools for your specific needs." },
+      { "q": "How long do projects typically take?", "a": "It depends on scope. A small automation or dashboard takes 2 to 4 weeks, a system modernization 1 to 3 months, and a full custom platform 3 to 6 months. Every project is broken into short stages so you see progress weekly." },
+      { "q": "Do you offer ongoing support after launch?", "a": "Yes. After launch we offer ongoing support and maintenance to keep your system running smoothly, and we can iterate on your solution as your business grows and its needs evolve." },
+      { "q": "What industries do you work with?", "a": "We work across industries, focusing on small businesses that need better technology without a full IT department. We have helped companies in professional services, logistics, healthcare administration, retail operations and more." },
+      { "q": "Is my data secure?", "a": "We take security seriously. The website uses HTTPS encryption and strict security headers, and all secrets are managed through Azure Key Vault. We follow industry best practices for input validation, rate limiting and data protection. See the Privacy Policy for details." },
+      { "q": "What if I'm not sure what I need?", "a": "That is what the free consultation is for. Many clients start with a feeling that things could be better, and we help identify the specific improvements with the biggest impact. No jargon, no pressure, just a conversation about your goals." }
     ]
   },
   {
     "path": "/contact", "file": "contact",
+    "modified": "2026-12-21",
     "title": "Contact Us — CloudZen | Schedule a Free Consultation",
     "description": "Get in touch with CloudZen. Schedule a free consultation to discuss how we can modernize your systems, automate workflows, and help your business grow with smart technology.",
     "h1": "Contact CloudZen: schedule a free consultation",
     "body": [
-      "Get in touch with CloudZen to discuss how to modernize your systems, automate workflows and help your business grow with smart technology. The contact form and appointment booking load with JavaScript."
+      "Get in touch with CloudZen to discuss how to modernize your systems, automate workflows and help your business grow with smart technology."
+    ],
+    "sections": [
+      {
+        "h2": "How to reach CloudZen",
+        "ul": [
+          "Book a free 30-minute consultation using the appointment booking on this page.",
+          "Send a message with the contact form; we reply within 24 hours.",
+          "Email cloudzen.inc@gmail.com."
+        ]
+      }
     ]
   },
   {
     "path": "/projects", "file": "projects",
+    "modified": "2026-12-21",
     "title": "All work — Dariem C. Macias",
     "description": "Every project by Dariem C. Macias: enterprise .NET and Azure work, AI automation and side projects. Filter by status and type.",
     "h1": "All work by Dariem C. Macias",
@@ -58,6 +168,7 @@
   },
   {
     "path": "/privacy", "file": "privacy",
+    "modified": "2026-12-21",
     "title": "Privacy Policy — CloudZen",
     "description": "CloudZen Privacy Policy — how we collect, use, and protect your information.",
     "h1": "CloudZen privacy policy",
@@ -65,6 +176,7 @@
   },
   {
     "path": "/terms", "file": "terms",
+    "modified": "2026-12-21",
     "title": "Terms of Service — CloudZen",
     "description": "CloudZen Terms of Service — the rules governing your use of our website and services.",
     "h1": "CloudZen terms of service",

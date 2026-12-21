@@ -14,10 +14,82 @@ const escapeAttr = (value) => escapeHtml(value).replace(/"/g, "&quot;");
 /** Replace exactly one tag; throw if index.html drifted. */
 function swap(html, pattern, replacement, label) {
   if (!pattern.test(html)) throw new Error(`route-shells: not found in index.html: ${label}`);
-  return html.replace(pattern, () => replacement);
+  return html.replace(pattern, typeof replacement === "function" ? replacement : () => replacement);
 }
 
 const meta = (attr, name) => new RegExp(`<meta ${attr}="${name}" content="[^"]*" />`);
+
+const AUTHOR = { name: "Dariem C. Macias", title: "Senior Software Engineer", linkedin: "https://www.linkedin.com/in/dariemcarlos/", github: "https://github.com/dariemcarlosdev" };
+const STATIC_START = "<!-- seo-static:start -->";
+const STATIC_END = "<!-- seo-static:end -->";
+const CSS_START = "<!-- seo-static-css:start -->";
+const CSS_END = "<!-- seo-static-css:end -->";
+const UNHIDE_CSS = ".seo-static{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;padding:1rem}";
+
+const formatDate = (iso) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+
+/** Real page text as raw HTML inside #app: crawlers that skip JS and <noscript> still read it; Blazor replaces it on mount. */
+export function renderStaticContent(route) {
+  const list = (items) => ["        <ul>", ...items.map((i) => `            <li>${escapeHtml(i)}</li>`), "        </ul>"];
+  const nav = NAV.filter(([href]) => href !== route.path)
+    .map(([href, label]) => `            <li><a href="${href}">${label}</a></li>`);
+  const lines = [
+    '    <main class="seo-static" aria-hidden="true">',
+    `        <h1>${escapeHtml(route.h1)}</h1>`,
+    ...route.body.map((p) => `        <p>${escapeHtml(p)}</p>`),
+  ];
+  if (route.services) {
+    lines.push("        <h2>What CloudZen offers</h2>");
+    for (const s of route.services) lines.push(`        <h3>${escapeHtml(s.name)}</h3>`, `        <p>${escapeHtml(s.text)}</p>`);
+  }
+  for (const section of route.sections ?? []) {
+    lines.push(`        <h2>${escapeHtml(section.h2)}</h2>`);
+    for (const p of section.p ?? []) lines.push(`        <p>${escapeHtml(p)}</p>`);
+    if (section.ul) lines.push(...list(section.ul));
+  }
+  for (const item of route.faq ?? []) lines.push(`        <h2>${escapeHtml(item.q)}</h2>`, `        <p>${escapeHtml(item.a)}</p>`);
+  lines.push(
+    `        <p>Written by <a href="${AUTHOR.linkedin}">${AUTHOR.name}</a>, ${AUTHOR.title}. Last updated <time datetime="${route.modified}">${formatDate(route.modified)}</time>.</p>`,
+    '        <p>Plain-text versions: <a href="/llms.txt">llms.txt</a>, <a href="/llms-full.txt">llms-full.txt</a>.</p>',
+    "        <ul>", ...nav, "        </ul>",
+    "    </main>",
+  );
+  return lines.join("\n");
+}
+
+/** JSON-LD nodes for one route, linked to the site-wide @graph ids. */
+export function routeJsonLd(route, url) {
+  const nodes = [{
+    "@type": "WebPage", "@id": `${url}#webpage`, url, name: route.title, description: route.description,
+    inLanguage: "en", isPartOf: { "@id": `${SITE}/#website` }, about: { "@id": `${SITE}/#org` },
+    author: { "@id": `${SITE}/#dariem` }, dateModified: route.modified,
+  }];
+  for (const s of route.services ?? []) {
+    nodes.push({ "@type": "Service", name: s.name, description: s.text, provider: { "@id": `${SITE}/#org` }, areaServed: "US" });
+  }
+  if (route.faq) {
+    nodes.push({
+      "@type": "FAQPage", "@id": `${url}#faq`, url, inLanguage: "en",
+      mainEntity: route.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    });
+  }
+  return nodes;
+}
+
+/** Idempotent: swap the empty #app + <noscript> for the static block, add the no-JS unhide CSS. */
+export function applyStaticContent(html, route) {
+  const eol = html.includes("\r\n") ? "\r\n" : "\n";
+  let out = html.replace(/\r\n/g, "\n");
+  const block = `<div id="app">${STATIC_START}\n${renderStaticContent(route)}\n    ${STATIC_END}</div>`;
+  const appPattern = new RegExp(`<div id="app">(?:${STATIC_START}[\\s\\S]*?${STATIC_END})?</div>`);
+  out = swap(out, appPattern, block, 'div id="app"');
+  out = out.replace(/\n?[ \t]*<noscript>\s*<h1>[\s\S]*?<\/noscript>/, "");
+  const css = `${CSS_START}<noscript><style>${UNHIDE_CSS}</style></noscript>${CSS_END}`;
+  const cssPattern = new RegExp(`${CSS_START}[\\s\\S]*?${CSS_END}`);
+  out = cssPattern.test(out) ? out.replace(cssPattern, () => css) : swap(out, /<\/head>/, `    ${css}\n</head>`, "</head>");
+  return eol === "\r\n" ? out.replace(/\n/g, "\r\n") : out;
+}
 
 /** Build one shell: head tags + noscript body differ from index.html, nothing else. */
 export function buildRouteShell(route, indexHtml) {
@@ -25,19 +97,6 @@ export function buildRouteShell(route, indexHtml) {
   const image = `${SITE}${IMAGE.path}`;
   const t = escapeAttr(route.title);
   const d = escapeAttr(route.description);
-  const nav = NAV.filter(([href]) => href !== route.path)
-    .map(([href, label]) => `            <li><a href="${href}">${label}</a></li>`).join("\n");
-  const noscript = [
-    "<noscript>",
-    `        <h1>${escapeHtml(route.h1)}</h1>`,
-    ...route.body.map((p) => `        <p>${escapeHtml(p)}</p>`),
-    `        <p>Plain-text versions: <a href="/llms.txt">llms.txt</a>, <a href="/llms-full.txt">llms-full.txt</a>.</p>`,
-    "        <ul>",
-    nav,
-    "        </ul>",
-    "    </noscript>",
-  ].join("\n");
-
   let html = indexHtml.replace(/\r\n/g, "\n");
   html = swap(html, /<title>[^<]*<\/title>/, `<title>${escapeHtml(route.title)}</title>`, "title");
   html = swap(html, meta("name", "description"), `<meta name="description" content="${d}" />\n    <link rel="canonical" href="${url}" />`, "description");
@@ -52,7 +111,12 @@ export function buildRouteShell(route, indexHtml) {
   html = swap(html, meta("name", "twitter:title"), `<meta name="twitter:title" content="${t}" />`, "twitter:title");
   html = swap(html, meta("name", "twitter:description"), `<meta name="twitter:description" content="${d}" />`, "twitter:description");
   html = swap(html, meta("name", "twitter:image"), `<meta name="twitter:image" content="${image}" />`, "twitter:image");
-  html = swap(html, /<noscript>[\s\S]*?<\/noscript>/, noscript, "noscript");
+  html = swap(html, /<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => {
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    graph["@graph"].push(...routeJsonLd(route, url));
+    return `<script type="application/ld+json">\n    ${JSON.stringify(graph, null, 4).replace(/\n/g, "\n    ")}\n    </script>`;
+  }, "json-ld");
+  html = applyStaticContent(html, route);
   html = html.replace(/(<!DOCTYPE html>\n)/i, (_, doctype) =>
     `${doctype}<!-- Static SEO shell for ${route.path} (crawlers do not run WASM). Generated by scripts/seo/route-shells.mjs from index.html + routes.json; do not edit by hand. -->\n`);
   return indexHtml.includes("\r\n") ? html.replace(/\n/g, "\r\n") : html;
@@ -86,6 +150,15 @@ function main(check) {
       stale.push(path);
       if (!check) writeFileSync(path, html);
     }
+  }
+  // whoiam.html keeps its own head; only the static body block is generated.
+  const whoiam = JSON.parse(readFileSync("scripts/seo/whoiam.json", "utf8"));
+  const whoiamPath = "wwwroot/whoiam.html";
+  const whoiamHtml = readFileSync(whoiamPath, "utf8");
+  const whoiamUpdated = applyStaticContent(whoiamHtml, whoiam);
+  if (whoiamUpdated !== whoiamHtml) {
+    stale.push(whoiamPath);
+    if (!check) writeFileSync(whoiamPath, whoiamUpdated);
   }
   const configPath = "wwwroot/staticwebapp.config.json";
   const config = readFileSync(configPath, "utf8");
