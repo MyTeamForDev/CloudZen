@@ -1,5 +1,6 @@
 using CloudZen.Features.Blog.Models;
 using CloudZen.Features.Blog.Services;
+using System.Text.Json;
 using Microsoft.AspNetCore.Components;
 
 namespace CloudZen.Features.Blog.Components;
@@ -22,6 +23,65 @@ public sealed partial class BlogPostPage
 
     // Resolved slug, not the requested one: slug lookup is case-insensitive.
     private string CanonicalUrl => $"{SiteOrigin}/blog/{Uri.EscapeDataString(_post?.Slug ?? Slug)}";
+
+    private string? CoverAbsoluteUrl => string.IsNullOrEmpty(_post?.CoverUrl)
+        ? null
+        : new Uri(new Uri(SiteOrigin), _post.CoverUrl).AbsoluteUri;
+
+    // BlogPosting + BreadcrumbList. Serialized with the default encoder, which escapes "<", so
+    // post text cannot close the script element. Rendered as plain text, never as markup.
+    private string JsonLd
+    {
+        get
+        {
+            BlogPost post = _post!;
+            var author = new Dictionary<string, object>
+            {
+                ["@type"] = "Person",
+                ["name"] = "Dariem C. Macias",
+                ["url"] = $"{SiteOrigin}/whoiam",
+                ["sameAs"] = new[] { "https://www.linkedin.com/in/dariemcarlos/", "https://github.com/dariemcarlosdev" },
+            };
+            var posting = new Dictionary<string, object>
+            {
+                ["@type"] = "BlogPosting",
+                ["@id"] = $"{CanonicalUrl}#post",
+                ["mainEntityOfPage"] = CanonicalUrl,
+                ["headline"] = post.Title,
+                ["description"] = post.Excerpt,
+                ["datePublished"] = post.PublishedUtc.ToString("yyyy-MM-dd"),
+                ["author"] = author,
+                ["publisher"] = author,
+                ["inLanguage"] = "en",
+            };
+            if (post.Tags.Count > 0) posting["keywords"] = string.Join(", ", post.Tags);
+            if (CoverAbsoluteUrl is not null) posting["image"] = CoverAbsoluteUrl;
+
+            var breadcrumbs = new Dictionary<string, object>
+            {
+                ["@type"] = "BreadcrumbList",
+                ["itemListElement"] = new[]
+                {
+                    Crumb(1, "Home", SiteOrigin + "/"),
+                    Crumb(2, "Blog", SiteOrigin + "/blog"),
+                    Crumb(3, post.Title, CanonicalUrl),
+                },
+            };
+            return JsonSerializer.Serialize(new Dictionary<string, object>
+            {
+                ["@context"] = "https://schema.org",
+                ["@graph"] = new object[] { posting, breadcrumbs },
+            });
+        }
+    }
+
+    private static Dictionary<string, object> Crumb(int position, string name, string url) => new()
+    {
+        ["@type"] = "ListItem",
+        ["position"] = position,
+        ["name"] = name,
+        ["item"] = url,
+    };
 
     // Re-runs when navigating between posts (same component instance, new Slug).
     protected override async Task OnParametersSetAsync()
