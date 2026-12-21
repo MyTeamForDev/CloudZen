@@ -625,8 +625,8 @@ public class ProjectService : IProjectService
                 Progress = 30,
                 Results = new List<string>
                 {
-                    "Increase profit margin per order by +18% through optimized menu recommendations.",
-                    "Reduce food waste by 22% by aligning menu offerings with real-time inventory signals.",
+                    "Recommend menu changes that improve profit margin per order.",
+                    "Cut food waste by aligning menu offerings with real-time inventory signals.",
                     "Enable automated daily menu refreshes with zero manual intervention from staff.",
                     "Empower chefs and reataurant Owners and Managers with actionable insights through intuitive dashboards."
                 },
