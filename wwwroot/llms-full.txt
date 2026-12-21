@@ -9,13 +9,13 @@ GitHub: https://github.com/dariemcarlosdev
 
 ## Summary
 
-Dariem C. Macias is a senior software engineer with more than ten years in enterprise .NET and Azure. At Miami-Dade County Public Schools he leads the modernization of systems used across 300+ schools, moving legacy Web Forms applications to .NET and Azure, and mentors two junior developers. On his own time he builds CloudZen, which brings AI automation to small businesses on a flat fee, and GeoFixly (pre-launch), which scores web pages on how likely AI assistants are to cite them.
+Dariem C. Macias is a senior software engineer with more than ten years in enterprise .NET and Azure. At Miami-Dade County Public Schools he leads the modernization of systems used across 300+ schools, moving legacy Web Forms applications to .NET and Azure, and mentors two junior developers. On his own time he builds CloudZen, which brings AI automation to small businesses on a flat fee, and GeoFixly (live), which scores web pages on how likely AI assistants are to cite them.
 
 He works AI-first and spec-first: the problem and acceptance criteria are written down before any code, and AI agents implement against that spec in small, verifiable steps.
 
 ## Experience
 
-- Jan 2026 - Present: Founder, CloudZen and GeoFixly. CloudZen: AI automation for small businesses on a flat fee. GeoFixly (pre-launch): scores web pages on how likely AI assistants are to cite them.
+- Jan 2026 - Present: Founder, CloudZen and GeoFixly. CloudZen: AI automation for small businesses on a flat fee. GeoFixly (live): scores web pages on how likely AI assistants are to cite them.
 - Apr 2021 - Present: Senior Software Developer, Miami-Dade County Public Schools. Leads .NET and Azure modernization of systems used across 300+ schools; mentors two junior developers.
 - Apr 2016 - Aug 2019: IT Support Consultant and Web Developer, NG Art Gallery. Software design and development planning, web development and IT support for international clients.
 - Sep 2007 - Sep 2011: Software Engineer, Desoft. Built and maintained C# and ASP.NET web applications, from requirements through testing and support.

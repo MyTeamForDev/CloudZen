@@ -113,7 +113,7 @@ public class ProjectService : IProjectService
                     "Cold starts on a low-cost hosting tier, mitigated with keep-warm monitoring.",
                     "Keeping API contracts and frontend docs in sync across two repositories."
                 },
-                LiveUrl = "https://geofixly.com/",
+                LiveUrl = "https://geofixly.com/?utm_source=cloud-zen&utm_medium=referral&utm_campaign=projects",
                 ProjectType = "Side Project",
                 Category = ProjectCategory.SideProject,
                 Added = new DateOnly(2026, 12, 18),

@@ -8,6 +8,7 @@ The site is a JavaScript single-page app, so the full text of the key pages is i
 
 - [Dariem C. Macias](https://www.cloud-zen.net/whoiam): Senior Software Engineer profile with experience, measurable results, skills (including spec-driven development) and services.
 - [All work](https://www.cloud-zen.net/projects): Every project, filterable by status and type: enterprise .NET and Azure work, AI automation and side projects.
+- [GeoFixly](https://geofixly.com/): Dariem's live SaaS, built on his own time. It scores web pages on how likely AI assistants are to cite them and returns a prioritized fix list for small-business owners.
 
 ## CloudZen services
 
