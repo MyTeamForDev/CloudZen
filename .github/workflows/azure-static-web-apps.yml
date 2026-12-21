@@ -46,6 +46,13 @@ jobs:
       - name: SEO shells up to date
         run: node scripts/seo/route-shells.mjs --check
 
+      - name: Tailwind CSS up to date
+        run: |
+          curl -sSL -o /tmp/tailwindcss https://github.com/tailwindlabs/tailwindcss/releases/download/v3.4.17/tailwindcss-linux-x64
+          chmod +x /tmp/tailwindcss
+          /tmp/tailwindcss -c tailwind/tailwind.config.js -i tailwind/tailwind.src.css -o /tmp/tailwind.css --minify
+          diff -q /tmp/tailwind.css wwwroot/css/tailwind.css || { echo "wwwroot/css/tailwind.css is stale: rebuild with Tailwind v3.4.17 and commit"; exit 1; }
+
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
