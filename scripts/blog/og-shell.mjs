@@ -1,4 +1,4 @@
-// Static SEO shell + SWA route for one blog post (crawlers do not run WASM).
+// Static SEO shell + SWA route + sitemap entry for one blog post (crawlers do not run WASM).
 // Spec: docs/specs/blog-og-shell.md. Dependency-free, idempotent.
 // CLI: node scripts/blog/og-shell.mjs <slug>
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -80,6 +80,25 @@ export function addRoute(configText, slug) {
   return result;
 }
 
+/**
+ * Add `<url>` for /blog/{slug} to sitemap.xml, right after the last /blog/ entry,
+ * as one line in the file's existing style. `lastmod` is the date part of publishedUtc.
+ * No-op if the URL is already listed.
+ */
+export function addSitemapUrl(sitemapText, slug, publishedUtc) {
+  const loc = `${SITE}/blog/${slug}`;
+  if (sitemapText.includes(`<loc>${loc}</loc>`)) return sitemapText;
+  const lines = sitemapText.split("\n");
+  let at = -1;
+  lines.forEach((line, i) => { if (line.includes(`<loc>${SITE}/blog`)) at = i; });
+  if (at === -1) throw new Error("og-shell: no /blog entry found in sitemap.xml");
+  const eol = lines[at].endsWith("\r") ? "\r" : "";
+  const indent = lines[at].match(/^\s*/)[0];
+  const lastmod = String(publishedUtc).slice(0, 10);
+  lines.splice(at + 1, 0, `${indent}<url><loc>${loc}</loc><lastmod>${lastmod}</lastmod></url>${eol}`);
+  return lines.join("\n");
+}
+
 /** Minimal frontmatter reader: flat `key: value` lines between the first two `---`. */
 export function parseFrontMatter(markdown) {
   const match = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---/);
@@ -114,7 +133,11 @@ function main(slug) {
   const config = readFileSync(configPath, "utf8");
   const updated = addRoute(config, slug);
   if (updated !== config) writeFileSync(configPath, updated);
-  console.log(`og-shell: ${shellPath} + route /blog/${slug} ready (image ${image.path})`);
+  const sitemapPath = "wwwroot/sitemap.xml";
+  const sitemap = readFileSync(sitemapPath, "utf8");
+  const sitemapUpdated = addSitemapUrl(sitemap, slug, front.publishedUtc);
+  if (sitemapUpdated !== sitemap) writeFileSync(sitemapPath, sitemapUpdated);
+  console.log(`og-shell: ${shellPath} + route /blog/${slug} + sitemap entry ready (image ${image.path})`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) main(process.argv[2]);
