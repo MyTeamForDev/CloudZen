@@ -3,7 +3,6 @@
 Last updated: 2026-12-18
 Canonical page: https://www.cloud-zen.net/whoiam
 Location: Miami, Florida
-Open to: Senior Software Engineer and .NET roles
 LinkedIn: https://www.linkedin.com/in/dariemcarlos/
 GitHub: https://github.com/dariemcarlosdev
 
