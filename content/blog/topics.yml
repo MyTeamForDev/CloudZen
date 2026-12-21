@@ -1,6 +1,6 @@
 # Editorial pillars for the daily blog pipeline (spec: docs/specs/blog.md, "Topic register").
 # Restricted YAML read by scripts/blog/pick-topic.mjs: keep the exact shape below.
-# weekday: ISO, 1 = Monday ... 5 = Friday. Weekends have no pillar, so no draft.
+# weekday: ISO key of each pillar (1-5). Posts go out Mon/Wed/Fri; pick-topic.mjs rotates pillars across those slots, so the key is an id, not the publish day.
 # topics: ideas picked in order; one already covered by a published post is skipped.
 pillars:
   - id: Architecture
