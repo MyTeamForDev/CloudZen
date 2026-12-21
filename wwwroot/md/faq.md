@@ -20,7 +20,7 @@ Book a free 30-minute consultation on the contact page. We discuss your needs, a
 
 ## What technologies do you use?
 
-We work with modern, proven technologies including [.NET](https://dotnet.microsoft.com/), [Blazor](https://learn.microsoft.com/aspnet/core/blazor/), [Azure](https://azure.microsoft.com/) cloud services, PostgreSQL and AI-powered tools. We are technology-agnostic and choose the best tools for your specific needs.
+We work with modern, proven technologies including [.NET](https://dotnet.microsoft.com/), [Blazor](https://learn.microsoft.com/aspnet/core/blazor/), [Azure](https://azure.microsoft.com/en-us) cloud services, PostgreSQL and AI-powered tools. We are technology-agnostic and choose the best tools for your specific needs.
 
 ## How long do projects typically take?
 
