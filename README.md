@@ -2,7 +2,7 @@
 
 # CloudZen
 
-**AI automation, system modernization and custom software for small and medium businesses, delivered on a flat fee.**
+**AI automation, system modernization and custom software for small businesses, delivered on a flat fee.**
 
 ![Blazor WASM](https://img.shields.io/badge/Blazor_WASM-.NET_8-512BD4?style=for-the-badge&logo=blazor&logoColor=white)
 ![C#](https://img.shields.io/badge/C%23-12-239120?style=for-the-badge&logo=csharp&logoColor=white)

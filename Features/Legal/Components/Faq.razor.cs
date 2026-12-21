@@ -27,7 +27,7 @@ public sealed partial class Faq : ComponentBase
         new("What does CloudZen do?", builder =>
         {
             builder.AddMarkupContent(0,
-                "<p>CloudZen helps small and medium-sized businesses modernize their technology. " +
+                "<p>CloudZen helps small businesses modernize their technology. " +
                 "We build custom systems, migrate to the cloud, automate workflows, and create data dashboards — " +
                 "so you can focus on growing your business instead of wrestling with outdated tools.</p>");
         }),
@@ -91,7 +91,7 @@ public sealed partial class Faq : ComponentBase
         new("What industries do you work with?", builder =>
         {
             builder.AddMarkupContent(0,
-                "<p>We work across industries — our focus is on <strong>small and medium businesses</strong> that need " +
+                "<p>We work across industries — our focus is on <strong>small businesses</strong> that need " +
                 "better technology without the overhead of a full IT department. We've helped companies in professional services, " +
                 "logistics, healthcare administration, retail operations, and more.</p>");
         }),

@@ -207,7 +207,7 @@ public class ChatFunction(
 
         ## IDEAL CLIENT PROFILE
 
-        - Small and medium-sized business owners (1-50 employees)
+        - Small business owners (1-50 employees)
         - Non-technical (don't need to understand the tech)
         - Frustrated with slow, outdated systems
         - Drowning in manual, repetitive tasks, no time to focus on technology or growth
