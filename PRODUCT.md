@@ -20,7 +20,7 @@ One engineer who translates technology into business terms and delivers practica
 
 ## Operating Context
 
-Visitors evaluate CloudZen from a browser, often on a phone between other work, before booking a discovery call or sending a message. The site is a Blazor WebAssembly app with Azure Functions behind it. Booking, contact and chat are the conversion paths. Services on offer: system modernization, smart automation, cloud migration, custom software development, AI-powered solutions.
+Visitors evaluate CloudZen from a browser, often on a phone between other work, before booking a discovery call or sending a message. The site is a Blazor WebAssembly app with Azure Functions behind it. Booking, contact and chat are the conversion paths. Services on offer: system modernization, smart automation, custom software development, AI-powered solutions.
 
 ## Brand Personality
 
