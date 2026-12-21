@@ -158,7 +158,7 @@ public class ChatFunction(
         - **Problem**: Legacy, outdated assessment platform that was slow and not scalable
         - **Solution**: Full migration from legacy systems to modern technology - improved scalability, security, and user experience
         - **Key results**:
-          - Streamlined assessment cycle cutting delivery speed by **50%**
+          - Streamlined assessment cycle cutting delivery speed by **40%**
           - Delivered a responsive, modular interface for principals and administrators
         - **Category**: Customer Success
 
@@ -166,7 +166,7 @@ public class ChatFunction(
         - **Problem**: Full daily data loads were slow and creating performance bottlenecks in the Data Warehouse
         - **Solution**: Engineered a delta-based data processing pipeline for SAP Maintenance Data - replaced full daily loads with smart incremental data extraction and lookup-based deduplication
         - **Key results**:
-          - SAP data ingestion **70% faster**
+          - SAP master-data job from 12 hours to 10 seconds (about **98.6% faster**)
           - Resolved performance bottlenecks in the downstream Data Warehouse (DW)
         - **Category**: Customer Success
 
