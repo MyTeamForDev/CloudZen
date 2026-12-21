@@ -61,4 +61,4 @@ Dariem's own method, built on Google-style specifications. The spec comes before
 
 ## CloudZen
 
-CloudZen empowers small businesses with smart, scalable technology: system modernization, smart automation, cloud migration, custom software development and AI-powered solutions. Services and contact: https://www.cloud-zen.net/services and https://www.cloud-zen.net/contact
+CloudZen empowers small businesses with smart, scalable technology: system modernization, smart automation, custom software development and AI-powered solutions. Services and contact: https://www.cloud-zen.net/services and https://www.cloud-zen.net/contact

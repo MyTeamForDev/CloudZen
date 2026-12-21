@@ -8,7 +8,6 @@ CloudZen is built by the person you talk to: Dariem C. Macias, a Senior Software
 
 - System modernization
 - Smart automation
-- Cloud migration
 - Data-driven insights
 
 ## Our standards

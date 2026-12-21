@@ -1,16 +1,15 @@
 # CloudZen — AI automation, modernization and custom software for small businesses
 
-CloudZen is a Miami-based technology consultancy founded by Senior Software Engineer Dariem C. Macias, offering AI automation, system modernization, and custom software development for small businesses under flat-fee project pricing.
+CloudZen is a Miami, Florida software practice led by Dariem C. Macias, a Senior Software Engineer with more than ten years in enterprise .NET and Azure. CloudZen builds AI automation, custom software and legacy system modernization for small businesses, priced as one flat project fee with no hourly billing and no retainers.
 
 We build custom automation tools designed around your daily routine, whether you run a clinic, agency, hospitality venue, retail store, or any local small business. One partner, clear communication, and outcomes you can measure.
 
 ## What CloudZen does
 
-CloudZen offers five core services for small businesses: system modernization, smart automation, cloud migration, custom software development and AI-powered solutions. Each is delivered in short stages with weekly progress, so the business keeps running while it improves. The usual stack is [.NET](https://dotnet.microsoft.com/), [Blazor](https://learn.microsoft.com/aspnet/core/blazor/) and [Azure](https://azure.microsoft.com/en-us), chosen per project.
+CloudZen offers four core services for small businesses: system modernization, smart automation, custom software development and AI-powered solutions. Each is delivered in short stages with weekly progress, so the business keeps running while it improves. The usual stack is [.NET](https://dotnet.microsoft.com/), [Blazor](https://learn.microsoft.com/aspnet/core/blazor/) and [Azure](https://azure.microsoft.com/en-us), chosen per project.
 
 - System modernization: moving outdated systems to modern platforms in stages, so the business keeps running.
 - Smart automation: handling repetitive tasks such as booking, follow-ups and data entry.
-- Cloud migration: moving operations online securely so work is reachable from anywhere.
 - Custom software development: tools built around your daily routine instead of a generic template.
 - AI-powered solutions: chatbots, booking flows and dashboards that remove manual steps.
 
@@ -30,7 +29,7 @@ Dariem C. Macias is a Senior Software Engineer in Miami, Florida, with more than
 
 ## What does CloudZen do?
 
-CloudZen is a Miami-based consultancy that offers AI automation, system modernization, cloud migration and custom software development for small businesses, under flat-fee project pricing.
+CloudZen is a Miami-based consultancy that offers AI automation, system modernization and custom software development for small businesses, under flat-fee project pricing.
 
 ## Who is CloudZen for?
 

@@ -1,16 +1,14 @@
-# CloudZen services: modernization, automation, cloud migration, custom software and AI
+# CloudZen services: modernization, automation, custom software and AI
 
-CloudZen handles your technology so you can focus on growing. Core solutions: system modernization, smart automation, cloud migration, custom software development and AI-powered solutions, all priced as a flat project fee.
+CloudZen is a Miami, Florida software practice led by Dariem C. Macias, a Senior Software Engineer with more than ten years in enterprise .NET and Azure. CloudZen builds AI automation, custom software and legacy system modernization for small businesses, priced as one flat project fee with no hourly billing and no retainers.
+
+CloudZen handles your technology so you can focus on growing. Core solutions: system modernization, smart automation, custom software development and AI-powered solutions, all priced as a flat project fee.
 
 ## What CloudZen offers
 
 ### Custom systems built around your routine
 
 Custom tools designed around your specific daily routine and goals, so your technology supports you instead of getting in your way.
-
-### Cloud migration
-
-Move your operations online securely so you can access your work from anywhere, with more flexibility and lower costs.
 
 ### System modernization
 
@@ -40,9 +38,17 @@ Your solution is tested thoroughly before your customers see it, so launch day h
 
 Work happens in short stages so you see progress every week and the final result matches what your business needs.
 
+## Custom dashboards instead of spreadsheets
+
+A custom dashboard replaces the spreadsheets a business uses to track its numbers with one clear screen that shows performance at a glance. CloudZen, a Miami software practice, builds custom dashboards for a flat project fee after a free consultation. A small dashboard or automation project takes 2 to 4 weeks, delivered in short stages with weekly progress.
+
+## AI automation for repetitive tasks
+
+CloudZen sets up smart systems, including AI-powered tools, that take over repetitive admin tasks so owners can focus on the work that earns money. Projects are one flat fee after a free consultation, with no hourly billing and no retainers. A small automation takes 2 to 4 weeks.
+
 ## How pricing works
 
-CloudZen uses a flat-fee project model with no hourly billing and no retainers. After a free consultation you receive a proposal with a fixed price based on your project scope.
+CloudZen prices every project as one flat fee. After a free 30-minute consultation you receive a proposal with a fixed price based on scope. There is no hourly billing and no retainer.
 
 ## How long projects take
 

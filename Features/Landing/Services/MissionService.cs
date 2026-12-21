@@ -15,7 +15,6 @@ public class MissionService : IMissionService
     {
         "System Modernization",
         "Smart Automation",
-        "Cloud Migration",
         "Data-Driven Insights",
         "And So Much More!"
     };

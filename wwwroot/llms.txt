@@ -12,7 +12,7 @@ The site is a JavaScript single-page app, so the full text of the key pages is i
 ## CloudZen services
 
 - [Home](https://www.cloud-zen.net/): What CloudZen does for small businesses and how to start.
-- [Services](https://www.cloud-zen.net/services): Service offerings: system modernization, smart automation, cloud migration, custom software and AI-powered solutions.
+- [Services](https://www.cloud-zen.net/services): Service offerings: system modernization, smart automation, custom software and AI-powered solutions.
 - [Mission](https://www.cloud-zen.net/mission): Why CloudZen exists and how it works with clients.
 - [FAQ](https://www.cloud-zen.net/faq): Common questions about working with CloudZen.
 - [Contact](https://www.cloud-zen.net/contact): Contact form and appointment booking.
