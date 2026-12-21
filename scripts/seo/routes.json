@@ -83,7 +83,7 @@
       },
       {
         "h2": "Technologies",
-        "p": ["CloudZen works with .NET, Blazor, Azure cloud services, PostgreSQL and AI-powered tools, and picks the tools that fit your needs."]
+        "p": ["CloudZen works with [.NET](https://dotnet.microsoft.com/), [Blazor](https://learn.microsoft.com/aspnet/core/blazor/), [Azure](https://azure.microsoft.com/) cloud services, PostgreSQL and AI-powered tools, and picks the tools that fit your needs."]
       }
     ]
   },
@@ -129,11 +129,11 @@
       { "q": "How does the Build & Grow model work?", "a": "There are three stages. Discover: we learn about your business, goals and pain points in a free consultation. Build: we design and develop your solution in short stages, with weekly check-ins. Launch & Grow: we deploy, train your team and provide ongoing support as your business evolves." },
       { "q": "How much do your services cost?", "a": "CloudZen uses a flat-fee project model with no hourly surprises. After your free consultation we provide a clear proposal with a fixed price based on your project scope. The initial consultation is always free with no obligation." },
       { "q": "How do I get started?", "a": "Book a free 30-minute consultation on the contact page. We discuss your needs, answer your questions and outline how we can help, with no commitment. You can also email cloudzen.inc@gmail.com and we respond within 24 hours." },
-      { "q": "What technologies do you use?", "a": "We work with modern, proven technologies including .NET, Blazor, Azure cloud services, PostgreSQL and AI-powered tools. We are technology-agnostic and choose the best tools for your specific needs." },
+      { "q": "What technologies do you use?", "a": "We work with modern, proven technologies including [.NET](https://dotnet.microsoft.com/), [Blazor](https://learn.microsoft.com/aspnet/core/blazor/), [Azure](https://azure.microsoft.com/) cloud services, PostgreSQL and AI-powered tools. We are technology-agnostic and choose the best tools for your specific needs." },
       { "q": "How long do projects typically take?", "a": "It depends on scope. A small automation or dashboard takes 2 to 4 weeks, a system modernization 1 to 3 months, and a full custom platform 3 to 6 months. Every project is broken into short stages so you see progress weekly." },
       { "q": "Do you offer ongoing support after launch?", "a": "Yes. After launch we offer ongoing support and maintenance to keep your system running smoothly, and we can iterate on your solution as your business grows and its needs evolve." },
       { "q": "What industries do you work with?", "a": "We work across industries, focusing on small businesses that need better technology without a full IT department. We have helped companies in professional services, logistics, healthcare administration, retail operations and more." },
-      { "q": "Is my data secure?", "a": "We take security seriously. The website uses HTTPS encryption and strict security headers, and all secrets are managed through Azure Key Vault. We follow industry best practices for input validation, rate limiting and data protection. See the Privacy Policy for details." },
+      { "q": "Is my data secure?", "a": "We take security seriously. The website uses HTTPS encryption and strict security headers, and all secrets are managed through [Azure Key Vault](https://learn.microsoft.com/azure/key-vault/general/overview). We follow industry best practices for input validation, rate limiting and data protection, checked against the [OWASP Top 10](https://owasp.org/www-project-top-ten/). See the Privacy Policy for details." },
       { "q": "What if I'm not sure what I need?", "a": "That is what the free consultation is for. Many clients start with a feeling that things could be better, and we help identify the specific improvements with the biggest impact. No jargon, no pressure, just a conversation about your goals." }
     ]
   },

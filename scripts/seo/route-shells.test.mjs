@@ -90,3 +90,13 @@ test("inline [label](https://url) becomes a link in HTML and stays markdown in .
   assert.ok(renderMarkdown(home).includes("[LinkedIn profile](https://www.linkedin.com/in/dariemcarlos/)"));
   assert.ok(!/\]\(https/.test(html.match(/<main class="seo-static"[\s\S]*?<\/main>/)[0]));
 });
+
+test("FAQ answers: links in HTML and markdown, plain text in FAQPage JSON-LD", () => {
+  const faq = routes.find((r) => r.path === "/faq");
+  const html = buildRouteShell(faq, indexHtml);
+  assert.ok(html.includes('<a href="https://owasp.org/www-project-top-ten/">OWASP Top 10</a>'));
+  const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const answers = ld["@graph"].find((n) => n["@type"] === "FAQPage").mainEntity.map((q) => q.acceptedAnswer.text).join(" ");
+  assert.ok(answers.includes("OWASP Top 10") && !/\]\(https/.test(answers));
+  assert.ok(renderMarkdown(faq).includes("[OWASP Top 10](https://owasp.org/www-project-top-ten/)"));
+});
