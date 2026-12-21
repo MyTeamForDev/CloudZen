@@ -33,7 +33,7 @@ Figures below come from my enterprise work at Miami-Dade County Public Schools, 
 - 300K+ student records synced by change detection (MERGE with SHA2_256 hashing instead of full reloads).
 - Manual processing down 60% with Azure OpenAI and Cognitive Services features in production.
 - Release cycles down 40% with CI/CD in Azure DevOps and GitHub Actions.
-- Smart Menu Optimizer (personal project) (in progress): AI-driven menu recommendations for restaurants, based on inventory and profitability. No measured results yet.
+- Smart Menu Optimizer (personal project, in progress): AI-driven menu recommendations for restaurants, based on inventory and profitability. No measured results yet.
 
 ## Method: Spec-Driven Development (SDD)
 
