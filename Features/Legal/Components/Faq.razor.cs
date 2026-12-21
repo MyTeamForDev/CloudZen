@@ -64,7 +64,10 @@ public sealed partial class Faq : ComponentBase
         new("What technologies do you use?", builder =>
         {
             builder.AddMarkupContent(0,
-                "<p>We work with modern, proven technologies including .NET, Blazor, Azure cloud services, " +
+                "<p>We work with modern, proven technologies including " +
+                "<a href=\"https://dotnet.microsoft.com/\" class=\"faq-answer-link\" rel=\"noopener\">.NET</a>, " +
+                "<a href=\"https://learn.microsoft.com/aspnet/core/blazor/\" class=\"faq-answer-link\" rel=\"noopener\">Blazor</a>, " +
+                "<a href=\"https://azure.microsoft.com/\" class=\"faq-answer-link\" rel=\"noopener\">Azure</a> cloud services, " +
                 "PostgreSQL, and AI-powered tools. But we're technology-agnostic — we choose the best tools " +
                 "for <em>your</em> specific needs, not the other way around.</p>");
         }),
@@ -100,8 +103,11 @@ public sealed partial class Faq : ComponentBase
         {
             builder.AddMarkupContent(0,
                 "<p>We take security seriously. Our website uses HTTPS encryption, strict security headers, and " +
-                "all secrets are managed through Azure Key Vault. We follow industry best practices for input validation, " +
-                "rate limiting, and data protection. For full details, see our " +
+                "all secrets are managed through " +
+                "<a href=\"https://learn.microsoft.com/azure/key-vault/general/overview\" class=\"faq-answer-link\" rel=\"noopener\">Azure Key Vault</a>. " +
+                "We follow industry best practices for input validation, rate limiting, and data protection, " +
+                "checked against the <a href=\"https://owasp.org/www-project-top-ten/\" class=\"faq-answer-link\" rel=\"noopener\">OWASP Top 10</a>. " +
+                "For full details, see our " +
                 "<a href=\"/privacy\" class=\"faq-answer-link\">Privacy Policy</a>.</p>");
         }),
 

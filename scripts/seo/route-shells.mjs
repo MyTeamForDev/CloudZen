@@ -11,6 +11,8 @@ const NAV = [["/whoiam", "Profile"], ["/projects", "All work"], ["/services", "S
 const escapeHtml = (value) => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 /** Escape, then turn [label](https://url) into a link. Plain text stays plain in JSON-LD and meta. */
 const inline = (value) => escapeHtml(value).replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>');
+/** Drop [label](url) markup: JSON-LD text must be plain. */
+const plain = (value) => value.replace(/\[([^\]]+)\]\(https:\/\/[^)\s]+\)/g, "$1");
 const escapeAttr = (value) => escapeHtml(value).replace(/"/g, "&quot;");
 
 /** Replace exactly one tag; throw if index.html drifted. */
@@ -50,7 +52,7 @@ export function renderStaticContent(route) {
     for (const p of section.p ?? []) lines.push(`        <p>${inline(p)}</p>`);
     if (section.ul) lines.push(...list(section.ul));
   }
-  for (const item of route.faq ?? []) lines.push(`        <h2>${escapeHtml(item.q)}</h2>`, `        <p>${escapeHtml(item.a)}</p>`);
+  for (const item of route.faq ?? []) lines.push(`        <h2>${escapeHtml(item.q)}</h2>`, `        <p>${inline(item.a)}</p>`);
   lines.push(
     `        <p>Written by <a href="${AUTHOR.linkedin}">${AUTHOR.name}</a>, ${AUTHOR.title}. Last updated <time datetime="${route.modified}">${formatDate(route.modified)}</time>.</p>`,
     '        <p>Plain-text versions: <a href="/llms.txt">llms.txt</a>, <a href="/llms-full.txt">llms-full.txt</a>.</p>',
@@ -73,7 +75,7 @@ export function routeJsonLd(route, url) {
   if (route.faq) {
     nodes.push({
       "@type": "FAQPage", "@id": `${url}#faq`, url, inLanguage: "en",
-      mainEntity: route.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      mainEntity: route.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plain(f.a) } })),
     });
   }
   return nodes;

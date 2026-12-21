@@ -20,7 +20,7 @@ Book a free 30-minute consultation on the contact page. We discuss your needs, a
 
 ## What technologies do you use?
 
-We work with modern, proven technologies including .NET, Blazor, Azure cloud services, PostgreSQL and AI-powered tools. We are technology-agnostic and choose the best tools for your specific needs.
+We work with modern, proven technologies including [.NET](https://dotnet.microsoft.com/), [Blazor](https://learn.microsoft.com/aspnet/core/blazor/), [Azure](https://azure.microsoft.com/) cloud services, PostgreSQL and AI-powered tools. We are technology-agnostic and choose the best tools for your specific needs.
 
 ## How long do projects typically take?
 
@@ -36,7 +36,7 @@ We work across industries, focusing on small businesses that need better technol
 
 ## Is my data secure?
 
-We take security seriously. The website uses HTTPS encryption and strict security headers, and all secrets are managed through Azure Key Vault. We follow industry best practices for input validation, rate limiting and data protection. See the Privacy Policy for details.
+We take security seriously. The website uses HTTPS encryption and strict security headers, and all secrets are managed through [Azure Key Vault](https://learn.microsoft.com/azure/key-vault/general/overview). We follow industry best practices for input validation, rate limiting and data protection, checked against the [OWASP Top 10](https://owasp.org/www-project-top-ten/). See the Privacy Policy for details.
 
 ## What if I'm not sure what I need?
 
