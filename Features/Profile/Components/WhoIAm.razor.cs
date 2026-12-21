@@ -4,6 +4,7 @@ using CloudZen.Features.Projects.Services;
 using CloudZen.Features.Projects.Models;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
+using System.Text.Json;
 
 namespace CloudZen.Features.Profile.Components;
 
@@ -17,6 +18,41 @@ public partial class WhoIAm
     [Inject] private IProjectService ProjectService { get; set; } = default!;
     [Inject] private IJSRuntime JS { get; set; } = default!;
     [Inject] private NavigationManager NavigationManager { get; set; } = default!;
+
+    // ProfilePage + Person + BreadcrumbList. Static content, same facts as the hero above.
+    private static readonly string ProfileJsonLd = JsonSerializer.Serialize(new Dictionary<string, object>
+    {
+        ["@context"] = "https://schema.org",
+        ["@graph"] = new object[]
+        {
+            new Dictionary<string, object>
+            {
+                ["@type"] = "ProfilePage",
+                ["@id"] = "https://www.cloud-zen.net/whoiam#profile",
+                ["url"] = "https://www.cloud-zen.net/whoiam",
+                ["mainEntity"] = new Dictionary<string, object>
+                {
+                    ["@type"] = "Person",
+                    ["name"] = "Dariem C. Macias",
+                    ["jobTitle"] = "Senior Software Engineer",
+                    ["description"] = "Senior Software Engineer with 10+ years in enterprise .NET and Azure. Modernizes legacy systems and ships AI-assisted products using a spec-driven method.",
+                    ["image"] = "https://www.cloud-zen.net/images/dariem-portrait.jpg",
+                    ["url"] = "https://www.cloud-zen.net/whoiam",
+                    ["knowsAbout"] = new[] { ".NET", "Azure", "Blazor", "System modernization", "AI-assisted development" },
+                    ["sameAs"] = new[] { "https://www.linkedin.com/in/dariemcarlos/", "https://github.com/dariemcarlosdev" },
+                },
+            },
+            new Dictionary<string, object>
+            {
+                ["@type"] = "BreadcrumbList",
+                ["itemListElement"] = new[]
+                {
+                    new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "Home", ["item"] = "https://www.cloud-zen.net/" },
+                    new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = "Who I am", ["item"] = "https://www.cloud-zen.net/whoiam" },
+                },
+            },
+        },
+    });
 
     private static readonly IReadOnlyList<HeroSignal> HeroSignals =
     [

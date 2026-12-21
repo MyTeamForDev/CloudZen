@@ -12,6 +12,12 @@
         <meta property="og:url" content="@CanonicalUrl" />
         <meta property="article:published_time" content="@_post.PublishedUtc.ToString("yyyy-MM-dd")" />
         <meta name="twitter:card" content="summary_large_image" />
+        @if (CoverAbsoluteUrl is not null)
+        {
+            <meta property="og:image" content="@CoverAbsoluteUrl" />
+            <meta name="twitter:image" content="@CoverAbsoluteUrl" />
+        }
+        <script type="application/ld+json">@JsonLd</script>
     </HeadContent>
 }
 else
