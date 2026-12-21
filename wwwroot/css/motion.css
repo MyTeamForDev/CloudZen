@@ -168,3 +168,10 @@
         transform: none;
     }
 }
+
+/* Static first-paint splash (index.html) already shows the hero; skip the entrance
+   fade so the Blazor render does not blink it out and back in. */
+html.has-splash .warm-teal-wash .entrance {
+    opacity: 1;
+    animation: none;
+}

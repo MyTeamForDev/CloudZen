@@ -123,6 +123,71 @@
         </ul>
     </noscript>
     <div id="app"></div>
+    <!-- splash:start (generated from HeroWarmTealWash.razor; keep copy in sync) -->
+    <template id="home-splash">
+        <div class="fixed top-0 left-0 z-50 w-full h-[4.5rem] bg-white/95 border-b border-teal-cyan-aqua-100">
+            <div class="max-w-7xl mx-auto h-full flex items-center px-4 sm:px-6">
+                <img src="/images/HeaderLogo.webp" alt="" class="h-10 object-contain" width="147" height="40" />
+            </div>
+        </div>
+        <div class="mt-[4.5rem]">
+        <section class="warm-teal-wash relative min-h-[70vh] lg:min-h-[85vh] flex flex-col md:flex-row overflow-hidden">
+                <div class="w-full md:w-1/2 shrink-0 flex flex-col items-center md:items-start justify-center px-8 md:pl-12 md:pr-8 lg:pl-36 lg:pr-16 xl:pl-32 xl:pr-12 py-12 md:py-10 relative bg-white">
+                <div class="relative z-10 max-w-lg text-center md:text-left">
+                                <div class="text-5xl sm:text-6xl md:text-4xl lg:text-5xl xl:text-6xl leading-[1.05] mb-6 tracking-tight">
+                        <span class="block font-bold text-gray-900">Smart systems.</span>
+                        <span class="block font-bold text-teal-cyan-aqua-600">Less busywork.</span>
+                        <span class="block font-bold text-gray-900">More time for growing.</span>
+                    </div>
+                                <p class="text-lg lg:text-xl text-gray-500 leading-relaxed mb-10">
+                        We build custom automation tools designed around your daily routine—whether you run a clinic, agency, hospitality venue, retail store, or any local small business. One partner, clear communication, and outcomes you can actually measure.
+                    </p>
+                                <div class="flex flex-col items-center sm:items-stretch sm:flex-row sm:flex-wrap gap-4 mb-12 justify-center md:justify-start">
+                        <a href="/contact" class="btn-cta group inline-flex items-center justify-center gap-2 whitespace-nowrap px-8 py-4 bg-orange-400 text-teal-cyan-aqua-900 font-semibold rounded-full hover:bg-orange-500 transition-all duration-300">
+                            <i class="bi bi-calendar-check"></i>
+                            Book Free Consultation
+                        </a>
+                        <a href="/services" class="inline-flex items-center justify-center gap-2 whitespace-nowrap px-8 py-4 bg-white text-gray-700 font-light rounded-full border border-gray-300 hover:border-teal-cyan-aqua-300 hover:text-teal-cyan-aqua-600 hover:bg-teal-cyan-aqua-50/40 transition-all duration-300">
+                            Explore Services →
+                        </a>
+                    </div>
+                                <div class="pt-8 border-t border-teal-cyan-aqua-200/40">
+                        <p class="text-base text-teal-cyan-aqua-700 font-medium leading-snug max-w-xs mb-3 mx-auto md:mx-0">
+                            One flat project fee. No retainers, no surprises.
+                        </p>
+                        <div class="flex justify-center md:justify-start">
+                            <a href="#cases"
+                               class="group inline-flex items-center gap-1.5 text-sm font-semibold text-teal-cyan-aqua-600 hover:text-teal-cyan-aqua-400 transition-colors">
+                                See what we've built
+                                <i class="bi bi-arrow-right transition-transform group-hover:translate-x-1" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                <div class="warm-panel w-full md:w-1/2 shrink-0 relative hidden md:flex items-center justify-center overflow-hidden">
+                        <div class="hero-grid-pattern" aria-hidden="true"></div>
+                <picture class="contents">
+                    <source srcset="/images/hero-ai-illustration.avif" type="image/avif" />
+                    <img src="/images/hero-ai-illustration.webp"
+                         alt="AI automation workflow illustration"
+                         class="relative z-10 w-full object-contain"
+                         width="640" height="427" loading="eager" fetchpriority="high" decoding="async" />
+                </picture>
+                <div class="hero-image-fade-overlay"></div>
+            </div>
+        </section>
+        </div>
+    </template>
+    <script>
+        (function () {
+            if (location.pathname !== '/') return;
+            var t = document.getElementById('home-splash');
+            document.getElementById('app').appendChild(t.content.cloneNode(true));
+            document.documentElement.className += ' has-splash';
+        })();
+    </script>
+    <!-- splash:end -->
 
     <div id="blazor-error-ui">
         <a href="" class="reload" aria-label="Reload"></a>
