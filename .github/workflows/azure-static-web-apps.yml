@@ -46,6 +46,9 @@ jobs:
       - name: SEO shells up to date
         run: node scripts/seo/route-shells.mjs --check
 
+      - name: SEO shell tests (incl. FAQ sync)
+        run: node --test scripts/seo/route-shells.test.mjs
+
       - name: Tailwind CSS up to date
         run: |
           curl -sSL -o /tmp/tailwindcss https://github.com/tailwindlabs/tailwindcss/releases/download/v3.4.17/tailwindcss-linux-x64
