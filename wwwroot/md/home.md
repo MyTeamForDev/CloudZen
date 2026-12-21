@@ -6,6 +6,8 @@ We build custom automation tools designed around your daily routine, whether you
 
 ## What CloudZen does
 
+CloudZen offers five core services for small businesses: system modernization, smart automation, cloud migration, custom software development and AI-powered solutions. Each is delivered in short stages with weekly progress, so the business keeps running while it improves.
+
 - System modernization: moving outdated systems to modern platforms in stages, so the business keeps running.
 - Smart automation: handling repetitive tasks such as booking, follow-ups and data entry.
 - Cloud migration: moving operations online securely so work is reachable from anywhere.
@@ -14,7 +16,7 @@ We build custom automation tools designed around your daily routine, whether you
 
 ## How pricing works
 
-CloudZen charges one flat project fee instead of hourly retainers. After a free 30-minute consultation you receive a written proposal with a fixed price based on the project scope. Details are on the Services and FAQ pages.
+CloudZen charges one flat project fee instead of hourly retainers. After a free 30-minute consultation you receive a written proposal with a fixed price based on the project scope, so the total is known before work starts. Details are on the Services and FAQ pages.
 
 ## How a project runs
 
@@ -24,7 +26,7 @@ CloudZen charges one flat project fee instead of hourly retainers. After a free 
 
 ## Who is behind CloudZen
 
-Dariem C. Macias is a Senior Software Engineer in Miami, Florida, with more than ten years in enterprise .NET and Azure. At Miami-Dade County Public Schools he leads the modernization of systems used across 300+ schools. You work with him directly, not a sales layer.
+Dariem C. Macias is a Senior Software Engineer in Miami, Florida, with more than ten years in enterprise .NET and Azure. At Miami-Dade County Public Schools he leads the modernization of systems used across 300+ schools. His career history is on his [LinkedIn profile](https://www.linkedin.com/in/dariemcarlos/). You work with him directly, not a sales layer.
 
 ---
 

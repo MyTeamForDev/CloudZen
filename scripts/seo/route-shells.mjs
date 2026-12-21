@@ -9,6 +9,8 @@ const IMAGE = { path: "/images/whoiam-og.jpg", alt: "Dariem C. Macias, Senior So
 const NAV = [["/whoiam", "Profile"], ["/projects", "All work"], ["/services", "Services"], ["/mission", "Mission"], ["/faq", "FAQ"], ["/contact", "Contact"]];
 
 const escapeHtml = (value) => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+/** Escape, then turn [label](https://url) into a link. Plain text stays plain in JSON-LD and meta. */
+const inline = (value) => escapeHtml(value).replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>');
 const escapeAttr = (value) => escapeHtml(value).replace(/"/g, "&quot;");
 
 /** Replace exactly one tag; throw if index.html drifted. */
@@ -37,7 +39,7 @@ export function renderStaticContent(route) {
   const lines = [
     '    <main class="seo-static" aria-hidden="true">',
     `        <h1>${escapeHtml(route.h1)}</h1>`,
-    ...route.body.map((p) => `        <p>${escapeHtml(p)}</p>`),
+    ...route.body.map((p) => `        <p>${inline(p)}</p>`),
   ];
   if (route.services) {
     lines.push("        <h2>What CloudZen offers</h2>");
@@ -45,7 +47,7 @@ export function renderStaticContent(route) {
   }
   for (const section of route.sections ?? []) {
     lines.push(`        <h2>${escapeHtml(section.h2)}</h2>`);
-    for (const p of section.p ?? []) lines.push(`        <p>${escapeHtml(p)}</p>`);
+    for (const p of section.p ?? []) lines.push(`        <p>${inline(p)}</p>`);
     if (section.ul) lines.push(...list(section.ul));
   }
   for (const item of route.faq ?? []) lines.push(`        <h2>${escapeHtml(item.q)}</h2>`, `        <p>${escapeHtml(item.a)}</p>`);

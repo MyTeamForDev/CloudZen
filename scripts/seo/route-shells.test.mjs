@@ -82,3 +82,11 @@ test("withMarkdownLink is idempotent", () => {
   const once = withMarkdownLink(buildRouteShell(routes[0], indexHtml), "/md/home.md");
   assert.equal(withMarkdownLink(once, "/md/home.md"), once);
 });
+
+test("inline [label](https://url) becomes a link in HTML and stays markdown in .md", () => {
+  const home = routes[0];
+  const html = buildRouteShell(home, indexHtml);
+  assert.ok(html.includes('<a href="https://www.linkedin.com/in/dariemcarlos/">LinkedIn profile</a>'));
+  assert.ok(renderMarkdown(home).includes("[LinkedIn profile](https://www.linkedin.com/in/dariemcarlos/)"));
+  assert.ok(!/\]\(https/.test(html.match(/<main class="seo-static"[\s\S]*?<\/main>/)[0]));
+});
