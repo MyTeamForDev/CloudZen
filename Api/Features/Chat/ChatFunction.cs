@@ -176,9 +176,9 @@ public class ChatFunction(
         - **Target users**: Restaurant owners
         - **Problem**: Restaurant owners make menu decisions without data-driven insights, leading to suboptimal profit and food waste
         - **Solution**: AI recommendation engine that helps restaurants make data-driven decisions about their menu based on real-time inventory, profitability, and customer preferences
-        - **Key results (projected)**:
-          - Increase profit margin per order by **+18%** through optimized menu recommendations
-          - Reduce food waste by **22%** by aligning menu offerings with real-time inventory
+        - **Goals (in progress, no measured results yet)**:
+          - Improve profit margin per order through optimized menu recommendations
+          - Reduce food waste by aligning menu offerings with real-time inventory
         - **Code**: Open source / viewable
         - **Category**: Innovation Project
 
