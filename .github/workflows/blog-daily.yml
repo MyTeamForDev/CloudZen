@@ -99,7 +99,7 @@ jobs:
         continue-on-error: true
         run: node scripts/blog/cover/render.mjs "${{ steps.generate.outputs.slug }}"
 
-      - name: Build share-card shell + SWA route
+      - name: Build share-card shell + SWA route + sitemap entry
         if: steps.generate.outcome == 'success'
         run: node scripts/blog/og-shell.mjs "${{ steps.generate.outputs.slug }}"
 
@@ -125,7 +125,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
-          git add "wwwroot/blog-content/$slug.md" wwwroot/blog-content/index.json "wwwroot/blog-og/$slug.html" wwwroot/staticwebapp.config.json
+          git add "wwwroot/blog-content/$slug.md" wwwroot/blog-content/index.json "wwwroot/blog-og/$slug.html" wwwroot/staticwebapp.config.json wwwroot/sitemap.xml
           if [ -f "wwwroot/blog-content/$slug.linkedin.txt" ]; then git add "wwwroot/blog-content/$slug.linkedin.txt"; fi
           for f in "content/blog/covers/$slug.json" wwwroot/images/blog/"$slug"*; do
             if [ -f "$f" ]; then git add "$f"; fi
