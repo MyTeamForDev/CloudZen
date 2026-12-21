@@ -29,7 +29,7 @@ public sealed partial class ProfileServices
         [
             new("Legacy .NET systems that slow the business down",
                 "Staged migration from Web Forms and older .NET to modern .NET and Azure, without taking operations offline.",
-                new("~80%", "Fewer production incidents after the .NET Core migration.", 80, "~", "%"),
+                new("99.9%", "Production uptime after the .NET Core migration."),
                 [new("WPBT Modernization, MDCPS", "Delivered", true)]),
             new("Slow data jobs and ETL",
                 "Finding the bottleneck, then fixing it with change detection instead of full reloads.",

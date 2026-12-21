@@ -66,7 +66,7 @@ public partial class WhoIAm
     private static readonly IReadOnlyList<KeyResult> HeroResults =
     [
         new("12 h to 10 s", "SAP master-data job"),
-        new("−80%", "production incidents after the .NET Core migration"),
+        new("99.9%", "production uptime after the .NET Core migration"),
         new("300K+", "student records synced by change detection")
     ];
 
