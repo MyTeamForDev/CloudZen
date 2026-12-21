@@ -60,7 +60,7 @@ Timelines depend on scope. Every project is split into short stages with weekly 
 
 ## Technologies
 
-CloudZen works with [.NET](https://dotnet.microsoft.com/), [Blazor](https://learn.microsoft.com/aspnet/core/blazor/), [Azure](https://azure.microsoft.com/) cloud services, PostgreSQL and AI-powered tools, and picks the tools that fit your needs.
+CloudZen works with [.NET](https://dotnet.microsoft.com/), [Blazor](https://learn.microsoft.com/aspnet/core/blazor/), [Azure](https://azure.microsoft.com/en-us) cloud services, PostgreSQL and AI-powered tools, and picks the tools that fit your needs.
 
 ---
 

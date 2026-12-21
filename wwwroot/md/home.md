@@ -6,7 +6,7 @@ We build custom automation tools designed around your daily routine, whether you
 
 ## What CloudZen does
 
-CloudZen offers five core services for small businesses: system modernization, smart automation, cloud migration, custom software development and AI-powered solutions. Each is delivered in short stages with weekly progress, so the business keeps running while it improves. The usual stack is [.NET](https://dotnet.microsoft.com/), [Blazor](https://learn.microsoft.com/aspnet/core/blazor/) and [Azure](https://azure.microsoft.com/), chosen per project.
+CloudZen offers five core services for small businesses: system modernization, smart automation, cloud migration, custom software development and AI-powered solutions. Each is delivered in short stages with weekly progress, so the business keeps running while it improves. The usual stack is [.NET](https://dotnet.microsoft.com/), [Blazor](https://learn.microsoft.com/aspnet/core/blazor/) and [Azure](https://azure.microsoft.com/en-us), chosen per project.
 
 - System modernization: moving outdated systems to modern platforms in stages, so the business keeps running.
 - Smart automation: handling repetitive tasks such as booking, follow-ups and data entry.
@@ -26,7 +26,7 @@ CloudZen charges one flat project fee instead of hourly retainers. After a free 
 
 ## Who is behind CloudZen
 
-Dariem C. Macias is a Senior Software Engineer in Miami, Florida, with more than ten years in enterprise [.NET](https://dotnet.microsoft.com/) and [Azure](https://azure.microsoft.com/). At Miami-Dade County Public Schools he leads the modernization of systems used across 300+ schools. His career history is on his [LinkedIn profile](https://www.linkedin.com/in/dariemcarlos/). You work with him directly, not a sales layer.
+Dariem C. Macias is a Senior Software Engineer in Miami, Florida, with more than ten years in enterprise [.NET](https://dotnet.microsoft.com/) and [Azure](https://azure.microsoft.com/en-us). At Miami-Dade County Public Schools he leads the modernization of systems used across 300+ schools. His career history is on his [LinkedIn profile](https://www.linkedin.com/in/dariemcarlos/). You work with him directly, not a sales layer.
 
 ---
 

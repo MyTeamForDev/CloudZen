@@ -67,7 +67,7 @@ public sealed partial class Faq : ComponentBase
                 "<p>We work with modern, proven technologies including " +
                 "<a href=\"https://dotnet.microsoft.com/\" class=\"faq-answer-link\" rel=\"noopener\">.NET</a>, " +
                 "<a href=\"https://learn.microsoft.com/aspnet/core/blazor/\" class=\"faq-answer-link\" rel=\"noopener\">Blazor</a>, " +
-                "<a href=\"https://azure.microsoft.com/\" class=\"faq-answer-link\" rel=\"noopener\">Azure</a> cloud services, " +
+                "<a href=\"https://azure.microsoft.com/en-us\" class=\"faq-answer-link\" rel=\"noopener\">Azure</a> cloud services, " +
                 "PostgreSQL, and AI-powered tools. But we're technology-agnostic — we choose the best tools " +
                 "for <em>your</em> specific needs, not the other way around.</p>");
         }),
