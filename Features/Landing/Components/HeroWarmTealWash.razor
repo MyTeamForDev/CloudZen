@@ -55,10 +55,13 @@
         @* Structured background: subtle teal dot grid, masked to a soft ellipse *@
         <div class="hero-grid-pattern" aria-hidden="true"></div>
 
-        <img src="/images/hero-ai-illustration.png"
-             alt="AI automation workflow illustration"
-             class="relative z-10 w-full object-contain animate-float-warm"
-             width="640" height="427" loading="eager" />
+        <picture class="contents">
+            <source srcset="/images/hero-ai-illustration.avif" type="image/avif" />
+            <img src="/images/hero-ai-illustration.webp"
+                 alt="AI automation workflow illustration"
+                 class="relative z-10 w-full object-contain animate-float-warm"
+                 width="640" height="427" loading="eager" fetchpriority="high" decoding="async" />
+        </picture>
         <div class="hero-image-fade-overlay"></div>
     </div>
 </section>
