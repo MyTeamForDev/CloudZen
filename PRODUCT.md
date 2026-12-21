@@ -8,7 +8,7 @@ web
 
 ## Users
 
-Owners and operators of small and medium businesses who run on outdated systems and manual workflows and do not have an in-house technical team. They need someone to explain options in business terms, scope a practical fix, and deliver it. They arrive unsure what they need, leave quickly on jargon or generic agency copy, and look for a plain-language sign that the person can deliver. Secondary audiences: technical decision-makers (CTOs, founders) and developer peers or recruiters who want a fast credibility signal.
+Owners and operators of small businesses who run on outdated systems and manual workflows and do not have an in-house technical team. They need someone to explain options in business terms, scope a practical fix, and deliver it. They arrive unsure what they need, leave quickly on jargon or generic agency copy, and look for a plain-language sign that the person can deliver. Secondary audiences: technical decision-makers (CTOs, founders) and developer peers or recruiters who want a fast credibility signal.
 
 ## Product Purpose
 

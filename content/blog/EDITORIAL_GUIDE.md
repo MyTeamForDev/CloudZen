@@ -1,6 +1,6 @@
 # Blog Editorial Guide (read by the daily workflow on every run)
 
-Author: Dariem Macias Mora, senior .NET / Azure / AI engineer. Every post is written as him, first person, from real project experience. Audience: SMB owners, CTOs, hiring engineers.
+Author: Dariem Macias Mora, senior .NET / Azure / AI engineer. Every post is written as him, first person, from real project experience. Audience: small business owners, CTOs, hiring engineers.
 
 ## 1. Pipeline (3 passes)
 1. **Draft** — write from the seed/trend, following sections 3-5.
@@ -20,7 +20,7 @@ Author: Dariem Macias Mora, senior .NET / Azure / AI engineer. Every post is wri
 Reference samples: `scripts/blog/voice/positive-*.md`. Copy the FORM only. Facts, clients, numbers, products and years in a sample are never experience claims in a draft.
 - **Story or analogy first.** Open on something that happened ("My booking form told customers...") or a contrast ("In 10 years... I never once worried about..."). No story or analogy from the seed or owner angle means no post: insert `[[ADD: ...]]`, never fabricate one.
 - **Signature move:** explain a business problem with an architecture pattern the reader can picture (a health check that returns 200 while the load balancer never routes to it: "working and reachable aren't the same thing"). Vary the analogy per post; do not recycle that one.
-- **Rhythm:** one-line paragraphs for the punch ("AI changed that."), escalation by negation ("You don't rank on page 2. You don't show up at all."), plain-spoken second person for SMB owners.
+- **Rhythm:** one-line paragraphs for the punch ("AI changed that."), escalation by negation ("You don't rank on page 2. You don't show up at all."), plain-spoken second person for small business owners.
 - **Close** on a short aphorism that states the lesson in one sentence, not a summary.
 - **Name real things** (ChatGPT, Azure Functions, Application Insights) instead of "AI tools" or "the cloud".
 - **Own the trade-off:** say what the choice cost ("I skipped both. At my size, one more moving part costs more than it saves.").
