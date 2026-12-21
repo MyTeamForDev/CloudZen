@@ -1,0 +1,33 @@
+# CloudZen — AI automation, modernization and custom software for small businesses
+
+CloudZen is a Miami-based technology consultancy founded by Senior Software Engineer Dariem C. Macias, offering AI automation, system modernization, and custom software development for small businesses under flat-fee project pricing.
+
+We build custom automation tools designed around your daily routine, whether you run a clinic, agency, hospitality venue, retail store, or any local small business. One partner, clear communication, and outcomes you can measure.
+
+## What CloudZen does
+
+- System modernization: moving outdated systems to modern platforms in stages, so the business keeps running.
+- Smart automation: handling repetitive tasks such as booking, follow-ups and data entry.
+- Cloud migration: moving operations online securely so work is reachable from anywhere.
+- Custom software development: tools built around your daily routine instead of a generic template.
+- AI-powered solutions: chatbots, booking flows and dashboards that remove manual steps.
+
+## How pricing works
+
+CloudZen charges one flat project fee instead of hourly retainers. After a free 30-minute consultation you receive a written proposal with a fixed price based on the project scope. Details are on the Services and FAQ pages.
+
+## How a project runs
+
+- Discover: a free consultation about your business, goals and pain points.
+- Build: design and development in short stages, with weekly check-ins.
+- Launch and Grow: deployment, team training and ongoing support.
+
+## Who is behind CloudZen
+
+Dariem C. Macias is a Senior Software Engineer in Miami, Florida, with more than ten years in enterprise .NET and Azure. At Miami-Dade County Public Schools he leads the modernization of systems used across 300+ schools. You work with him directly, not a sales layer.
+
+---
+
+Written by [Dariem C. Macias](https://www.linkedin.com/in/dariemcarlos/), Senior Software Engineer. Last updated 2026-12-21.
+
+Canonical page: https://www.cloud-zen.net/

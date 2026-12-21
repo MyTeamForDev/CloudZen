@@ -1,0 +1,49 @@
+# CloudZen frequently asked questions
+
+Answers to common questions about CloudZen's technology consulting services, pricing, process and how to work with us.
+
+## What does CloudZen do?
+
+CloudZen helps small businesses modernize their technology. We build custom systems, migrate to the cloud, automate workflows and create data dashboards, so you can focus on growing your business instead of wrestling with outdated tools.
+
+## How does the Build & Grow model work?
+
+There are three stages. Discover: we learn about your business, goals and pain points in a free consultation. Build: we design and develop your solution in short stages, with weekly check-ins. Launch & Grow: we deploy, train your team and provide ongoing support as your business evolves.
+
+## How much do your services cost?
+
+CloudZen uses a flat-fee project model with no hourly surprises. After your free consultation we provide a clear proposal with a fixed price based on your project scope. The initial consultation is always free with no obligation.
+
+## How do I get started?
+
+Book a free 30-minute consultation on the contact page. We discuss your needs, answer your questions and outline how we can help, with no commitment. You can also email cloudzen.inc@gmail.com and we respond within 24 hours.
+
+## What technologies do you use?
+
+We work with modern, proven technologies including .NET, Blazor, Azure cloud services, PostgreSQL and AI-powered tools. We are technology-agnostic and choose the best tools for your specific needs.
+
+## How long do projects typically take?
+
+It depends on scope. A small automation or dashboard takes 2 to 4 weeks, a system modernization 1 to 3 months, and a full custom platform 3 to 6 months. Every project is broken into short stages so you see progress weekly.
+
+## Do you offer ongoing support after launch?
+
+Yes. After launch we offer ongoing support and maintenance to keep your system running smoothly, and we can iterate on your solution as your business grows and its needs evolve.
+
+## What industries do you work with?
+
+We work across industries, focusing on small businesses that need better technology without a full IT department. We have helped companies in professional services, logistics, healthcare administration, retail operations and more.
+
+## Is my data secure?
+
+We take security seriously. The website uses HTTPS encryption and strict security headers, and all secrets are managed through Azure Key Vault. We follow industry best practices for input validation, rate limiting and data protection. See the Privacy Policy for details.
+
+## What if I'm not sure what I need?
+
+That is what the free consultation is for. Many clients start with a feeling that things could be better, and we help identify the specific improvements with the biggest impact. No jargon, no pressure, just a conversation about your goals.
+
+---
+
+Written by [Dariem C. Macias](https://www.linkedin.com/in/dariemcarlos/), Senior Software Engineer. Last updated 2026-12-21.
+
+Canonical page: https://www.cloud-zen.net/faq
