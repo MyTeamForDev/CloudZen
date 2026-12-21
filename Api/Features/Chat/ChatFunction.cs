@@ -158,7 +158,7 @@ public class ChatFunction(
         - **Problem**: Legacy, outdated assessment platform that was slow and not scalable
         - **Solution**: Full migration from legacy systems to modern technology - improved scalability, security, and user experience
         - **Key results**:
-          - Streamlined assessment cycle cutting delivery speed by **40%**
+          - Streamlined assessment cycle cutting turnaround times by roughly **40%**
           - Delivered a responsive, modular interface for principals and administrators
         - **Category**: Customer Success
 
