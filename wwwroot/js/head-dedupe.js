@@ -1,16 +1,16 @@
 // Blazor's HeadOutlet appends page tags after the static ones in index.html, so
 // every SPA route would carry two descriptions, two og:title, and so on. The
 // static tags stay in the file for crawlers that do not run JS (LinkedIn,
-// Facebook); once the app renders, this script makes the page's tags win.
+// Facebook, and shells that carry their own canonical); once the app renders, this script makes the page's tags win.
 (function () {
     'use strict';
 
-    var SELECTOR = 'meta[name="description"], meta[name="robots"], meta[property^="og:"], meta[name^="twitter:"]';
+    var SELECTOR = 'meta[name="description"], meta[name="robots"], meta[property^="og:"], meta[name^="twitter:"], link[rel="canonical"]';
     var head = document.head;
     var statics = [];
 
     function keyOf(el) {
-        return el.getAttribute('property') || el.getAttribute('name');
+        return el.tagName === 'LINK' ? 'canonical' : (el.getAttribute('property') || el.getAttribute('name'));
     }
 
     Array.prototype.forEach.call(head.querySelectorAll(SELECTOR), function (el) {
@@ -37,7 +37,7 @@
     function reconcile() {
         var staticDescription = statics.filter(function (s) { return s.key === 'description'; })[0];
         var pageDescription = pageTagFor('description');
-        var canonical = head.querySelector('link[rel="canonical"]');
+        var canonical = pageTagFor('canonical') || (statics.filter(function (s) { return s.key === 'canonical'; })[0] || {}).el;
         var ctx = {
             description: pageDescription ? pageDescription.getAttribute('content') : (staticDescription && staticDescription.original),
             canonical: canonical ? canonical.getAttribute('href') : null
@@ -49,6 +49,7 @@
                 return;
             }
             if (!s.el.parentNode) head.insertBefore(s.el, head.firstChild);
+            if (s.key === 'canonical') return; // href, not content: keep the static one as is
             var derive = DERIVED[s.key];
             var value = derive ? derive(ctx) : null;
             s.el.setAttribute('content', value || s.original);

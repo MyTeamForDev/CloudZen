@@ -1,7 +1,7 @@
 // Static SEO shell + SWA route + sitemap entry for one blog post (crawlers do not run WASM).
 // Spec: docs/specs/blog-og-shell.md. Dependency-free, idempotent.
-// CLI: node scripts/blog/og-shell.mjs <slug>
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+// CLI: node scripts/blog/og-shell.mjs <slug> | --all (rebuild existing shells from index.html)
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const SITE = "https://www.cloud-zen.net";
@@ -14,7 +14,7 @@ const escapeAttr = (value) =>
 /** Replace exactly one tag matching `pattern`; throw if index.html drifted. */
 function swapTag(html, pattern, replacement, label) {
   if (!pattern.test(html)) throw new Error(`og-shell: tag not found in index.html: ${label}`);
-  return html.replace(pattern, () => replacement);
+  return html.replace(pattern, typeof replacement === "function" ? replacement : () => replacement);
 }
 
 /**
@@ -31,8 +31,14 @@ export function buildShell({ slug, title, excerpt, publishedUtc, image = FALLBAC
 
   let html = indexHtml;
   html = swapTag(html, /<title>[^<]*<\/title>/, `<title>${t.replace(/&quot;/g, '"')}</title>`, "title");
+  // index.html carries no static canonical (the app's per-page canonical wins), so a shell
+  // adds its own for crawlers that skip JS. Replace one if it is ever present, else insert.
+  const canonicalTag = `<link rel="canonical" href="${url}" />`;
+  const canonicalPattern = /<link rel="canonical" href="[^"]*" \/>/;
   html = swapTag(html, m("name", "description"), `<meta name="description" content="${d}" />`, "description");
-  html = swapTag(html, /<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${url}" />`, "canonical");
+  html = canonicalPattern.test(html)
+    ? html.replace(canonicalPattern, () => canonicalTag)
+    : swapTag(html, m("name", "description"), (tag) => `${tag}\n    ${canonicalTag}`, "description (canonical anchor)");
   html = swapTag(
     html,
     m("property", "og:type"),
@@ -117,7 +123,23 @@ export function pickImage(slug, exists = existsSync) {
   return exists(`wwwroot${cover}`) ? { path: cover, alt: "" } : FALLBACK_IMAGE;
 }
 
+/** Rebuild every existing post shell from the current index.html (run when index.html changes). */
+function regenerateAll() {
+  const indexHtml = readFileSync("wwwroot/index.html", "utf8");
+  for (const file of readdirSync("wwwroot/blog-og")) {
+    const slug = file.replace(/\.html$/, "");
+    const markdown = `wwwroot/blog-content/${slug}.md`;
+    if (!file.endsWith(".html") || !existsSync(markdown)) continue; // blog.html is the index shell
+    const front = parseFrontMatter(readFileSync(markdown, "utf8"));
+    const image = pickImage(slug);
+    if (image !== FALLBACK_IMAGE) image.alt = front.title;
+    writeFileSync(`wwwroot/blog-og/${file}`, buildShell({ slug, ...front, image }, indexHtml));
+    console.log(`og-shell: regenerated wwwroot/blog-og/${file}`);
+  }
+}
+
 function main(slug) {
+  if (slug === "--all") return regenerateAll();
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug ?? "")) throw new Error("usage: node scripts/blog/og-shell.mjs <slug>");
   const front = parseFrontMatter(readFileSync(`wwwroot/blog-content/${slug}.md`, "utf8"));
   for (const key of ["title", "excerpt", "publishedUtc"]) {
