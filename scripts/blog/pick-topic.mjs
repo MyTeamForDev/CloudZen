@@ -45,6 +45,14 @@ export function pickTopic(pillars, existingTitles, isoWeekday) {
   return topic ? { status: "ok", pillar: pillar.id, topic } : { status: "exhausted", pillar: pillar.id };
 }
 
+// Publishes Mon/Wed/Fri (3 per week); the 5 pillars rotate across those slots so none is starved.
+export function pillarKeyFor(date) {
+  const slot = { 1: 0, 3: 1, 5: 2 }[date.getUTCDay()];
+  if (slot === undefined) return 0;
+  const mondayAlignedWeek = Math.floor((date.getTime() / 86_400_000 + 3) / 7);
+  return ((mondayAlignedWeek * 3 + slot) % 5) + 1;
+}
+
 function existingTitles() {
   return readdirSync(CONTENT_DIR)
     .filter((file) => file.endsWith(".md"))
@@ -56,10 +64,9 @@ function setOutput(name, value) {
 }
 
 if (process.argv[1]?.endsWith("pick-topic.mjs")) {
-  const isoWeekday = new Date().getUTCDay() || 7;
-  const result = pickTopic(parseTopics(readFileSync(TOPICS_PATH, "utf8")), existingTitles(), isoWeekday);
+  const result = pickTopic(parseTopics(readFileSync(TOPICS_PATH, "utf8")), existingTitles(), pillarKeyFor(new Date()));
   if (result.status === "no-pillar") {
-    console.log("::notice::No pillar for today (weekend); nothing to draft.");
+    console.log("::notice::No pillar for today (not a Mon/Wed/Fri slot); nothing to draft.");
     setOutput("skip", "true");
   } else if (result.status === "exhausted") {
     console.error(`Topic pool for pillar ${result.pillar} is exhausted: add ideas to ${TOPICS_PATH}.`);
