@@ -100,3 +100,20 @@ test("FAQ answers: links in HTML and markdown, plain text in FAQPage JSON-LD", (
   assert.ok(answers.includes("OWASP Top 10") && !/\]\(https/.test(answers));
   assert.ok(renderMarkdown(faq).includes("[OWASP Top 10](https://owasp.org/www-project-top-ten/)"));
 });
+
+// The visible Blazor FAQ (LandingFaqContent.cs) must match the FAQPage JSON-LD source in routes.json.
+test("visible Blazor FAQ matches routes.json for / and /services", () => {
+  const cs = readFileSync("Features/Landing/Models/LandingFaqContent.cs", "utf8");
+  const pairsOf = (property) => {
+    const block = cs.match(new RegExp(`${property} \\{ get; \\} =\\s*\\[([\\s\\S]*?)\\n    \\];`));
+    assert.ok(block, `${property} block not found`);
+    const literal = '"((?:[^"\\\\]|\\\\.)*)"';
+    const entry = new RegExp(`new\\(${literal},\\s*${literal}\\)`, "g");
+    return [...block[1].matchAll(entry)].map((m) => ({ q: JSON.parse(`"${m[1]}"`), a: JSON.parse(`"${m[2]}"`) }));
+  };
+  for (const [path, property] of [["/", "Home"], ["/services", "Services"]]) {
+    const expected = routes.find((r) => r.path === path).faq;
+    assert.ok(expected?.length, `${path} has no faq in routes.json`);
+    assert.deepEqual(pairsOf(property), expected.map(({ q, a }) => ({ q, a })), `${path} FAQ out of sync`);
+  }
+});

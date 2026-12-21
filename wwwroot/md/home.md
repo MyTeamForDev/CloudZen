@@ -28,6 +28,22 @@ CloudZen charges one flat project fee instead of hourly retainers. After a free 
 
 Dariem C. Macias is a Senior Software Engineer in Miami, Florida, with more than ten years in enterprise [.NET](https://dotnet.microsoft.com/) and [Azure](https://azure.microsoft.com/en-us). At Miami-Dade County Public Schools he leads the modernization of systems used across 300+ schools. His career history is on his LinkedIn profile. You work with him directly, not a sales layer.
 
+## What does CloudZen do?
+
+CloudZen is a Miami-based consultancy that offers AI automation, system modernization, cloud migration and custom software development for small businesses, under flat-fee project pricing.
+
+## Who is CloudZen for?
+
+Small businesses such as clinics, agencies, hospitality venues and retail stores that need better technology without a full IT department. You work directly with founder Dariem C. Macias, not a sales layer.
+
+## Does CloudZen build custom software and AI automation?
+
+Yes. CloudZen builds custom tools around your daily routine and AI-powered solutions such as chatbots, booking flows and dashboards that remove manual steps. The usual stack is .NET, Blazor and Azure, chosen per project.
+
+## How much does CloudZen cost?
+
+CloudZen charges one flat project fee instead of hourly retainers. After a free 30-minute consultation you receive a written proposal with a fixed price based on the project scope, so the total is known before work starts.
+
 ---
 
 Written by Dariem C. Macias, Senior Software Engineer. Last updated 2026-12-21.

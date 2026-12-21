@@ -2,9 +2,15 @@
   {
     "path": "/", "file": "home",
     "modified": "2026-12-21",
-    "title": "CloudZen — Smart Technology Solutions for Growing Businesses",
-    "description": "CloudZen empowers small businesses with smart, scalable technology solutions. We modernize systems, automate workflows, and deliver practical AI — so you can focus on growing.",
+    "title": "CloudZen — AI Automation & Custom Software for Small Businesses in Miami",
+    "description": "Miami consultancy for small businesses: AI automation, custom software development, system modernization and cloud migration, all for one flat project fee.",
     "h1": "CloudZen — AI automation, modernization and custom software for small businesses",
+    "faq": [
+      { "q": "What does CloudZen do?", "a": "CloudZen is a Miami-based consultancy that offers AI automation, system modernization, cloud migration and custom software development for small businesses, under flat-fee project pricing." },
+      { "q": "Who is CloudZen for?", "a": "Small businesses such as clinics, agencies, hospitality venues and retail stores that need better technology without a full IT department. You work directly with founder Dariem C. Macias, not a sales layer." },
+      { "q": "Does CloudZen build custom software and AI automation?", "a": "Yes. CloudZen builds custom tools around your daily routine and AI-powered solutions such as chatbots, booking flows and dashboards that remove manual steps. The usual stack is .NET, Blazor and Azure, chosen per project." },
+      { "q": "How much does CloudZen cost?", "a": "CloudZen charges one flat project fee instead of hourly retainers. After a free 30-minute consultation you receive a written proposal with a fixed price based on the project scope, so the total is known before work starts." }
+    ],
     "body": [
       "CloudZen is a Miami-based technology consultancy founded by Senior Software Engineer Dariem C. Macias, offering AI automation, system modernization, and custom software development for small businesses under flat-fee project pricing.",
       "We build custom automation tools designed around your daily routine, whether you run a clinic, agency, hospitality venue, retail store, or any local small business. One partner, clear communication, and outcomes you can measure."
@@ -42,9 +48,16 @@
   {
     "path": "/services", "file": "services",
     "modified": "2026-12-21",
-    "title": "Services — CloudZen | Technology Solutions, Automation & System Modernization",
-    "description": "CloudZen handles your technology so you can focus on growing. We offer system modernization, smart automation, cloud migration, custom software, and AI-powered solutions for growing businesses.",
+    "title": "CloudZen Services — AI Automation, Custom Software & Cloud Migration",
+    "description": "CloudZen offers AI automation, custom software development, system modernization and cloud migration for small businesses, priced as one flat project fee.",
     "h1": "CloudZen services: modernization, automation, cloud migration, custom software and AI",
+    "faq": [
+      { "q": "How much does custom software or automation cost?", "a": "CloudZen uses a flat-fee project model with no hourly billing and no retainers. After a free consultation you receive a proposal with a fixed price based on your project scope." },
+      { "q": "How long does a project take?", "a": "A small automation or dashboard takes 2 to 4 weeks, a system modernization 1 to 3 months, and a full custom platform 3 to 6 months. Every project is split into short stages with weekly progress." },
+      { "q": "Can CloudZen modernize an old system without stopping the business?", "a": "Yes. CloudZen moves outdated systems to modern platforms in stages, so the business keeps running while it improves." },
+      { "q": "What technologies does CloudZen use?", "a": "CloudZen works with .NET, Blazor, Azure cloud services, PostgreSQL and AI-powered tools, and picks the tools that fit your needs." },
+      { "q": "Where is CloudZen based?", "a": "CloudZen is based in Miami, Florida, and was founded by Senior Software Engineer Dariem C. Macias." }
+    ],
     "body": [
       "CloudZen handles your technology so you can focus on growing. Core solutions: system modernization, smart automation, cloud migration, custom software development and AI-powered solutions, all priced as a flat project fee."
     ],

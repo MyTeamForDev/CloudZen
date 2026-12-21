@@ -62,6 +62,26 @@ Timelines depend on scope. Every project is split into short stages with weekly 
 
 CloudZen works with [.NET](https://dotnet.microsoft.com/), [Blazor](https://learn.microsoft.com/aspnet/core/blazor/), [Azure](https://azure.microsoft.com/en-us) cloud services, PostgreSQL and AI-powered tools, and picks the tools that fit your needs.
 
+## How much does custom software or automation cost?
+
+CloudZen uses a flat-fee project model with no hourly billing and no retainers. After a free consultation you receive a proposal with a fixed price based on your project scope.
+
+## How long does a project take?
+
+A small automation or dashboard takes 2 to 4 weeks, a system modernization 1 to 3 months, and a full custom platform 3 to 6 months. Every project is split into short stages with weekly progress.
+
+## Can CloudZen modernize an old system without stopping the business?
+
+Yes. CloudZen moves outdated systems to modern platforms in stages, so the business keeps running while it improves.
+
+## What technologies does CloudZen use?
+
+CloudZen works with .NET, Blazor, Azure cloud services, PostgreSQL and AI-powered tools, and picks the tools that fit your needs.
+
+## Where is CloudZen based?
+
+CloudZen is based in Miami, Florida, and was founded by Senior Software Engineer Dariem C. Macias.
+
 ---
 
 Written by Dariem C. Macias, Senior Software Engineer. Last updated 2026-12-21.
