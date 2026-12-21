@@ -26,10 +26,10 @@ CloudZen charges one flat project fee instead of hourly retainers. After a free 
 
 ## Who is behind CloudZen
 
-Dariem C. Macias is a Senior Software Engineer in Miami, Florida, with more than ten years in enterprise [.NET](https://dotnet.microsoft.com/) and [Azure](https://azure.microsoft.com/en-us). At Miami-Dade County Public Schools he leads the modernization of systems used across 300+ schools. His career history is on his [LinkedIn profile](https://www.linkedin.com/in/dariemcarlos/). You work with him directly, not a sales layer.
+Dariem C. Macias is a Senior Software Engineer in Miami, Florida, with more than ten years in enterprise [.NET](https://dotnet.microsoft.com/) and [Azure](https://azure.microsoft.com/en-us). At Miami-Dade County Public Schools he leads the modernization of systems used across 300+ schools. His career history is on his LinkedIn profile. You work with him directly, not a sales layer.
 
 ---
 
-Written by [Dariem C. Macias](https://www.linkedin.com/in/dariemcarlos/), Senior Software Engineer. Last updated 2026-12-21.
+Written by Dariem C. Macias, Senior Software Engineer. Last updated 2026-12-21.
 
 Canonical page: https://www.cloud-zen.net/

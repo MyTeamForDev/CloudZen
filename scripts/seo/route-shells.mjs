@@ -54,7 +54,7 @@ export function renderStaticContent(route) {
   }
   for (const item of route.faq ?? []) lines.push(`        <h2>${escapeHtml(item.q)}</h2>`, `        <p>${inline(item.a)}</p>`);
   lines.push(
-    `        <p>Written by <a href="${AUTHOR.linkedin}">${AUTHOR.name}</a>, ${AUTHOR.title}. Last updated <time datetime="${route.modified}">${formatDate(route.modified)}</time>.</p>`,
+    `        <p>Written by ${AUTHOR.name}, ${AUTHOR.title}. Last updated <time datetime="${route.modified}">${formatDate(route.modified)}</time>.</p>`,
     '        <p>Plain-text versions: <a href="/llms.txt">llms.txt</a>, <a href="/llms-full.txt">llms-full.txt</a>.</p>',
     "        <ul>", ...nav, "        </ul>",
     "    </main>",
@@ -111,7 +111,7 @@ export function renderMarkdown(route) {
   for (const item of route.faq ?? []) out.push(`## ${item.q}`, "", item.a, "");
   out.push(
     "---", "",
-    `Written by [${AUTHOR.name}](${AUTHOR.linkedin}), ${AUTHOR.title}. Last updated ${route.modified}.`, "",
+    `Written by ${AUTHOR.name}, ${AUTHOR.title}. Last updated ${route.modified}.`, "",
     `Canonical page: ${url}`, "",
   );
   return out.join("\n");
