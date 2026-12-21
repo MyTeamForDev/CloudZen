@@ -544,12 +544,12 @@ public class ProjectService : IProjectService
             {
                 Name = "WPBT Modernization:Scalable Assessment Services for MDCPS",
                 Status = "Completed",
-                Description = "Modernized WPBT Assessment Services platform for MDCPS by migrating from legacy ASP.NET Web Forms to modular ASP.NET Core architecture, enhancing scalability, security, and user experience while accelerating assessment cycles by 50%",
+                Description = "Modernized WPBT Assessment Services platform for MDCPS by migrating from legacy ASP.NET Web Forms to modular ASP.NET Core architecture, enhancing scalability, security, and user experience while accelerating assessment cycles by 40%",
                 TechStack = new[] { "LinQ", "T-SQL Server", "EF", "BootStrap", "ASP.NET Web-Form", ".NET Core",".NET 8", "C#" },
                 Progress = 100,
                 Results = new List<string>
                 {
-                    "Streamlined assessment cycle cutting turnaround times by roughly 50%.",
+                    "Streamlined assessment cycle cutting turnaround times by roughly 40%.",
                     "Delivered a responsive, modular interface for principals and administrators.",
                     "Enhanced traceability and precision in assessment records, minimizing errors and boosting confidence in reporting.",
                     "Supported increasing teachers and program volumes without performance degradation, ensuring long-term viability.",
@@ -579,7 +579,7 @@ public class ProjectService : IProjectService
                 Progress = 100,
                 Results = new List<string>
                 {
-                    "Streamlined SAP Data Ingestion by 70% Runtime Reduction through Delta Processing.",
+                    "Cut the SAP master-data job from 12 hours to 10 seconds (about 98.6% faster) through delta processing.",
                     "Resolved performance bottlenecks in the downstream Data Warehouse (DW)",
                     "Scales-Out efficiently with large datasets",
                     "Modular SSIS Architecture for Scalable, Audit-Compliant SAP ETL.",

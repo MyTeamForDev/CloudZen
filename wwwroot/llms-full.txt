@@ -25,6 +25,8 @@ B.Sc. Computer Science Engineering, Universidad de las Ciencias Informáticas, 2
 
 ## Results
 
+Figures below come from my enterprise work at Miami-Dade County Public Schools, as stated on my résumé. Baselines are internal and not public.
+
 - SAP master-data job: 12 hours to 10 seconds (ABAP and SSIS delta pipeline, about 98.6% faster).
 - Web Forms to .NET Core on Azure: production incidents down 80% (WPBT and WPBC migrated off legacy Web Forms).
 - Bugs down 90% and onboarding down 75% with xUnit and Moq test coverage plus Swagger documentation.
