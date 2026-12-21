@@ -4,50 +4,62 @@
 User-agent: *
 Allow: /
 Disallow: /manage-appointment
+Disallow: /tickets
 
 # AI search and answer engines (explicitly allowed so they can cite the site)
 User-agent: GPTBot
 Allow: /
 Disallow: /manage-appointment
+Disallow: /tickets
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /manage-appointment
+Disallow: /tickets
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /manage-appointment
+Disallow: /tickets
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /manage-appointment
+Disallow: /tickets
 
 User-agent: Claude-SearchBot
 Allow: /
 Disallow: /manage-appointment
+Disallow: /tickets
 
 User-agent: Claude-User
 Allow: /
 Disallow: /manage-appointment
+Disallow: /tickets
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /manage-appointment
+Disallow: /tickets
 
 User-agent: Perplexity-User
 Allow: /
 Disallow: /manage-appointment
+Disallow: /tickets
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /manage-appointment
+Disallow: /tickets
 
 User-agent: Applebot-Extended
 Allow: /
 Disallow: /manage-appointment
+Disallow: /tickets
 
 User-agent: Bingbot
 Allow: /
 Disallow: /manage-appointment
+Disallow: /tickets
 
 Sitemap: https://www.cloud-zen.net/sitemap.xml
