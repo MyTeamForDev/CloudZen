@@ -44,13 +44,11 @@
     <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png" />
     <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
     <link href="CloudZen.styles.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/tailwind.css" />
     <link href="manifest.webmanifest" rel="manifest" />
+    <link rel="preload" as="image" href="/images/hero-ai-illustration.avif" type="image/avif" media="(min-width: 768px)" fetchpriority="high" />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous" media="print" onload="this.media='all'" />
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -140,78 +138,6 @@
                 return defaultUri;
             }
         });
-    </script>
-    <!-- Tailwind CSS CDN — SRI not feasible (JIT compiler output varies). Consider a build pipeline for production hardening. -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Tailwind CSS Custom Configuration -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        // custome palette
-                        "teal-cyan-aqua": {
-                            50: "#DAF6F9",  // Very light cyan
-                            100: "#B8EFF4", // Light cyan
-                            200: "#89D6DC", // Medium cyan
-                            300: "#78BCC2", // Teal
-                            400: "#659FA5", // Darker teal
-                            500: "#538488", // Teal-gray
-                            600: "#40676B", // Dark teal-gray
-                            700: "#2F4E51", // Very dark teal
-                            800: "#1F3638", // Almost black teal
-                            900: "#0F1E1F", // Nearly black
-                            950: "#081314"  // Almost pure black
-                        },
-                        // Ember orange — overrides Tailwind default so every orange-* utility follows the brand
-                        orange: {
-                            50: "#FFF3EC",
-                            100: "#FFE3D2",
-                            200: "#FFC7A6",
-                            300: "#F9A47A",
-                            400: "#F0642A",  // primary CTA
-                            500: "#E25A1F",  // hover
-                            600: "#C24A15",
-                            700: "#9A3A10",
-                        },
-                        // CloudZen brand colors custome pallete
-                        'cloudzen-teal': '#61C2C8',
-                        'cloudzen-teal-hover': '#74b7bb',
-                        'cloudzen-teal-light': '#76cbd2',
-                        'cloudzen-blue': '#1b6ec2',
-                        'cloudzen-blue-dark': '#1861ac',
-                        'cloudzen-blue-focus': '#258cfb',
-                        'cloudzen-steel': {
-                            DEFAULT: '#2c194d',
-                            hover: '#4a3270',
-                        },
-                    },
-                    fontFamily: {
-                        'ibm-plex': ['IBM Plex Sans', 'Arial', 'Helvetica', 'sans-serif'],
-                        'helvetica': ['Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
-                    },
-                    keyframes: {
-                        'fade-up': {
-                            '0%': { opacity: '0', transform: 'translateY(20px)' },
-                            '100%': { opacity: '1', transform: 'none' },
-                        },
-                        'fade-in': {
-                            '0%': { opacity: '0' },
-                            '100%': { opacity: '1' },
-                        },
-                        'scale-in': {
-                            '0%': { opacity: '0', transform: 'scale(0.94)' },
-                            '100%': { opacity: '1', transform: 'none' },
-                        },
-                    },
-                    animation: {
-                        'fade-up': 'fade-up 0.7s cubic-bezier(0.16,1,0.3,1) forwards',
-                        'fade-in': 'fade-in 0.6s ease-out forwards',
-                        'scale-in': 'scale-in 0.5s cubic-bezier(0.16,1,0.3,1) forwards',
-                    },
-                }
-            }
-        }
     </script>
     <!-- Service Worker Registration( Service worker is used for PWA features), allowing the app to work offline -->
     <script>
