@@ -35,21 +35,10 @@ public sealed partial class BlogPostPage
         get
         {
             BlogPost post = _post!;
-            var author = new Dictionary<string, object>
-            {
-                ["@type"] = "Person",
-                ["@id"] = $"{SiteOrigin}/#dariem",
-                ["name"] = "Dariem C. Macias",
-                ["url"] = $"{SiteOrigin}/whoiam",
-                ["sameAs"] = new[] { "https://www.linkedin.com/in/dariemcarlos/", "https://github.com/dariemcarlosdev" },
-            };
-            var publisher = new Dictionary<string, object>
-            {
-                ["@type"] = "ProfessionalService",
-                ["@id"] = $"{SiteOrigin}/#org",
-                ["name"] = "CloudZen",
-                ["url"] = $"{SiteOrigin}/",
-            };
+            // Person and ProfessionalService are defined once in the site graph (index.html / shells);
+            // reference them by @id so the rendered DOM has a single node for each.
+            var author = new Dictionary<string, object> { ["@id"] = $"{SiteOrigin}/#dariem" };
+            var publisher = new Dictionary<string, object> { ["@id"] = $"{SiteOrigin}/#org" };
             var posting = new Dictionary<string, object>
             {
                 ["@type"] = "BlogPosting",
