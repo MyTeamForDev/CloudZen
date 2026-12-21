@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildRouteShell, addRoutes } from "./route-shells.mjs";
+import { buildRouteShell, addRoutes, applyStaticContent } from "./route-shells.mjs";
 
 const indexHtml = readFileSync("wwwroot/index.html", "utf8");
 const routes = JSON.parse(readFileSync("scripts/seo/routes.json", "utf8"));
@@ -16,7 +16,7 @@ test("every shell has unique title, one canonical, one h1, one description", () 
     assert.equal(count(html, /<h1>/g), 1, route.path);
     assert.equal(count(html, /<meta name="description"/g), 1, route.path);
     assert.equal(count(html, /<meta property="og:url"/g), 1, route.path);
-    assert.ok(html.includes('<div id="app"></div>'), route.path);
+    assert.ok(html.includes('<div id="app"><!-- seo-static:start -->'), route.path);
   }
   assert.equal(titles.size, routes.length);
 });
@@ -46,4 +46,22 @@ test("addRoutes inserts missing, skips existing, keeps valid JSON", () => {
   assert.equal(addRoutes(once, routes), once);
   const rewrites = JSON.parse(once).routes.filter((r) => r.rewrite.startsWith("/shells/"));
   assert.equal(rewrites.length, routes.length);
+});
+
+test("static content: real text, FAQ pairs, date and JSON-LD live in raw HTML outside <noscript>", () => {
+  const faq = routes.find((r) => r.path === "/faq");
+  const html = buildRouteShell(faq, indexHtml);
+  const main = html.match(/<main class="seo-static"[\s\S]*?<\/main>/)[0];
+  for (const item of faq.faq) assert.ok(main.includes(`<h2>${item.q.replace(/&/g, "&amp;")}</h2>`), item.q);
+  assert.ok(main.includes('<time datetime="2026-12-21">December 21, 2026</time>'));
+  assert.ok(!/<noscript>\s*<h1>/.test(html));
+  const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const types = ld["@graph"].map((n) => n["@type"]);
+  assert.ok(types.includes("FAQPage") && types.includes("WebPage"));
+  assert.equal(ld["@graph"].find((n) => n["@type"] === "FAQPage").mainEntity.length, faq.faq.length);
+});
+
+test("applyStaticContent is idempotent", () => {
+  const once = applyStaticContent(indexHtml, routes[0]);
+  assert.equal(applyStaticContent(once, routes[0]), once);
 });
