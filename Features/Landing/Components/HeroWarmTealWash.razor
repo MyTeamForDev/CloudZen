@@ -1,21 +1,21 @@
     @* ══════════════════════════════════════════════════════════════
    WarmTealWash Component — Hero section with white left side,
-   single column, no illustration.
+   AI automation illustration on the white right side.
    Premium pass: staggered entrance choreography, gradient accent
    headlialsone, CTA glow + shimmer, floating illustration with radial
    glow, responsive stacking. Respects prefers-reduced-motion.
    ══════════════════════════════════════════════════════════════ *@
 
-<section class="warm-teal-wash relative min-h-[70vh] lg:min-h-[85vh] flex flex-col overflow-hidden">
-    <div class="w-full flex flex-col items-center md:items-start justify-center px-8 md:px-12 lg:pl-36 lg:pr-16 xl:pl-32 py-12 md:py-16 relative bg-white flex-1">
-        <div class="relative z-10 max-w-4xl text-center md:text-left">
+<section class="warm-teal-wash relative min-h-[70vh] lg:min-h-[85vh] flex flex-col md:flex-row overflow-hidden">
+    <div class="w-full md:w-1/2 shrink-0 flex flex-col items-center md:items-start justify-center px-8 md:pl-12 md:pr-8 lg:pl-36 lg:pr-16 xl:pl-32 xl:pr-12 py-12 md:py-10 relative bg-white">
+        <div class="relative z-10 max-w-lg text-center md:text-left">
             @* Headline: the outcome for any local service business *@
-            <h1 class="text-4xl sm:text-5xl leading-[1.1] mb-6 tracking-tight">
+            <h1 class="text-4xl sm:text-5xl md:text-3xl lg:text-4xl leading-[1.1] mb-6 tracking-tight">
                 <span class="entrance entrance-2 block font-bold text-gray-900">Answer, quote and follow up with every customer,</span>
                 <span class="entrance entrance-3 block font-bold text-teal-cyan-aqua-600">even when you're busy with another.</span>
             </h1>
 
-            <p class="entrance entrance-4 text-lg lg:text-xl text-gray-500 leading-relaxed mb-10 max-w-2xl">
+            <p class="entrance entrance-4 text-lg lg:text-xl text-gray-500 leading-relaxed mb-10">
                 We build custom automation for local service businesses: clinics, contractors, barbershops, restaurants and retail. One partner, clear communication, one flat project fee.
             </p>
 
@@ -38,5 +38,20 @@
                 </a>
             </div>
         </div>
+    </div>
+
+    @* ── Right Side: AI illustration (md and up) ── *@
+    <div class="warm-panel w-full md:w-1/2 shrink-0 relative hidden md:flex items-center justify-center overflow-hidden">
+        @* Structured background: subtle teal dot grid, masked to a soft ellipse *@
+        <div class="hero-grid-pattern" aria-hidden="true"></div>
+
+        <picture class="contents">
+            <source srcset="/images/hero-ai-illustration.avif" type="image/avif" />
+            <img src="/images/hero-ai-illustration.webp"
+                 alt="AI automation workflow illustration"
+                 class="relative z-10 w-full object-contain animate-float-warm"
+                 width="640" height="427" loading="eager" fetchpriority="high" decoding="async" />
+        </picture>
+        <div class="hero-image-fade-overlay"></div>
     </div>
 </section>
