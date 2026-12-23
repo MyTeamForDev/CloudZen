@@ -155,7 +155,7 @@ CloudZen is one site, but several parts run as self-contained sub-applications o
 - [x] **Azure Application Insights** (`Microsoft.ApplicationInsights.WorkerService` 2.23.0) - Real-time monitoring and telemetry with adaptive sampling
 
 ### External APIs
-- [x] **Anthropic Claude API** - Chatbot backend on `claude-sonnet-5-5` (server-side knowledge base and system prompt). The blog generator uses `claude-haiku-5-5` by default (repo variable `BLOG_MODEL`) with a separate key and spend-capped workspace
+- [x] **Anthropic Claude API** - Chatbot backend on `claude-haiku-5-5` (low effort, cached system prompt; model overridable via the `ANTHROPIC_MODEL` app setting; server-side knowledge base and system prompt). The blog generator uses `claude-haiku-5-5` by default (repo variable `BLOG_MODEL`) with a separate key and spend-capped workspace
 - [x] **n8n** - Booking workflow (webhook target of `BookAppointment`). Configured via `N8N_WEBHOOK_URL` on the Function App
 - [x] **Telegram Bot API** - Blog alerts (draft ready, failed, published) sent from GitHub Actions
 
