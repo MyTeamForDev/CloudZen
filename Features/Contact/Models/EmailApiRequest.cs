@@ -32,4 +32,19 @@ public class EmailApiRequest
     /// </summary>
     /// <value>A valid email address format is required.</value>
     public string FromEmail { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Gets or sets the single contact channel of the short proposal form (email or phone).
+    /// </summary>
+    public string? Contact { get; set; }
+
+    /// <summary>
+    /// Gets or sets the offer the visitor chose in the short proposal form.
+    /// </summary>
+    public string? Need { get; set; }
+
+    /// <summary>
+    /// Gets or sets the visitor language code ("en" or "es") from the short proposal form.
+    /// </summary>
+    public string? Language { get; set; }
 }

@@ -24,4 +24,20 @@ public class EmailRequest
     /// The email address of the sender.
     /// </summary>
     public string FromEmail { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Short proposal form only: one contact channel (email, phone or WhatsApp number).
+    /// When <see cref="FromEmail"/> is empty this field is required.
+    /// </summary>
+    public string? Contact { get; set; }
+
+    /// <summary>
+    /// Short proposal form only: the offer the visitor is interested in.
+    /// </summary>
+    public string? Need { get; set; }
+
+    /// <summary>
+    /// Short proposal form only: the visitor's language code ("en" or "es").
+    /// </summary>
+    public string? Language { get; set; }
 }

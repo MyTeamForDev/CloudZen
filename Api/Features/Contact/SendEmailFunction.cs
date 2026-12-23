@@ -147,6 +147,9 @@ public class SendEmailFunction(
                 return new BadRequestObjectResult(new { error = "We couldn't read your message details. Please try again." });
             }
 
+            // Short proposal form: one contact field may be an email or a phone number
+            ApplyContactChannel(emailRequest);
+
             // Validate required fields with security checks
             var validationError = ValidateEmailRequest(emailRequest);
             if (validationError != null)
@@ -249,7 +252,11 @@ public class SendEmailFunction(
         }
 
         // Set Reply-To as the sender from the form
-        message.ReplyTo.Add(new MailboxAddress(InputValidator.SanitizeHtml(emailRequest.FromName), emailRequest.FromEmail));
+        // (phone-only proposal requests have no email, so there is nothing to reply to)
+        if (!string.IsNullOrWhiteSpace(emailRequest.FromEmail))
+        {
+            message.ReplyTo.Add(new MailboxAddress(InputValidator.SanitizeHtml(emailRequest.FromName), emailRequest.FromEmail));
+        }
 
         // Set subject
         message.Subject = InputValidator.SanitizeHtml(emailRequest.Subject);
@@ -312,6 +319,53 @@ public class SendEmailFunction(
         return messageId;
     }
 
+    private static readonly HashSet<string> AllowedNeeds = new(StringComparer.Ordinal)
+    {
+        "start", "grow", "found", "build", "unsure"
+    };
+
+    private static readonly HashSet<string> AllowedLanguages = new(StringComparer.Ordinal) { "en", "es" };
+
+    /// <summary>
+    /// When the short form sends one <c>Contact</c> value and no <c>FromEmail</c>, an email-shaped
+    /// contact becomes <c>FromEmail</c>; anything else stays as a phone number in <c>Contact</c>.
+    /// </summary>
+    private static void ApplyContactChannel(EmailRequest request)
+    {
+        if (!string.IsNullOrWhiteSpace(request.FromEmail) || string.IsNullOrWhiteSpace(request.Contact))
+            return;
+
+        var contact = request.Contact.Trim();
+        if (contact.Contains('@'))
+        {
+            request.FromEmail = contact;
+            request.Contact = null;
+        }
+        else
+        {
+            request.Contact = contact;
+        }
+    }
+
+    /// <summary>Accepts 7 to 15 digits with optional leading +, spaces, dashes, dots and parentheses.</summary>
+    private static bool IsValidPhone(string? phone)
+    {
+        if (string.IsNullOrWhiteSpace(phone) || phone.Length > 30)
+            return false;
+
+        var digits = 0;
+        for (var i = 0; i < phone.Length; i++)
+        {
+            var c = phone[i];
+            if (char.IsAsciiDigit(c)) digits++;
+            else if (c == '+' && i == 0) continue;
+            else if (c is ' ' or '-' or '.' or '(' or ')') continue;
+            else return false;
+        }
+
+        return digits is >= 7 and <= 15;
+    }
+
     /// <summary>
     /// Validates all fields of the email request for security and business rules.
     /// </summary>
@@ -336,10 +390,24 @@ public class SendEmailFunction(
         if (!nameValidation.IsValid)
             return nameValidation.ErrorMessage;
 
-        // Validate email
-        var emailValidation = InputValidator.ValidateEmail(request.FromEmail);
-        if (!emailValidation.IsValid)
-            return emailValidation.ErrorMessage;
+        // Validate the contact channel: a valid email, or a phone number from the short form
+        if (string.IsNullOrWhiteSpace(request.FromEmail))
+        {
+            if (!IsValidPhone(request.Contact))
+                return "Please enter a valid email address or phone number.";
+        }
+        else
+        {
+            var emailValidation = InputValidator.ValidateEmail(request.FromEmail);
+            if (!emailValidation.IsValid)
+                return emailValidation.ErrorMessage;
+        }
+
+        if (request.Need is not null && !AllowedNeeds.Contains(request.Need))
+            return "Please choose one of the listed options.";
+
+        if (request.Language is not null && !AllowedLanguages.Contains(request.Language))
+            return "Please choose one of the listed languages.";
 
         // Validate subject
         var subjectValidation = InputValidator.ValidateTextInput(request.Subject, "Subject", maxLength: 200);
@@ -381,6 +449,7 @@ public class SendEmailFunction(
                 <hr style='border: 1px solid #E5E7EB;' />
                 <p><strong>From:</strong> {safeName}</p>
                 <p><strong>Email:</strong> {safeEmail}</p>
+                {BuildProposalHtml(request)}
                 <p><strong>Subject:</strong> {safeSubject}</p>
                 <hr style='border: 1px solid #E5E7EB;' />
                 <h3 style='color: #374151;'>Message:</h3>
@@ -392,6 +461,31 @@ public class SendEmailFunction(
                     This email was sent from the CloudZen contact form.
                 </p>
             </div>";
+    }
+
+    // Proposal-form details. Contact is validated as a phone number; Need and Language are allowlisted.
+    private static string BuildProposalHtml(EmailRequest request)
+    {
+        var lines = string.Empty;
+        if (!string.IsNullOrWhiteSpace(request.Contact))
+            lines += $"<p><strong>Phone / WhatsApp:</strong> {InputValidator.SanitizeHtml(request.Contact)}</p>";
+        if (!string.IsNullOrWhiteSpace(request.Need))
+            lines += $"<p><strong>Need:</strong> {InputValidator.SanitizeHtml(request.Need)}</p>";
+        if (!string.IsNullOrWhiteSpace(request.Language))
+            lines += $"<p><strong>Language:</strong> {InputValidator.SanitizeHtml(request.Language)}</p>";
+        return lines;
+    }
+
+    private static string BuildProposalText(EmailRequest request)
+    {
+        var lines = string.Empty;
+        if (!string.IsNullOrWhiteSpace(request.Contact))
+            lines += $"Phone / WhatsApp: {request.Contact}\n";
+        if (!string.IsNullOrWhiteSpace(request.Need))
+            lines += $"Need: {request.Need}\n";
+        if (!string.IsNullOrWhiteSpace(request.Language))
+            lines += $"Language: {request.Language}\n";
+        return lines;
     }
 
     /// <summary>
@@ -413,7 +507,7 @@ public class SendEmailFunction(
 =============================
 From: {request.FromName}
 Email: {request.FromEmail}
-Subject: {request.Subject}
+{BuildProposalText(request)}Subject: {request.Subject}
 
 Message:
 {request.Message}
