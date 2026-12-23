@@ -17,7 +17,7 @@
     flex-shrink: 0;
 }
 
-/* Header: round icon, label from lg up. */
+/* Header: round icon, label from xl up (the lg nav is full in Spanish). */
 .wa-link--header {
     justify-content: center;
     min-width: 2.5rem;
@@ -32,7 +32,7 @@
 
 .wa-link--header .wa-label { display: none; }
 
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
     .wa-link--header { padding: 0 1rem; }
     .wa-link--header .wa-label { display: inline; }
 }
