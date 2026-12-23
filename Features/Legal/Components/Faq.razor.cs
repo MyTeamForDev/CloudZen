@@ -87,8 +87,8 @@ public sealed partial class Faq : ComponentBase
         new("Do you offer ongoing support after launch?", builder =>
         {
             builder.AddMarkupContent(0,
-                "<p>Yes. Every project includes <strong>30 days of post-launch support</strong>. After that, support and changes " +
-                "are billed by the hour, always with an estimate before work starts. We can also iterate on your solution " +
+                "<p>Yes. Every project includes <strong>30 days of post-launch support</strong>. After that, support is billed by the hour, and changes follow the same rule as during the project: " +
+                "a fixed price when small, by the hour when they need senior expertise, always with an estimate before work starts. We can also iterate on your solution " +
                 "as your business grows.</p>");
         }),
 

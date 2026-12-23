@@ -28,7 +28,7 @@ It depends on scope. A small automation or dashboard takes 2 to 4 weeks, a syste
 
 ## Do you offer ongoing support after launch?
 
-Yes. Every project includes 30 days of post-launch support. After that, support and changes are billed by the hour, always with an estimate before work starts. We can also iterate on your solution as your business grows.
+Yes. Every project includes 30 days of post-launch support. After that, support is billed by the hour, and changes follow the same rule as during the project: a fixed price when small, by the hour when they need senior expertise, always with an estimate before work starts. We can also iterate on your solution as your business grows.
 
 ## Do I own the code and the cloud accounts?
 
