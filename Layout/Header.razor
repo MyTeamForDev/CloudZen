@@ -8,7 +8,7 @@
         </a>
 
         @* ── Hamburger (mobile) ── *@
-        <button class="md:hidden p-2 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-cyan-aqua-400 @(_isMobileMenuOpen ? "hamburger-open" : "")"
+        <button class="lg:hidden p-2 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-cyan-aqua-400 @(_isMobileMenuOpen ? "hamburger-open" : "")"
                 @onclick="ToggleMobileMenu"
                 aria-label="@(_isMobileMenuOpen ? "Close menu" : "Open menu")"
                 aria-expanded="@_isMobileMenuOpen.ToString().ToLowerInvariant()">
@@ -20,7 +20,7 @@
         </button>
 
         @* ── Desktop nav ── *@
-        <nav class="hidden md:flex items-center gap-7 text-sm" aria-label="Main navigation">
+        <nav class="hidden lg:flex items-center gap-7 text-sm" aria-label="Main navigation">
             @if (IsWhoIAmPage)
             {
                 <a href="#services" data-scroll-to="services" class="nav-link text-teal-cyan-aqua-700 font-semibold tracking-wide hover:text-teal-cyan-aqua-900 transition-colors">Hire me</a>
@@ -38,7 +38,7 @@
         @* ── Mobile nav ── *@
         @if (_isMobileMenuOpen)
         {
-            <nav class="mobile-nav absolute top-full left-0 w-full bg-white backdrop-blur-none flex flex-col items-center gap-5 py-8 md:hidden shadow-[0_4px_16px_rgba(0,0,0,0.10)] border-t border-gray-100 z-50"
+            <nav class="mobile-nav absolute top-full left-0 w-full bg-white backdrop-blur-none flex flex-col items-center gap-5 py-8 lg:hidden shadow-[0_4px_16px_rgba(0,0,0,0.10)] border-t border-gray-100 z-50"
                  aria-label="Mobile navigation">
                 @if (IsWhoIAmPage)
                 {
