@@ -39,15 +39,15 @@ public sealed partial class Faq : ComponentBase
                 "<ol class=\"faq-ordered-list\">" +
                 "<li><strong>Discover</strong> — We learn about your business, goals, and pain points in a free consultation.</li>" +
                 "<li><strong>Build</strong> — We design and develop your solution in short stages, with weekly check-ins so you see progress every step of the way.</li>" +
-                "<li><strong>Launch &amp; Grow</strong> — We deploy, train your team, and provide ongoing support as your business evolves.</li>" +
+                "<li><strong>Launch &amp; Grow</strong> — We deploy, train your team, and include 30 days of post-launch support.</li>" +
                 "</ol>");
         }),
 
         new("How much do your services cost?", builder =>
         {
             builder.AddMarkupContent(0,
-                "<p>We use a <strong>flat-fee project model</strong> — no hourly surprises. After your free consultation, " +
-                "we provide a clear proposal with a fixed price based on your project scope. " +
+                "<p>We use a <strong>flat-fee project model</strong> — no retainers. After your free consultation, " +
+                "we provide a clear proposal with a fixed price based on your project scope. Later changes are priced separately: a fixed price when small, by the hour when they need senior expertise, always with an estimate before work starts. " +
                 "The initial consultation is always free with no obligation.</p>");
         }),
 
@@ -87,8 +87,21 @@ public sealed partial class Faq : ComponentBase
         new("Do you offer ongoing support after launch?", builder =>
         {
             builder.AddMarkupContent(0,
-                "<p>Yes. We don't build and vanish. After launch, we offer ongoing support and maintenance to keep " +
-                "your system running smoothly. We can also iterate on your solution as your business grows and needs evolve.</p>");
+                "<p>Yes. Every project includes <strong>30 days of post-launch support</strong>. After that, support and changes " +
+                "are billed by the hour, always with an estimate before work starts. We can also iterate on your solution " +
+                "as your business grows.</p>");
+        }),
+
+        new("Do I own the code and the cloud accounts?", builder =>
+        {
+            builder.AddMarkupContent(0,
+                "<p>Yes. When the project is handed over you keep the source code and the cloud accounts, in your name.</p>");
+        }),
+
+        new("Does CloudZen work with clients in Spanish?", builder =>
+        {
+            builder.AddMarkupContent(0,
+                "<p>Yes. CloudZen works with clients in English and Spanish.</p>");
         }),
 
         new("What industries do you work with?", builder =>

@@ -8,11 +8,11 @@ CloudZen helps small businesses modernize their technology. We build custom syst
 
 ## How does the Build & Grow model work?
 
-There are three stages. Discover: we learn about your business, goals and pain points in a free consultation. Build: we design and develop your solution in short stages, with weekly check-ins. Launch & Grow: we deploy, train your team and provide ongoing support as your business evolves.
+There are three stages. Discover: we learn about your business, goals and pain points in a free consultation. Build: we design and develop your solution in short stages, with weekly check-ins. Launch & Grow: we deploy, train your team and include 30 days of post-launch support.
 
 ## How much do your services cost?
 
-CloudZen uses a flat-fee project model with no hourly surprises. After your free consultation we provide a clear proposal with a fixed price based on your project scope. The initial consultation is always free with no obligation.
+CloudZen uses a flat-fee project model with no retainers. After your free consultation we provide a clear proposal with a fixed price based on your project scope. Later changes are priced separately: a fixed price when small, by the hour when they need senior expertise, always with an estimate before work starts. The initial consultation is always free with no obligation.
 
 ## How do I get started?
 
@@ -28,7 +28,15 @@ It depends on scope. A small automation or dashboard takes 2 to 4 weeks, a syste
 
 ## Do you offer ongoing support after launch?
 
-Yes. After launch we offer ongoing support and maintenance to keep your system running smoothly, and we can iterate on your solution as your business grows and its needs evolve.
+Yes. Every project includes 30 days of post-launch support. After that, support and changes are billed by the hour, always with an estimate before work starts. We can also iterate on your solution as your business grows.
+
+## Do I own the code and the cloud accounts?
+
+Yes. When the project is handed over you keep the source code and the cloud accounts, in your name.
+
+## Does CloudZen work with clients in Spanish?
+
+Yes. CloudZen works with clients in English and Spanish.
 
 ## What industries do you work with?
 

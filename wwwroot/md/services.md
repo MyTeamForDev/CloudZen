@@ -1,6 +1,6 @@
 # CloudZen services: modernization, automation, custom software and AI
 
-CloudZen is a Miami, Florida software practice led by Dariem C. Macias, a Senior Software Engineer with more than ten years in enterprise .NET and Azure. CloudZen builds AI automation, custom software and legacy system modernization for small businesses, priced as one flat project fee with no hourly billing and no retainers.
+CloudZen is a Miami, Florida software practice led by Dariem C. Macias, a Senior Software Engineer with more than ten years in enterprise .NET and Azure. CloudZen builds AI automation, custom software and legacy system modernization for small businesses, priced as one flat project fee with no retainers, and available in English and Spanish.
 
 CloudZen handles your technology so you can focus on growing. Core solutions: system modernization, smart automation, custom software development and AI-powered solutions, all priced as a flat project fee.
 
@@ -44,11 +44,11 @@ A custom dashboard replaces the spreadsheets a business uses to track its number
 
 ## AI automation for repetitive tasks
 
-CloudZen sets up smart systems, including AI-powered tools, that take over repetitive admin tasks so owners can focus on the work that earns money. Projects are one flat fee after a free consultation, with no hourly billing and no retainers. A small automation takes 2 to 4 weeks.
+CloudZen sets up smart systems, including AI-powered tools, that take over repetitive admin tasks so owners can focus on the work that earns money. Projects are one flat fee after a free consultation, with no retainers. A small automation takes 2 to 4 weeks.
 
 ## How pricing works
 
-CloudZen prices every project as one flat fee. After a free 30-minute consultation you receive a proposal with a fixed price based on scope. There is no hourly billing and no retainer.
+CloudZen prices every project as one flat fee. After a free 30-minute consultation you receive a proposal with a fixed price based on scope. There is no retainer. Later changes are priced separately: a fixed price when small, by the hour when they need senior expertise, always with an estimate before work starts. See Ownership, changes and support below.
 
 ## How long projects take
 
@@ -62,7 +62,15 @@ Timelines depend on scope. Every project is split into short stages with weekly 
 
 - Discover: a free 30-minute consultation about your goals and pain points.
 - Build: short stages with weekly check-ins.
-- Launch and Grow: deployment, training and ongoing support.
+- Launch and Grow: deployment, training and 30 days of post-launch support.
+
+## Ownership, changes and support
+
+- Ownership: at handover you keep the source code and the cloud accounts, in your name.
+- Small changes, such as text, colors or simple settings: a fixed price agreed before work starts.
+- Larger changes, such as new features or integrations: billed by the hour, with an estimate before work starts.
+- Support: 30 days of post-launch support are included; later support is billed by the hour.
+- Language: service in English and Spanish.
 
 ## Technologies
 
@@ -70,7 +78,7 @@ CloudZen works with [.NET](https://dotnet.microsoft.com/), [Blazor](https://lear
 
 ## How much does custom software or automation cost?
 
-CloudZen uses a flat-fee project model with no hourly billing and no retainers. After a free consultation you receive a proposal with a fixed price based on your project scope.
+CloudZen uses a flat-fee project model with no retainers. After a free consultation you receive a proposal with a fixed price based on your project scope. Later changes are priced separately: a fixed price when small, by the hour when they need senior expertise, always with an estimate before work starts.
 
 ## How long does a project take?
 
@@ -83,6 +91,10 @@ Yes. CloudZen moves outdated systems to modern platforms in stages, so the busin
 ## What technologies does CloudZen use?
 
 CloudZen works with .NET, Blazor, Azure cloud services, PostgreSQL and AI-powered tools, and picks the tools that fit your needs.
+
+## Who owns the code, and how are changes and support handled?
+
+You keep the source code and the cloud accounts, in your name, when the project is handed over. Small changes, such as text, colors or simple settings, are a fixed price agreed first. Larger changes, such as new features or integrations, are billed by the hour with an estimate before work starts. Every project includes 30 days of post-launch support, and later support is billed by the hour.
 
 ## Where is CloudZen based?
 
