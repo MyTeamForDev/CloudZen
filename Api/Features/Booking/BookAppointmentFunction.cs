@@ -113,7 +113,8 @@ public class BookAppointmentFunction(
             // ── Parse & validate ─────────────────────────────────────────
             var requestBody = await new StreamReader(req.Body).ReadToEndAsync();
 
-            _logger.LogInformation("Received request body: {Body}", requestBody);
+            // Never log the raw body or contact fields: they are PII (name, email, notes).
+            _logger.LogInformation("Received booking request ({Length} chars)", requestBody.Length);
 
             if (string.IsNullOrWhiteSpace(requestBody))
             {
@@ -130,14 +131,6 @@ public class BookAppointmentFunction(
             {
                 return new BadRequestObjectResult(new { success = false, message = "We couldn't read your booking details. Please try again." });
             }
-
-            _logger.LogInformation(
-                "Parsed request - Action: {Action}, Name: {Name}, Email: {Email}, Date: {Date}, Time: {Time}",
-                bookingRequest.Action,
-                bookingRequest.Name,
-                bookingRequest.Email,
-                bookingRequest.Date,
-                bookingRequest.Time);
 
             var validationError = ValidateRequest(bookingRequest);
             if (validationError is not null)
@@ -169,18 +162,16 @@ public class BookAppointmentFunction(
                 Encoding.UTF8,
                 "application/json");
 
-            _logger.LogInformation("Forwarding {Action} request to n8n for {Email}",
-                bookingRequest.Action,
-                InputValidator.SanitizeForLogging(bookingRequest.Email));
+            _logger.LogInformation("Forwarding {Action} request to n8n", bookingRequest.Action);
 
             var n8nResponse = await httpClient.PostAsync(webhookUrl, jsonContent);
             var n8nBody = await n8nResponse.Content.ReadAsStringAsync();
 
-            _logger.LogDebug("n8n response {StatusCode}: {Body}", n8nResponse.StatusCode, n8nBody);
+            _logger.LogDebug("n8n response {StatusCode} ({Length} chars)", n8nResponse.StatusCode, n8nBody.Length);
 
             if (!n8nResponse.IsSuccessStatusCode)
             {
-                _logger.LogError("n8n returned {StatusCode}: {Body}", n8nResponse.StatusCode, n8nBody);
+                _logger.LogError("n8n returned {StatusCode} ({Length} chars)", n8nResponse.StatusCode, n8nBody.Length);
                 return new ObjectResult(new { success = false, message = "We couldn't complete your booking right now. Please try again." })
                 {
                     StatusCode = StatusCodes.Status502BadGateway
