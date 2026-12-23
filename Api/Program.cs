@@ -8,6 +8,7 @@ using Microsoft.Azure.Functions.Worker.Builder;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 
 var builder = FunctionsApplication.CreateBuilder(args);
 
@@ -140,6 +141,12 @@ builder.Services
         options.EnableQuickPulseMetricStream = true;
     })
     .ConfigureFunctionsApplicationInsights();
+
+// The isolated worker's App Insights provider drops everything below Warning by default (host.json log levels
+// don't apply to worker logs). Let only the chat feature's Information logs through (token usage, cache hits);
+// everything else stays at Warning. Do NOT widen to CloudZen.Api: Booking logs request bodies and emails at Information.
+builder.Logging.AddFilter<Microsoft.Extensions.Logging.ApplicationInsights.ApplicationInsightsLoggerProvider>(
+    "CloudZen.Api.Features.Chat", LogLevel.Information);
 
 builder.ConfigureFunctionsWebApplication();
 
