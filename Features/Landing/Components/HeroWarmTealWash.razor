@@ -1,57 +1,53 @@
-    @* ══════════════════════════════════════════════════════════════
-   WarmTealWash Component — Hero section with white left side,
-   AI automation illustration on the white right side.
-   Premium pass: staggered entrance choreography, gradient accent
-   headlialsone, CTA glow + shimmer, floating illustration with radial
-   glow, responsive stacking. Respects prefers-reduced-motion.
+@* ══════════════════════════════════════════════════════════════
+   Hero — message and the one primary action on the left, the
+   illustration presented as a framed artifact on the right.
+   Premium pass: eyebrow, tight-tracked display headline with one
+   accent phrase, single orange CTA, WhatsApp as the secondary
+   action, tonal frame (no shadows, no blobs). Staggered entrance;
+   respects prefers-reduced-motion. Illustration hidden below md.
    ══════════════════════════════════════════════════════════════ *@
 
-<section class="warm-teal-wash relative min-h-[70vh] lg:min-h-[85vh] flex flex-col md:flex-row overflow-hidden">
-    <div class="w-full md:w-1/2 shrink-0 flex flex-col items-center md:items-start justify-center px-8 md:pl-12 md:pr-8 lg:pl-36 lg:pr-16 xl:pl-32 xl:pr-12 py-12 md:py-10 relative bg-white">
-        <div class="relative z-10 max-w-lg text-center md:text-left">
-            @* Headline: the outcome for any local service business *@
-            <h1 class="text-4xl sm:text-5xl md:text-3xl lg:text-4xl leading-[1.1] mb-6 tracking-tight">
-                <span class="entrance entrance-2 block font-bold text-gray-900">Stop losing customers</span>
-                <span class="entrance entrance-3 block font-bold text-teal-cyan-aqua-600">to whoever answers first.</span>
+<section class="warm-teal-wash relative flex items-center overflow-hidden bg-white lg:min-h-[80vh]">
+    <div class="mx-auto grid w-full max-w-7xl items-center gap-10 px-6 py-12 md:grid-cols-2 md:gap-8 md:px-10 md:py-14 lg:gap-16 lg:px-12 lg:py-20">
+        @* Left: message and the one primary action *@
+        <div class="relative z-10 max-w-xl">
+            <p class="entrance entrance-2 mb-5 text-xs font-semibold uppercase tracking-[0.1em] sm:text-sm sm:tracking-[0.12em] text-teal-cyan-aqua-600">Custom software · Automation · AI</p>
+
+            <h1 class="entrance entrance-3 mb-6 text-balance text-4xl font-bold leading-[1.04] tracking-[-0.03em] text-gray-900 sm:text-5xl lg:text-6xl">
+                Stop running your business <span class="text-teal-cyan-aqua-600">by hand.</span>
             </h1>
 
-            <p class="entrance entrance-4 text-lg lg:text-xl text-gray-500 leading-relaxed mb-10">
-                We build the website, AI assistant, automations and custom apps that answer, quote and follow up for you, so nothing slips while you're on the job.
+            <p class="entrance entrance-4 mb-9 max-w-lg text-lg leading-relaxed text-gray-600 lg:text-xl">
+                We build the websites, AI assistants, automations and custom apps that take manual work off your plate, designed around how your business actually works.
             </p>
 
-            @* One primary CTA, WhatsApp as the secondary action *@
-            <div class="entrance entrance-5 flex flex-col items-center sm:items-stretch sm:flex-row sm:flex-wrap gap-4 mb-4 justify-center md:justify-start">
-                <a href="/contact" class="btn-cta group inline-flex items-center justify-center gap-2 whitespace-nowrap px-8 py-4 bg-orange-400 text-teal-cyan-aqua-900 font-semibold rounded-full hover:bg-orange-500 transition-all duration-300">
+            <div class="entrance entrance-5 mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4 md:flex-col md:items-start lg:flex-row lg:items-center">
+                <a href="/contact" class="btn-cta inline-flex items-center justify-center whitespace-nowrap rounded-full bg-orange-400 px-8 py-4 font-semibold text-teal-cyan-aqua-900 transition-colors duration-300 hover:bg-orange-500">
                     Request your free proposal
                 </a>
                 <WhatsAppLink Variant="WhatsAppLinkVariant.Button" />
             </div>
-            <p class="entrance entrance-5 text-sm text-gray-500 mb-12">
-                Free 30-min call · Written fixed-price proposal · English and Spanish
-            </p>
+            <p class="entrance entrance-5 mb-10 text-sm text-gray-600">Free 30-min call · Written fixed-price proposal · English and Spanish</p>
 
-            <div class="entrance entrance-6 pt-8 border-t border-teal-cyan-aqua-200/40">
-                <a href="#cases"
-                   class="group inline-flex items-center gap-1.5 text-sm font-semibold text-teal-cyan-aqua-600 hover:text-teal-cyan-aqua-400 transition-colors">
-                    See what we've built
-                    <i class="bi bi-arrow-right transition-transform group-hover:translate-x-1" aria-hidden="true"></i>
-                </a>
+            <a href="#cases" class="entrance entrance-6 group inline-flex items-center gap-1.5 text-sm font-semibold text-teal-cyan-aqua-600 transition-colors hover:text-teal-cyan-aqua-400">
+                See what we've built
+                <i class="bi bi-arrow-right transition-transform group-hover:translate-x-1" aria-hidden="true"></i>
+            </a>
+        </div>
+
+        @* Right: the illustration as a framed artifact (md and up) *@
+        <div class="hidden md:block">
+            <div class="rounded-2xl border border-teal-cyan-aqua-200/60 bg-teal-cyan-aqua-50/50 p-3 lg:p-4">
+                <div class="overflow-hidden rounded-xl bg-white ring-1 ring-teal-cyan-aqua-200/50">
+                    <picture class="contents">
+                        <source srcset="/images/hero-ai-illustration.avif" type="image/avif" />
+                        <img src="/images/hero-ai-illustration.webp"
+                             alt="AI automation workflow illustration"
+                             class="w-full object-contain"
+                             width="640" height="427" loading="eager" fetchpriority="high" decoding="async" />
+                    </picture>
+                </div>
             </div>
         </div>
-    </div>
-
-    @* ── Right Side: AI illustration (md and up) ── *@
-    <div class="warm-panel w-full md:w-1/2 shrink-0 relative hidden md:flex items-center justify-center overflow-hidden">
-        @* Structured background: subtle teal dot grid, masked to a soft ellipse *@
-        <div class="hero-grid-pattern" aria-hidden="true"></div>
-
-        <picture class="contents">
-            <source srcset="/images/hero-ai-illustration.avif" type="image/avif" />
-            <img src="/images/hero-ai-illustration.webp"
-                 alt="AI automation workflow illustration"
-                 class="relative z-10 w-full object-contain animate-float-warm"
-                 width="640" height="427" loading="eager" fetchpriority="high" decoding="async" />
-        </picture>
-        <div class="hero-image-fade-overlay"></div>
     </div>
 </section>
