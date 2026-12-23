@@ -146,3 +146,11 @@ window.scrollToTop = function () {
         behavior: 'smooth'
     });
 };
+
+/**
+ * Reports whether the visitor asked the OS/browser to reduce motion.
+ * Used by the hero mock rotation to stay on a static first slide.
+ */
+window.czPrefersReducedMotion = function () {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+};
