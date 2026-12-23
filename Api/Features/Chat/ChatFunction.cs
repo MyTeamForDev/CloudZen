@@ -47,7 +47,9 @@ public class ChatFunction(
     private const string AnthropicApiUrl = "https://api.anthropic.com/v1/messages";
     private const string AnthropicVersion = "2023-06-01";
     private const string DefaultModel = "claude-sonnet-5-5";
-    private const int MaxTokens = 200;
+    // Headroom for non-text output the model may emit first; with 200 some replies hit max_tokens before any text.
+    // The visible reply is still capped by MaxReplyLength.
+    private const int MaxTokens = 1024;
     private const int MaxRequestBodySize = 15000;
     private const int MaxMessages = 10;
     private const int MaxConversationHistoryMessages = 6;
