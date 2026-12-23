@@ -175,3 +175,109 @@ html.has-splash .warm-teal-wash .entrance {
     opacity: 1;
     animation: none;
 }
+
+/* Hero product mocks (one panel per service family).
+   The static splash and the first Blazor render show panel 0 in its final state with no
+   animation; .mock-play (added once rotation begins) turns on the staged entrances. */
+@keyframes hero-mock-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.8); }
+}
+
+@keyframes hero-mock-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+.hero-mock-dot {
+    animation: hero-mock-pulse 2s ease-in-out infinite;
+}
+
+/* All panels share one grid cell, so the stack is as tall as the tallest panel (no layout shift). */
+.hero-mock-stack {
+    display: grid;
+}
+
+.hero-mock-panel {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.45s ease, transform 0.45s ease, visibility 0s linear 0.45s;
+}
+
+.hero-mock-panel.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.45s ease, transform 0.45s ease, visibility 0s;
+}
+
+/* Staged entrance inside a panel (only once rotation has started). */
+.mock-play .mock-seq {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.mock-play.is-active .mock-seq {
+    opacity: 1;
+    transform: none;
+}
+
+.mock-play.is-active .mock-seq-1 { transition-delay: 0.25s; }
+.mock-play.is-active .mock-seq-2 { transition-delay: 0.6s; }
+.mock-play.is-active .mock-seq-3 { transition-delay: 0.95s; }
+.mock-play.is-active .mock-seq-4 { transition-delay: 1.3s; }
+.mock-play.is-active .mock-seq-5 { transition-delay: 1.65s; }
+.mock-play.is-active .mock-seq-6 { transition-delay: 2s; }
+
+.mock-grow {
+    transform-origin: bottom;
+}
+
+.mock-play .mock-grow {
+    transform: scaleY(0);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mock-play.is-active .mock-grow {
+    transform: scaleY(1);
+}
+
+.mock-play.is-active .mock-grow:nth-child(1) { transition-delay: 0.9s; }
+.mock-play.is-active .mock-grow:nth-child(2) { transition-delay: 0.98s; }
+.mock-play.is-active .mock-grow:nth-child(3) { transition-delay: 1.06s; }
+.mock-play.is-active .mock-grow:nth-child(4) { transition-delay: 1.14s; }
+.mock-play.is-active .mock-grow:nth-child(5) { transition-delay: 1.22s; }
+.mock-play.is-active .mock-grow:nth-child(6) { transition-delay: 1.3s; }
+.mock-play.is-active .mock-grow:nth-child(7) { transition-delay: 1.38s; }
+
+/* Progress bar of the active segment; duration must match SlideDuration in HeroWarmTealWash.razor.cs. */
+.hero-mock-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+.hero-mock-fill.is-running {
+    animation: hero-mock-progress 6.5s linear forwards;
+}
+
+.is-paused .hero-mock-fill.is-running {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-mock-dot {
+        animation: none;
+    }
+
+    .hero-mock-panel,
+    .mock-play .mock-seq,
+    .mock-play .mock-grow {
+        transition: none;
+    }
+}
