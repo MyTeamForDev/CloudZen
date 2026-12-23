@@ -1,0 +1,42 @@
+{
+  "format": "diagram",
+  "theme": "light",
+  "eyebrow": "Azure Architecture",
+  "hook": "Four services cover most small business sites",
+  "slides": [
+    {
+      "heading": "Static or dynamic?",
+      "body": "Brochure pages can be pre-built and served cheaply. Forms, logins or stored data need a backend and database."
+    },
+    {
+      "heading": "Core pieces",
+      "body": "App Service, a managed database, Key Vault for secrets and storage for uploads. Keep the database off the public internet."
+    },
+    {
+      "heading": "Domain and HTTPS",
+      "body": "Bind a custom domain with a managed certificate, redirect duplicates to one canonical address, enforce HTTPS only."
+    },
+    {
+      "heading": "Backups and monitoring",
+      "body": "Test a restore once. Add Application Insights and one availability alert. Skip extra layers until you have a reason."
+    }
+  ],
+  "nodes": [
+    {
+      "label": "Visitors",
+      "kind": "normal"
+    },
+    {
+      "label": "App Service",
+      "kind": "key"
+    },
+    {
+      "label": "Managed database",
+      "kind": "normal"
+    },
+    {
+      "label": "Key Vault",
+      "kind": "old"
+    }
+  ]
+}
