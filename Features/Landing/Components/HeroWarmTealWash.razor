@@ -1,3 +1,4 @@
+@inherits LocalizedComponentBase
 @* ══════════════════════════════════════════════════════════════
    Hero — message and the one primary action on the left, the
    four rotating product mocks (quote assistant, workflow, dashboard, custom app) on the right.
@@ -11,116 +12,116 @@
     <div class="mx-auto grid w-full max-w-7xl items-center gap-10 px-6 py-12 md:grid-cols-2 md:gap-8 md:px-10 md:py-14 lg:gap-16 lg:px-12 lg:py-20">
         @* Left: message and the one primary action *@
         <div class="relative z-10 max-w-xl">
-            <p class="entrance entrance-2 mb-5 text-xs font-semibold uppercase tracking-[0.1em] sm:text-sm sm:tracking-[0.12em] text-teal-cyan-aqua-600">Custom software · Automation · AI</p>
+            <p class="entrance entrance-2 mb-5 text-xs font-semibold uppercase tracking-[0.1em] sm:text-sm sm:tracking-[0.12em] text-teal-cyan-aqua-600">@L["hero.eyebrow"]</p>
 
             <h1 class="entrance entrance-3 mb-6 text-balance text-4xl font-bold leading-[1.04] tracking-[-0.03em] text-gray-900 sm:text-5xl lg:text-6xl">
-                Stop running your business <span class="text-teal-cyan-aqua-600">by hand.</span>
+                @L["hero.h1a"] <span class="text-teal-cyan-aqua-600">@L["hero.h1b"]</span>
             </h1>
 
             <p class="entrance entrance-4 mb-9 max-w-lg text-lg leading-relaxed text-gray-600 lg:text-xl">
-                We build the websites, AI assistants, automations and custom apps that take manual work off your plate, designed around how your business actually works.
+                @L["hero.lead"]
             </p>
 
             <div class="entrance entrance-5 mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4 md:flex-col md:items-start lg:flex-row lg:items-center">
                 <a href="/contact" class="btn-cta inline-flex items-center justify-center whitespace-nowrap rounded-full bg-orange-400 px-8 py-4 font-semibold text-teal-cyan-aqua-900 transition-colors duration-300 hover:bg-orange-500">
-                    Request your free proposal
+                    @L["cta.proposal"]
                 </a>
                 <WhatsAppLink Variant="WhatsAppLinkVariant.Button" />
             </div>
-            <p class="entrance entrance-5 mb-10 text-sm text-gray-600">Free 30-min call · Written fixed-price proposal · English and Spanish</p>
+            <p class="entrance entrance-5 mb-10 text-sm text-gray-600">@L["hero.micro"]</p>
 
             <a href="#cases" class="entrance entrance-6 group inline-flex items-center gap-1.5 text-sm font-semibold text-teal-cyan-aqua-600 transition-colors hover:text-teal-cyan-aqua-400">
-                See what we've built
+                @L["hero.built"]
                 <i class="bi bi-arrow-right transition-transform group-hover:translate-x-1" aria-hidden="true"></i>
             </a>
         </div>
 
         @* Right: rotating product mocks (one per service family), md and up *@
-        <div class="@(Paused ? "is-paused" : "") hidden md:block" role="group" aria-roledescription="carousel" aria-label="Examples of what we build" @onmouseenter="() => SetHover(true)" @onmouseleave="() => SetHover(false)" @onfocusin="() => SetHover(true)" @onfocusout="() => SetHover(false)">
+        <div class="@(Paused ? "is-paused" : "") hidden md:block" role="group" aria-roledescription="carousel" aria-label="@L["hero.carousel"]" @onmouseenter="() => SetHover(true)" @onmouseleave="() => SetHover(false)" @onfocusin="() => SetHover(true)" @onfocusout="() => SetHover(false)">
             <div class="rounded-2xl border border-teal-cyan-aqua-200/60 bg-teal-cyan-aqua-50/50 p-3 lg:p-4">
                 <div class="hero-mock-stack overflow-hidden rounded-xl bg-white ring-1 ring-teal-cyan-aqua-200/50">
-                    <div class="@PanelClass(0)" role="group" aria-roledescription="slide" aria-label="1 of 4" aria-hidden="@(IsActive(0) ? null : "true")">
+                    <div class="@PanelClass(0)" role="group" aria-roledescription="slide" aria-label="@L["hero.slide.1"]" aria-hidden="@(IsActive(0) ? null : "true")">
                         <div class="flex items-center justify-between border-b border-teal-cyan-aqua-100 px-4 py-3">
                             <div class="flex items-center gap-2">
                                 <span class="hero-mock-dot h-2 w-2 rounded-full bg-teal-cyan-aqua-600"></span>
-                                <span class="text-sm font-semibold text-gray-900">Quote assistant</span>
+                                <span class="text-sm font-semibold text-gray-900">@L["hero.quote"]</span>
                             </div>
-                            <span class="text-xs font-semibold uppercase tracking-[0.1em] text-teal-cyan-aqua-600">Live</span>
+                            <span class="text-xs font-semibold uppercase tracking-[0.1em] text-teal-cyan-aqua-600">@L["hero.live"]</span>
                         </div>
                         <div class="flex-1 space-y-3 px-4 py-4">
-                            <div class="mock-seq mock-seq-1 max-w-[80%] rounded-2xl rounded-bl-md bg-gray-100 px-4 py-2.5 text-sm text-gray-700">Hi, can I get a quote for next week?</div>
-                            <div class="mock-seq mock-seq-2 ml-auto max-w-[85%] rounded-2xl rounded-br-md border border-teal-cyan-aqua-200 bg-teal-cyan-aqua-50 px-4 py-2.5 text-sm text-gray-900">Of course. Two quick questions, then you get a written estimate.</div>
+                            <div class="mock-seq mock-seq-1 max-w-[80%] rounded-2xl rounded-bl-md bg-gray-100 px-4 py-2.5 text-sm text-gray-700">@L["hero.q1"]</div>
+                            <div class="mock-seq mock-seq-2 ml-auto max-w-[85%] rounded-2xl rounded-br-md border border-teal-cyan-aqua-200 bg-teal-cyan-aqua-50 px-4 py-2.5 text-sm text-gray-900">@L["hero.q2"]</div>
                         </div>
                         <div class="border-t border-teal-cyan-aqua-100 bg-teal-cyan-aqua-50/40 px-4 py-4">
-                            <p class="mock-seq mock-seq-3 mb-3 text-xs font-semibold uppercase tracking-[0.1em] text-gray-600">Handled for you</p>
+                            <p class="mock-seq mock-seq-3 mb-3 text-xs font-semibold uppercase tracking-[0.1em] text-gray-600">@L["hero.handled"]</p>
                             <ul class="space-y-2.5 text-sm">
-                                <li class="mock-seq mock-seq-4 flex items-center justify-between gap-3"><span class="flex items-center gap-2 text-gray-900"><i class="bi bi-check-circle-fill text-teal-cyan-aqua-600"></i>Lead captured</span><span class="text-gray-600">Done</span></li>
-                                <li class="mock-seq mock-seq-5 flex items-center justify-between gap-3"><span class="flex items-center gap-2 text-gray-900"><i class="bi bi-check-circle-fill text-teal-cyan-aqua-600"></i>Estimate drafted</span><span class="text-gray-600">Done</span></li>
-                                <li class="mock-seq mock-seq-6 flex items-center justify-between gap-3"><span class="flex items-center gap-2 text-gray-900"><i class="bi bi-clock-fill text-teal-cyan-aqua-600"></i>Follow-up scheduled</span><span class="text-gray-600">Mon 9:00</span></li>
+                                <li class="mock-seq mock-seq-4 flex items-center justify-between gap-3"><span class="flex items-center gap-2 text-gray-900"><i class="bi bi-check-circle-fill text-teal-cyan-aqua-600"></i>@L["hero.lead.captured"]</span><span class="text-gray-600">@L["hero.done"]</span></li>
+                                <li class="mock-seq mock-seq-5 flex items-center justify-between gap-3"><span class="flex items-center gap-2 text-gray-900"><i class="bi bi-check-circle-fill text-teal-cyan-aqua-600"></i>@L["hero.est.drafted"]</span><span class="text-gray-600">@L["hero.done"]</span></li>
+                                <li class="mock-seq mock-seq-6 flex items-center justify-between gap-3"><span class="flex items-center gap-2 text-gray-900"><i class="bi bi-clock-fill text-teal-cyan-aqua-600"></i>@L["hero.followup.sched"]</span><span class="text-gray-600">@L["hero.mon9"]</span></li>
                             </ul>
                         </div>
                     </div>
-                    <div class="@PanelClass(1)" role="group" aria-roledescription="slide" aria-label="2 of 4" aria-hidden="@(IsActive(1) ? null : "true")">
+                    <div class="@PanelClass(1)" role="group" aria-roledescription="slide" aria-label="@L["hero.slide.2"]" aria-hidden="@(IsActive(1) ? null : "true")">
                         <div class="flex items-center justify-between border-b border-teal-cyan-aqua-100 px-4 py-3">
                             <div class="flex items-center gap-2">
                                 <span class="hero-mock-dot h-2 w-2 rounded-full bg-teal-cyan-aqua-600"></span>
-                                <span class="text-sm font-semibold text-gray-900">Follow-up workflow</span>
+                                <span class="text-sm font-semibold text-gray-900">@L["hero.workflow"]</span>
                             </div>
-                            <span class="text-xs font-semibold uppercase tracking-[0.1em] text-teal-cyan-aqua-600">Automation</span>
+                            <span class="text-xs font-semibold uppercase tracking-[0.1em] text-teal-cyan-aqua-600">@L["hero.automation"]</span>
                         </div>
                         <div class="flex-1 px-4 py-4">
                             <div class="mock-seq mock-seq-1 flex items-center gap-3 rounded-xl border border-teal-cyan-aqua-200 bg-teal-cyan-aqua-50 px-3 py-2.5">
                                 <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-teal-cyan-aqua-600 ring-1 ring-teal-cyan-aqua-200"><i class="bi bi-inbox-fill"></i></span>
                                 <div class="min-w-0">
-                                    <p class="text-sm font-semibold text-gray-900">New lead</p>
-                                    <p class="text-xs text-gray-600">Arrives from your website form</p>
+                                    <p class="text-sm font-semibold text-gray-900">@L["hero.newlead"]</p>
+                                    <p class="text-xs text-gray-600">@L["hero.newlead.sub"]</p>
                                 </div>
                             </div>
                             <div class="mock-seq mock-seq-2 ml-[1.875rem] h-4 w-px bg-teal-cyan-aqua-300"></div>
                             <div class="mock-seq mock-seq-3 flex items-center gap-3 rounded-xl border border-teal-cyan-aqua-200 bg-teal-cyan-aqua-50 px-3 py-2.5">
                                 <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-teal-cyan-aqua-600 ring-1 ring-teal-cyan-aqua-200"><i class="bi bi-file-earmark-text-fill"></i></span>
                                 <div class="min-w-0">
-                                    <p class="text-sm font-semibold text-gray-900">Proposal drafted</p>
-                                    <p class="text-xs text-gray-600">Written, fixed price</p>
+                                    <p class="text-sm font-semibold text-gray-900">@L["hero.prop.drafted"]</p>
+                                    <p class="text-xs text-gray-600">@L["hero.prop.sub"]</p>
                                 </div>
                             </div>
                             <div class="mock-seq mock-seq-4 ml-[1.875rem] h-4 w-px bg-teal-cyan-aqua-300"></div>
                             <div class="mock-seq mock-seq-5 flex items-center gap-3 rounded-xl border border-teal-cyan-aqua-200 bg-teal-cyan-aqua-50 px-3 py-2.5">
                                 <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-teal-cyan-aqua-600 ring-1 ring-teal-cyan-aqua-200"><i class="bi bi-calendar-check-fill"></i></span>
                                 <div class="min-w-0">
-                                    <p class="text-sm font-semibold text-gray-900">Follow-up scheduled</p>
-                                    <p class="text-xs text-gray-600">Reminder set for Mon 9:00</p>
+                                    <p class="text-sm font-semibold text-gray-900">@L["hero.followup.sched"]</p>
+                                    <p class="text-xs text-gray-600">@L["hero.remind"]</p>
                                 </div>
                             </div>
                         </div>
                         <div class="border-t border-teal-cyan-aqua-100 bg-teal-cyan-aqua-50/40 px-4 py-4">
-                            <p class="mock-seq mock-seq-6 text-sm text-gray-600">Runs in the background, no copy-paste between tools.</p>
+                            <p class="mock-seq mock-seq-6 text-sm text-gray-600">@L["hero.bg"]</p>
                         </div>
                     </div>
-                    <div class="@PanelClass(2)" role="group" aria-roledescription="slide" aria-label="3 of 4" aria-hidden="@(IsActive(2) ? null : "true")">
+                    <div class="@PanelClass(2)" role="group" aria-roledescription="slide" aria-label="@L["hero.slide.3"]" aria-hidden="@(IsActive(2) ? null : "true")">
                         <div class="flex items-center justify-between border-b border-teal-cyan-aqua-100 px-4 py-3">
                             <div class="flex items-center gap-2">
                                 <span class="hero-mock-dot h-2 w-2 rounded-full bg-teal-cyan-aqua-600"></span>
-                                <span class="text-sm font-semibold text-gray-900">Business dashboard</span>
+                                <span class="text-sm font-semibold text-gray-900">@L["hero.dash"]</span>
                             </div>
-                            <span class="text-xs font-semibold uppercase tracking-[0.1em] text-teal-cyan-aqua-600">Sample data</span>
+                            <span class="text-xs font-semibold uppercase tracking-[0.1em] text-teal-cyan-aqua-600">@L["hero.sample"]</span>
                         </div>
                         <div class="grid flex-1 grid-cols-3 content-start gap-2 px-4 py-4">
                             <div class="mock-seq mock-seq-1 rounded-xl border border-teal-cyan-aqua-200 bg-teal-cyan-aqua-50 px-3 py-2.5">
-                                <p class="text-xs text-gray-600">New leads</p>
+                                <p class="text-xs text-gray-600">@L["hero.newleads"]</p>
                                 <p class="text-xl font-bold tabular-nums text-gray-900">24</p>
                             </div>
                             <div class="mock-seq mock-seq-2 rounded-xl border border-teal-cyan-aqua-200 bg-teal-cyan-aqua-50 px-3 py-2.5">
-                                <p class="text-xs text-gray-600">Open quotes</p>
+                                <p class="text-xs text-gray-600">@L["hero.openquotes"]</p>
                                 <p class="text-xl font-bold tabular-nums text-gray-900">9</p>
                             </div>
                             <div class="mock-seq mock-seq-3 rounded-xl border border-teal-cyan-aqua-200 bg-teal-cyan-aqua-50 px-3 py-2.5">
-                                <p class="text-xs text-gray-600">Follow-ups</p>
+                                <p class="text-xs text-gray-600">@L["hero.followups"]</p>
                                 <p class="text-xl font-bold tabular-nums text-gray-900">5</p>
                             </div>
                         </div>
                         <div class="border-t border-teal-cyan-aqua-100 bg-teal-cyan-aqua-50/40 px-4 py-4">
-                            <p class="mb-3 text-xs font-semibold uppercase tracking-[0.1em] text-gray-600">Requests per day</p>
+                            <p class="mb-3 text-xs font-semibold uppercase tracking-[0.1em] text-gray-600">@L["hero.perday"]</p>
                             <div class="flex h-24 items-end gap-2">
                                 <span class="mock-grow h-[35%] flex-1 rounded-t bg-teal-cyan-aqua-200"></span>
                                 <span class="mock-grow h-[50%] flex-1 rounded-t bg-teal-cyan-aqua-200"></span>
@@ -133,64 +134,64 @@
                             <div class="mt-2 flex gap-2 text-xs text-gray-600"><span class="flex-1 text-center">M</span><span class="flex-1 text-center">T</span><span class="flex-1 text-center">W</span><span class="flex-1 text-center">T</span><span class="flex-1 text-center">F</span><span class="flex-1 text-center">S</span><span class="flex-1 text-center">S</span></div>
                         </div>
                     </div>
-                    <div class="@PanelClass(3)" role="group" aria-roledescription="slide" aria-label="4 of 4" aria-hidden="@(IsActive(3) ? null : "true")">
+                    <div class="@PanelClass(3)" role="group" aria-roledescription="slide" aria-label="@L["hero.slide.4"]" aria-hidden="@(IsActive(3) ? null : "true")">
                         <div class="flex items-center justify-between border-b border-teal-cyan-aqua-100 px-4 py-3">
                             <div class="flex items-center gap-2">
                                 <span class="hero-mock-dot h-2 w-2 rounded-full bg-teal-cyan-aqua-600"></span>
-                                <span class="text-sm font-semibold text-gray-900">Client app</span>
+                                <span class="text-sm font-semibold text-gray-900">@L["hero.clientapp"]</span>
                             </div>
-                            <span class="text-xs font-semibold uppercase tracking-[0.1em] text-teal-cyan-aqua-600">Custom app</span>
+                            <span class="text-xs font-semibold uppercase tracking-[0.1em] text-teal-cyan-aqua-600">@L["hero.customapp"]</span>
                         </div>
                         <div class="flex-1 space-y-2 px-4 py-4">
-                            <div class="mock-seq mock-seq-1 flex items-center gap-2 rounded-full border border-teal-cyan-aqua-200 px-3 py-2 text-sm text-gray-600"><i class="bi bi-search"></i>Search clients</div>
+                            <div class="mock-seq mock-seq-1 flex items-center gap-2 rounded-full border border-teal-cyan-aqua-200 px-3 py-2 text-sm text-gray-600"><i class="bi bi-search"></i>@L["hero.search"]</div>
                             <div class="mock-seq mock-seq-2 flex items-center gap-3 rounded-xl border border-teal-cyan-aqua-100 px-3 py-2.5">
                                 <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal-cyan-aqua-100 text-xs font-semibold text-teal-cyan-aqua-900">MG</span>
                                 <div class="min-w-0 flex-1">
                                     <p class="truncate text-sm font-semibold text-gray-900">Maria G.</p>
-                                    <p class="truncate text-xs text-gray-600">Estimate requested</p>
+                                    <p class="truncate text-xs text-gray-600">@L["hero.est.req"]</p>
                                 </div>
-                                <span class="shrink-0 rounded-full border border-teal-cyan-aqua-200 bg-teal-cyan-aqua-50 px-2.5 py-0.5 text-xs font-semibold text-teal-cyan-aqua-900">New</span>
+                                <span class="shrink-0 rounded-full border border-teal-cyan-aqua-200 bg-teal-cyan-aqua-50 px-2.5 py-0.5 text-xs font-semibold text-teal-cyan-aqua-900">@L["hero.new"]</span>
                             </div>
                             <div class="mock-seq mock-seq-3 flex items-center gap-3 rounded-xl border border-teal-cyan-aqua-100 px-3 py-2.5">
                                 <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal-cyan-aqua-100 text-xs font-semibold text-teal-cyan-aqua-900">DR</span>
                                 <div class="min-w-0 flex-1">
                                     <p class="truncate text-sm font-semibold text-gray-900">Daniel R.</p>
-                                    <p class="truncate text-xs text-gray-600">Proposal sent</p>
+                                    <p class="truncate text-xs text-gray-600">@L["hero.prop.sent"]</p>
                                 </div>
-                                <span class="shrink-0 rounded-full border border-teal-cyan-aqua-200 bg-teal-cyan-aqua-50 px-2.5 py-0.5 text-xs font-semibold text-teal-cyan-aqua-900">Quoted</span>
+                                <span class="shrink-0 rounded-full border border-teal-cyan-aqua-200 bg-teal-cyan-aqua-50 px-2.5 py-0.5 text-xs font-semibold text-teal-cyan-aqua-900">@L["hero.quoted"]</span>
                             </div>
                             <div class="mock-seq mock-seq-4 flex items-center gap-3 rounded-xl border border-teal-cyan-aqua-100 px-3 py-2.5">
                                 <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal-cyan-aqua-100 text-xs font-semibold text-teal-cyan-aqua-900">AP</span>
                                 <div class="min-w-0 flex-1">
                                     <p class="truncate text-sm font-semibold text-gray-900">Ana P.</p>
-                                    <p class="truncate text-xs text-gray-600">Visit booked</p>
+                                    <p class="truncate text-xs text-gray-600">@L["hero.visit"]</p>
                                 </div>
-                                <span class="shrink-0 rounded-full border border-teal-cyan-aqua-200 bg-teal-cyan-aqua-50 px-2.5 py-0.5 text-xs font-semibold text-teal-cyan-aqua-900">Scheduled</span>
+                                <span class="shrink-0 rounded-full border border-teal-cyan-aqua-200 bg-teal-cyan-aqua-50 px-2.5 py-0.5 text-xs font-semibold text-teal-cyan-aqua-900">@L["hero.scheduled"]</span>
                             </div>
                         </div>
                         <div class="border-t border-teal-cyan-aqua-100 bg-teal-cyan-aqua-50/40 px-4 py-4">
-                            <span class="mock-seq mock-seq-5 inline-flex items-center gap-2 rounded-full border border-teal-cyan-aqua-600 px-4 py-2 text-sm font-semibold text-teal-cyan-aqua-600"><i class="bi bi-plus-lg"></i>New request</span>
+                            <span class="mock-seq mock-seq-5 inline-flex items-center gap-2 rounded-full border border-teal-cyan-aqua-600 px-4 py-2 text-sm font-semibold text-teal-cyan-aqua-600"><i class="bi bi-plus-lg"></i>@L["hero.newreq"]</span>
                         </div>
                     </div>
                 </div>
                 <div class="mt-3 flex items-end gap-2">
-                    <button type="button" class="flex min-h-[44px] min-w-0 flex-1 flex-col justify-end gap-1.5 text-left" aria-label="Show Quote assistant" aria-current="@(IsActive(0) ? "true" : null)" @onclick="() => Select(0)">
-                        <span class="truncate text-xs font-semibold @(IsActive(0) ? "text-gray-900" : "text-gray-600")">Quote</span>
+                    <button type="button" class="flex min-h-[44px] min-w-0 flex-1 flex-col justify-end gap-1.5 text-left" aria-label="@L["hero.show.quote"]" aria-current="@(IsActive(0) ? "true" : null)" @onclick="() => Select(0)">
+                        <span class="truncate text-xs font-semibold @(IsActive(0) ? "text-gray-900" : "text-gray-600")">@L["hero.tab.quote"]</span>
                         <span class="block h-0.5 w-full overflow-hidden rounded-full bg-teal-cyan-aqua-200/70"><span class="bg-teal-cyan-aqua-600 @FillClass(0)"></span></span>
                     </button>
-                    <button type="button" class="flex min-h-[44px] min-w-0 flex-1 flex-col justify-end gap-1.5 text-left" aria-label="Show Follow-up workflow" aria-current="@(IsActive(1) ? "true" : null)" @onclick="() => Select(1)">
-                        <span class="truncate text-xs font-semibold @(IsActive(1) ? "text-gray-900" : "text-gray-600")">Workflow</span>
+                    <button type="button" class="flex min-h-[44px] min-w-0 flex-1 flex-col justify-end gap-1.5 text-left" aria-label="@L["hero.show.workflow"]" aria-current="@(IsActive(1) ? "true" : null)" @onclick="() => Select(1)">
+                        <span class="truncate text-xs font-semibold @(IsActive(1) ? "text-gray-900" : "text-gray-600")">@L["hero.tab.workflow"]</span>
                         <span class="block h-0.5 w-full overflow-hidden rounded-full bg-teal-cyan-aqua-200/70"><span class="bg-teal-cyan-aqua-600 @FillClass(1)"></span></span>
                     </button>
-                    <button type="button" class="flex min-h-[44px] min-w-0 flex-1 flex-col justify-end gap-1.5 text-left" aria-label="Show Business dashboard" aria-current="@(IsActive(2) ? "true" : null)" @onclick="() => Select(2)">
-                        <span class="truncate text-xs font-semibold @(IsActive(2) ? "text-gray-900" : "text-gray-600")">Reports</span>
+                    <button type="button" class="flex min-h-[44px] min-w-0 flex-1 flex-col justify-end gap-1.5 text-left" aria-label="@L["hero.show.dash"]" aria-current="@(IsActive(2) ? "true" : null)" @onclick="() => Select(2)">
+                        <span class="truncate text-xs font-semibold @(IsActive(2) ? "text-gray-900" : "text-gray-600")">@L["hero.tab.reports"]</span>
                         <span class="block h-0.5 w-full overflow-hidden rounded-full bg-teal-cyan-aqua-200/70"><span class="bg-teal-cyan-aqua-600 @FillClass(2)"></span></span>
                     </button>
-                    <button type="button" class="flex min-h-[44px] min-w-0 flex-1 flex-col justify-end gap-1.5 text-left" aria-label="Show Client app" aria-current="@(IsActive(3) ? "true" : null)" @onclick="() => Select(3)">
-                        <span class="truncate text-xs font-semibold @(IsActive(3) ? "text-gray-900" : "text-gray-600")">Apps</span>
+                    <button type="button" class="flex min-h-[44px] min-w-0 flex-1 flex-col justify-end gap-1.5 text-left" aria-label="@L["hero.show.app"]" aria-current="@(IsActive(3) ? "true" : null)" @onclick="() => Select(3)">
+                        <span class="truncate text-xs font-semibold @(IsActive(3) ? "text-gray-900" : "text-gray-600")">@L["hero.tab.apps"]</span>
                         <span class="block h-0.5 w-full overflow-hidden rounded-full bg-teal-cyan-aqua-200/70"><span class="bg-teal-cyan-aqua-600 @FillClass(3)"></span></span>
                     </button>
-                    <button type="button" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-teal-cyan-aqua-200 bg-white text-teal-cyan-aqua-600 transition-colors hover:bg-teal-cyan-aqua-50" aria-label="@(_userPaused ? "Play examples" : "Pause examples")" @onclick="TogglePause"><i class="bi @(_userPaused ? "bi-play-fill" : "bi-pause-fill")" aria-hidden="true"></i></button>
+                    <button type="button" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-teal-cyan-aqua-200 bg-white text-teal-cyan-aqua-600 transition-colors hover:bg-teal-cyan-aqua-50" aria-label="@L[_userPaused ? "hero.play" : "hero.pause"]" @onclick="TogglePause"><i class="bi @(_userPaused ? "bi-play-fill" : "bi-pause-fill")" aria-hidden="true"></i></button>
                 </div>
             </div>
         </div>

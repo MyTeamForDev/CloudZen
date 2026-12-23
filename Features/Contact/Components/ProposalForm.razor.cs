@@ -10,13 +10,13 @@ namespace CloudZen.Features.Contact.Components;
 /// </summary>
 public sealed partial class ProposalForm
 {
-    private static readonly (string Value, string Label)[] NeedOptions =
+    private static readonly (string Value, string LabelKey)[] NeedOptions =
     [
-        ("start", "A website that brings customers (Start)"),
-        ("grow", "An assistant or automation for my business (Grow)"),
-        ("found", "To be found on Google and AI search (Be found)"),
-        ("build", "A custom app or system (Build)"),
-        ("unsure", "Not sure yet"),
+        ("start", "form.need.start"),
+        ("grow", "form.need.grow"),
+        ("found", "form.need.found"),
+        ("build", "form.need.build"),
+        ("unsure", "form.need.unsure"),
     ];
 
     [Inject] private IEmailService EmailService { get; set; } = default!;
@@ -43,16 +43,16 @@ public sealed partial class ProposalForm
                 formModel.Name!.Trim(),
                 formModel.Contact!.Trim(),
                 formModel.Need!,
-                "en");
+                L.Code);
 
             if (result.Success)
                 submitted = true;
             else
-                errorMessage = result.Error ?? "Failed to send your request. Please try again.";
+                errorMessage = result.Error ?? L["form.err.failed"];
         }
         catch (Exception)
         {
-            errorMessage = "An unexpected error occurred. Please try again later.";
+            errorMessage = L["form.err.unexpected"];
         }
         finally
         {

@@ -1,0 +1,5 @@
+@inherits LocalizedComponentBase
+<div class="lang-toggle" role="group" aria-label="@L["lang.label"]">
+    <button type="button" lang="en" class="lang-toggle__btn" aria-pressed="@(!L.IsSpanish ? "true" : "false")" @onclick='() => L.Set("en")'>EN</button>
+    <button type="button" lang="es" class="lang-toggle__btn" aria-pressed="@(L.IsSpanish ? "true" : "false")" @onclick='() => L.Set("es")'>ES</button>
+</div>

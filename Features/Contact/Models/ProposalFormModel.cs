@@ -7,16 +7,16 @@ namespace CloudZen.Features.Contact.Models;
 /// </summary>
 public sealed class ProposalFormModel
 {
-    [Required(ErrorMessage = "Please enter your name")]
-    [StringLength(100, ErrorMessage = "Name is too long (max 100 characters)")]
+    [Required(ErrorMessage = "form.v.name")]
+    [StringLength(100, ErrorMessage = "form.v.namelen")]
     public string? Name { get; set; }
 
-    [Required(ErrorMessage = "Please enter your WhatsApp, phone or email")]
-    [StringLength(254, ErrorMessage = "That is too long")]
+    [Required(ErrorMessage = "form.v.contact")]
+    [StringLength(254, ErrorMessage = "form.v.long")]
     [ProposalContact]
     public string? Contact { get; set; }
 
-    [Required(ErrorMessage = "Please choose what you need")]
+    [Required(ErrorMessage = "form.v.need")]
     public string? Need { get; set; }
 }
 
@@ -26,7 +26,7 @@ public sealed class ProposalFormModel
 [AttributeUsage(AttributeTargets.Property)]
 public sealed class ProposalContactAttribute : ValidationAttribute
 {
-    public ProposalContactAttribute() : base("Please enter a valid WhatsApp, phone or email") { }
+    public ProposalContactAttribute() : base("form.v.contactinvalid") { }
 
     public override bool IsValid(object? value)
     {

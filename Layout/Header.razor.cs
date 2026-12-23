@@ -4,7 +4,7 @@ using Microsoft.JSInterop;
 
 namespace CloudZen.Layout;
 
-public sealed partial class Header : ComponentBase, IDisposable
+public sealed partial class Header
 {
     [Inject] private NavigationManager NavigationManager { get; set; } = default!;
     [Inject] private IJSRuntime JS { get; set; } = default!;
@@ -14,6 +14,7 @@ public sealed partial class Header : ComponentBase, IDisposable
 
     protected override void OnInitialized()
     {
+        base.OnInitialized();
         NavigationManager.LocationChanged += HandleLocationChanged;
     }
 
@@ -22,9 +23,10 @@ public sealed partial class Header : ComponentBase, IDisposable
         InvokeAsync(StateHasChanged);
     }
 
-    public void Dispose()
+    public override void Dispose()
     {
         NavigationManager.LocationChanged -= HandleLocationChanged;
+        base.Dispose();
     }
 
     // "Hire me" jumps to a section that only exists on /whoiam.
