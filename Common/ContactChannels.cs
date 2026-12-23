@@ -6,13 +6,13 @@ namespace CloudZen.Common;
 /// </summary>
 public static class ContactChannels
 {
-    private const string WhatsAppDigits = "17867178626";
+    private const string WhatsAppDigits = "17867178625";
 
     private const string MessageEn = "Hi, I found CloudZen and I'd like to talk about my business.";
     private const string MessageEs = "Hola, encontré CloudZen y me gustaría hablar sobre mi negocio.";
 
     /// <summary>Human-readable number for visible text.</summary>
-    public const string WhatsAppDisplay = "(786) 717-8626";
+    public const string WhatsAppDisplay = "(786) 717-8625";
 
     /// <summary>Click-to-chat link with the prefilled message in the given language ("es" or anything else = English).</summary>
     public static string WhatsAppUrl(string? languageCode)
