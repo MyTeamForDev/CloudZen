@@ -46,7 +46,7 @@ public class ChatFunction(
 
     private const string AnthropicApiUrl = "https://api.anthropic.com/v1/messages";
     private const string AnthropicVersion = "2023-06-01";
-    private const string DefaultModel = "claude-sonnet-5-5";
+    private const string DefaultModel = "claude-haiku-5-5";
     // Headroom for non-text output the model may emit first; with 200 some replies hit max_tokens before any text.
     // The visible reply is still capped by MaxReplyLength.
     private const int MaxTokens = 1024;
@@ -505,7 +505,10 @@ public class ChatFunction(
         {
             model = _config["ANTHROPIC_MODEL"] is { Length: > 0 } configuredModel ? configuredModel : DefaultModel,
             max_tokens = MaxTokens,
-            system = SystemPrompt,
+            // Short FAQ-style answers: low effort keeps hidden reasoning (and cost/latency) small.
+            output_config = new { effort = "low" },
+            // The ~4K-token prompt + knowledge base is identical on every request; cache it (silently skipped below the model's minimum).
+            system = new[] { new { type = "text", text = SystemPrompt, cache_control = new { type = "ephemeral" } } },
             messages = recentMessages
         };
 
@@ -603,6 +606,16 @@ public class ChatFunction(
         }
 
         var text = replyBuilder.ToString();
+
+        if (doc.RootElement.TryGetProperty("usage", out var usage))
+        {
+            _logger.LogInformation(
+                "Anthropic usage: input={Input}, output={Output}, cache_read={CacheRead}, cache_write={CacheWrite}",
+                usage.TryGetProperty("input_tokens", out var i) ? i.GetInt32() : 0,
+                usage.TryGetProperty("output_tokens", out var o) ? o.GetInt32() : 0,
+                usage.TryGetProperty("cache_read_input_tokens", out var cr) ? cr.GetInt32() : 0,
+                usage.TryGetProperty("cache_creation_input_tokens", out var cw) ? cw.GetInt32() : 0);
+        }
 
         if (string.IsNullOrEmpty(text))
         {
