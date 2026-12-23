@@ -44,3 +44,24 @@
     height: 1px;
     background: rgba(137, 214, 220, 0.18);
 }
+
+/* ── WhatsApp link (child component: scoped styles above do not reach it) ── */
+.footer-wrapper ::deep .wa-link {
+    color: #9ca3af;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 400;
+}
+
+.footer-wrapper ::deep .wa-link:hover {
+    color: #89D6DC;
+}
+
+.footer-wrapper ::deep .wa-link:focus-visible {
+    outline-color: #89D6DC;
+}
+
+.footer-wrapper ::deep .wa-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+}
