@@ -47,7 +47,6 @@
     <link href="CloudZen.styles.css" rel="stylesheet" />
     <link rel="stylesheet" href="css/tailwind.css" />
     <link href="manifest.webmanifest" rel="manifest" />
-    <link rel="preload" as="image" href="/images/hero-ai-illustration.avif" type="image/avif" media="(min-width: 768px)" fetchpriority="high" />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous" />
 
@@ -207,16 +206,33 @@
                         <i class="bi bi-arrow-right transition-transform group-hover:translate-x-1" aria-hidden="true"></i>
                     </a>
                 </div>
-                <div class="hidden md:block">
+                <div class="hidden md:block" aria-hidden="true">
                     <div class="rounded-2xl border border-teal-cyan-aqua-200/60 bg-teal-cyan-aqua-50/50 p-3 lg:p-4">
                         <div class="overflow-hidden rounded-xl bg-white ring-1 ring-teal-cyan-aqua-200/50">
-                            <picture class="contents">
-                                <source srcset="/images/hero-ai-illustration.avif" type="image/avif" />
-                                <img src="/images/hero-ai-illustration.webp"
-                                     alt="AI automation workflow illustration"
-                                     class="w-full object-contain"
-                                     width="640" height="427" loading="eager" fetchpriority="high" decoding="async" />
-                            </picture>
+                            <div class="flex items-center justify-between border-b border-teal-cyan-aqua-100 px-4 py-3">
+                                <div class="flex items-center gap-2">
+                                    <span class="hero-mock-dot h-2 w-2 rounded-full bg-teal-cyan-aqua-600"></span>
+                                    <span class="text-sm font-semibold text-gray-900">Quote assistant</span>
+                                </div>
+                                <span class="text-xs font-semibold uppercase tracking-[0.1em] text-teal-cyan-aqua-600">Live</span>
+                            </div>
+                            <div class="space-y-3 px-4 py-4">
+                                <div class="max-w-[80%] rounded-2xl rounded-bl-md bg-gray-100 px-4 py-2.5 text-sm text-gray-700">Hi, can I get a quote for next week?</div>
+                                <div class="ml-auto max-w-[85%] rounded-2xl rounded-br-md border border-teal-cyan-aqua-200 bg-teal-cyan-aqua-50 px-4 py-2.5 text-sm text-gray-900">Of course. Two quick questions, then you get a written estimate.</div>
+                                <div class="hero-mock-typing ml-auto flex w-fit items-center gap-1 rounded-2xl rounded-br-md border border-teal-cyan-aqua-200 bg-teal-cyan-aqua-50 px-4 py-3">
+                                    <span class="h-1.5 w-1.5 rounded-full bg-teal-cyan-aqua-600"></span>
+                                    <span class="h-1.5 w-1.5 rounded-full bg-teal-cyan-aqua-600"></span>
+                                    <span class="h-1.5 w-1.5 rounded-full bg-teal-cyan-aqua-600"></span>
+                                </div>
+                            </div>
+                            <div class="border-t border-teal-cyan-aqua-100 bg-teal-cyan-aqua-50/40 px-4 py-4">
+                                <p class="mb-3 text-xs font-semibold uppercase tracking-[0.1em] text-gray-600">Handled for you</p>
+                                <ul class="space-y-2.5 text-sm">
+                                    <li class="flex items-center justify-between gap-3"><span class="flex items-center gap-2 text-gray-900"><i class="bi bi-check-circle-fill text-teal-cyan-aqua-600"></i>Lead captured</span><span class="text-gray-600">Done</span></li>
+                                    <li class="flex items-center justify-between gap-3"><span class="flex items-center gap-2 text-gray-900"><i class="bi bi-check-circle-fill text-teal-cyan-aqua-600"></i>Estimate drafted</span><span class="text-gray-600">Done</span></li>
+                                    <li class="flex items-center justify-between gap-3"><span class="flex items-center gap-2 text-gray-900"><i class="bi bi-clock-fill text-teal-cyan-aqua-600"></i>Follow-up scheduled</span><span class="text-gray-600">Mon 9:00</span></li>
+                                </ul>
+                            </div>
                         </div>
                     </div>
                 </div>
