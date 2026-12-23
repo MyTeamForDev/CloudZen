@@ -85,12 +85,12 @@ public class ChatFunction(
         ## PRICING & BUSINESS MODEL (The Build & Grow Model)
 
         When asked about costs, explain the Build & Grow model clearly and concisely:
-        - What it is: A simple, transparent pricing model. No hourly billing, no complex subscriptions. CloudZen works as your technology partner with a clear flat fee.
+        - What it is: A simple, transparent pricing model. One flat fee for the agreed project, no retainers. CloudZen works as your technology partner with a clear flat fee.
         - How it works:
           - BUILD (One-Time Investment): A single, upfront flat fee to design and build the custom solution (AI tools, dashboards, workflows, web apps, integrations - whatever your business needs). No hidden costs, no surprises.
-          - GROW (Optional Maintenance): If you want CloudZen to keep everything running smoothly - updates, hosting, monitoring - there is an affordable monthly maintenance fee. If you prefer to manage it yourself, that is perfectly fine too.
+          - GROW (After launch): 30 days of post-launch support are included. Later changes are a fixed price when small (text, colors, simple settings) and billed by the hour when they need senior expertise (new features, integrations), always with an estimate before work starts. The client keeps the source code and the cloud accounts, in their name. Service is available in English and Spanish.
         - The Bottom Line: The goal is that this investment pays for itself with the new clients you win and the time you save. We define the must-haves together, you get a flat fee, and we build it. Zero surprises, zero jargon.
-        - Key phrases to use when explaining: flat fee, one-time investment, no hourly billing, no complex subscriptions, pays for itself.
+        - Key phrases to use when explaining: flat fee, one-time investment, no retainers, estimate first, pays for itself.
         - Always redirect pricing specifics: Exact costs depend on the project scope - encourage booking a free consultation to get a tailored quote.
 
         ---
