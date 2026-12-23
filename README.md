@@ -59,7 +59,7 @@ CloudZen is one site, but several parts run as self-contained sub-applications o
 | **AI Chatbot** | Floating widget on every page | Claude assistant limited to CloudZen's services; 1-2 sentence replies, always proposes a next step, converts to booking | `Features/Chat` | `/api/chat` (Anthropic) |
 | **Appointment Booking** | `/contact` | Multi-step flow: calendar, time slots, time-zone picker, details, confirmation, add-to-Google-Calendar link | `Features/Booking` (`BookingContact` orchestrator) | `/api/book-appointment` (n8n) |
 | **Manage Appointment** | `/manage-appointment` | Cancel or reschedule an existing booking after booking-ID and email verification | `ManageAppointmentCancel`, `ManageAppointmentReschedule` | `/api/book-appointment` (`verify`, `cancel`, `reschedule`) |
-| **Contact form** | `/contact` | Validated message form; email relayed through Brevo SMTP | `Features/Contact` | `/api/send-email` |
+| **Contact form** | `/` and `/contact` | Short proposal form (name, one contact, need); email relayed through Brevo SMTP | `Features/Contact` | `/api/send-email` |
 | **Blog** | `/blog`, `/blog/{slug}` | Markdown posts (Markdig), share bar (LinkedIn, X, email, copy link), copy-ready LinkedIn text, static OG share cards | `Features/Blog` | Static content |
 | **Profile (Who I Am)** | `/whoiam` | Recruiter-ready profile: header, about, services, architecture, experience, skills, highlights, resume download | `Features/Profile` | Static + `ResumeService` |
 | **Projects portfolio** | `/projects` | Case studies with filters (technology, status, type), pagination and a featured flag | `Features/Projects` | Static |
@@ -105,7 +105,7 @@ CloudZen is one site, but several parts run as self-contained sub-applications o
 - [x] **Mission, FAQ, Privacy and Terms pages** - Legal and trust content under `Features/Legal` and `Features/Landing`
 
 ### Business Features
-- [x] **Contact Form** - Validated contact form; the API relays email through Brevo SMTP (MailKit)
+- [x] **Contact Form** - Short validated proposal form (name, one contact field, need); the API relays email through Brevo SMTP (MailKit)
 - [x] **AI Chatbot** - Embedded assistant powered by Anthropic Claude via the `/api/chat` proxy, with server-side knowledge base, lead conversion, and abuse protection
 - [x] **Resume Download** - Resume delivery from Azure Blob Storage (`ResumeService`)
 - [x] **Service Offerings Display** - Dynamic service cards showcasing consulting capabilities
