@@ -508,6 +508,37 @@ public class ChatFunction(
         };
 
         var json = JsonSerializer.Serialize(anthropicRequest);
+        var reply = await SendAnthropicRequestAsync(httpClient, json, apiKey);
+
+        if (string.IsNullOrEmpty(reply))
+        {
+            // Anthropic occasionally returns a 200 with no text; one retry is cheaper than a dead-end answer.
+            _logger.LogWarning("Anthropic returned empty text. Retrying once.");
+            reply = await SendAnthropicRequestAsync(httpClient, json, apiKey);
+        }
+
+        if (string.IsNullOrEmpty(reply))
+        {
+            return "Sorry, I couldn't generate a response. Please try again.";
+        }
+
+        // Truncate reply if it exceeds the max length, cutting at the last sentence boundary
+        if (reply.Length > MaxReplyLength)
+        {
+            _logger.LogWarning("Anthropic reply exceeded {MaxLength} chars ({ActualLength}). Truncating.", MaxReplyLength, reply.Length);
+            var truncated = reply[..MaxReplyLength];
+            var lastSentenceEnd = truncated.LastIndexOfAny(['.', '!', '?']);
+            reply = lastSentenceEnd > 0 ? truncated[..(lastSentenceEnd + 1)] : truncated + "…";
+        }
+
+        return reply;
+    }
+
+    /// <summary>
+    /// Sends one request to the Anthropic Messages API and returns the reply text (empty when the model returned none).
+    /// </summary>
+    private async Task<string> SendAnthropicRequestAsync(HttpClient httpClient, string json, string apiKey)
+    {
         var content = new StringContent(json, Encoding.UTF8, "application/json");
 
         using var request = new HttpRequestMessage(HttpMethod.Post, AnthropicApiUrl);
@@ -558,6 +589,7 @@ public class ChatFunction(
         // Parse the Anthropic response to extract the text
         using var doc = JsonDocument.Parse(responseBody);
         var contentArray = doc.RootElement.GetProperty("content");
+        var stopReason = doc.RootElement.TryGetProperty("stop_reason", out var stopElement) ? stopElement.GetString() : null;
         var replyBuilder = new StringBuilder();
 
         foreach (var block in contentArray.EnumerateArray())
@@ -568,23 +600,15 @@ public class ChatFunction(
             }
         }
 
-        var reply = replyBuilder.ToString();
+        var text = replyBuilder.ToString();
 
-        if (string.IsNullOrEmpty(reply))
+        if (string.IsNullOrEmpty(text))
         {
-            _logger.LogWarning("Anthropic API returned empty content.");
-            return "Sorry, I couldn't generate a response. Please try again.";
+            _logger.LogWarning(
+                "Anthropic API returned empty content. stop_reason={StopReason}, blocks={BlockCount}",
+                stopReason, contentArray.GetArrayLength());
         }
 
-        // Truncate reply if it exceeds the max length, cutting at the last sentence boundary
-        if (reply.Length > MaxReplyLength)
-        {
-            _logger.LogWarning("Anthropic reply exceeded {MaxLength} chars ({ActualLength}). Truncating.", MaxReplyLength, reply.Length);
-            var truncated = reply[..MaxReplyLength];
-            var lastSentenceEnd = truncated.LastIndexOfAny(['.', '!', '?']);
-            reply = lastSentenceEnd > 0 ? truncated[..(lastSentenceEnd + 1)] : truncated + "…";
-        }
-
-        return reply;
+        return text;
     }
 }
