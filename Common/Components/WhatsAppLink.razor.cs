@@ -5,7 +5,7 @@ namespace CloudZen.Common.Components;
 /// <summary>Where the WhatsApp link is shown; controls size and label.</summary>
 public enum WhatsAppLinkVariant
 {
-    /// <summary>Round icon in the header; label appears from the lg breakpoint.</summary>
+    /// <summary>Round icon in the header; label appears from the xl breakpoint.</summary>
     Header,
     /// <summary>Icon plus short label, inherits the surrounding link color (menu, footer).</summary>
     Inline,
