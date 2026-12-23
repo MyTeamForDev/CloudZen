@@ -7,13 +7,13 @@ namespace CloudZen.Features.Booking.Models;
 /// </summary>
 public class CancelFormModel
 {
-    [Required(ErrorMessage = "Please enter your booking ID")]
+    [Required(ErrorMessage = "book.v.id")]
     [RegularExpression(@"^APT-[A-Z0-9]{8}-[A-Z0-9]{4}$",
-        ErrorMessage = "Please enter a valid booking ID (e.g., APT-MN7O3825-TMVP)")]
+        ErrorMessage = "book.v.idinvalid")]
     public string? BookingId { get; set; }
 
-    [Required(ErrorMessage = "Please enter your email address")]
-    [EmailAddress(ErrorMessage = "Please enter a valid email address")]
+    [Required(ErrorMessage = "book.v.email")]
+    [EmailAddress(ErrorMessage = "book.v.emailinvalid")]
     public string? Email { get; set; }
 }
 
@@ -22,12 +22,12 @@ public class CancelFormModel
 /// </summary>
 public class RescheduleFormModel
 {
-    [Required(ErrorMessage = "Please enter your booking ID")]
+    [Required(ErrorMessage = "book.v.id")]
     [RegularExpression(@"^APT-[A-Z0-9]{8}-[A-Z0-9]{4}$",
-        ErrorMessage = "Please enter a valid booking ID (e.g., APT-MN7O3825-TMVP)")]
+        ErrorMessage = "book.v.idinvalid")]
     public string? BookingId { get; set; }
 
-    [Required(ErrorMessage = "Please enter your email address")]
-    [EmailAddress(ErrorMessage = "Please enter a valid email address")]
+    [Required(ErrorMessage = "book.v.email")]
+    [EmailAddress(ErrorMessage = "book.v.emailinvalid")]
     public string? Email { get; set; }
 }

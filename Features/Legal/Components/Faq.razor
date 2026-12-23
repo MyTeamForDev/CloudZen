@@ -1,6 +1,7 @@
+@inherits LocalizedComponentBase
 @page "/faq"
 
-<PageTitle>FAQ — CloudZen | Frequently Asked Questions</PageTitle>
+<PageTitle>@L["svc.faq.title"]</PageTitle>
 <HeadContent>
     <meta name="description" content="Frequently asked questions about CloudZen's technology consulting services, pricing, process, and more." />
     <link rel="canonical" href="https://www.cloud-zen.net/faq" />
@@ -11,11 +12,11 @@
 
         @* ── Header ── *@
         <header class="mb-10 text-center">
-            <h1 class="entrance entrance-1 text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">Frequently Asked Questions</h1>
+            <h1 class="entrance entrance-1 text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">@L["svc.faq.h1"]</h1>
             <div class="entrance entrance-2 w-16 h-1 bg-teal-cyan-aqua-600 mx-auto rounded-full mt-4 mb-4"></div>
             <p class="entrance entrance-3 mt-3 text-gray-500 max-w-xl mx-auto">
-                Everything you need to know about working with CloudZen. Can't find what you're looking for?
-                <a href="/contact" class="faq-inline-link">Get in touch</a>.
+                @L["svc.faq.intro"]
+                <a href="/contact" class="faq-inline-link">@L["svc.faq.touch"]</a>.
             </p>
         </header>
 
@@ -38,7 +39,7 @@
                                 aria-expanded="@isOpen.ToString().ToLowerInvariant()"
                                 aria-controls="@panelId"
                                 @onclick="() => Toggle(index)">
-                            <span class="faq-question">@item.Question</span>
+                            <span class="faq-question">@L[item.Question]</span>
                             <svg class="faq-chevron @(isOpen ? "faq-chevron--open" : "")"
                                  width="20" height="20" viewBox="0 0 20 20" fill="none"
                                  stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -51,7 +52,7 @@
                          aria-labelledby="@headingId"
                          class="faq-panel @(isOpen ? "faq-panel--open" : "")">
                         <div class="faq-answer">
-                            @item.Answer
+                            @((MarkupString)L[item.Answer])
                         </div>
                     </div>
                 </div>
@@ -61,13 +62,13 @@
 
         @* ── CTA ── *@
         <div class="reveal faq-cta">
-            <h2 class="text-lg font-semibold text-gray-800 mb-2">Still have questions?</h2>
+            <h2 class="text-lg font-semibold text-gray-800 mb-2">@L["svc.faq.cta.title"]</h2>
             <p class="text-gray-500 text-sm mb-4">
-                We'd love to hear from you. Book a free consultation or drop us a message.
+                @L["svc.faq.cta.text"]
             </p>
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-                <a href="/contact" class="faq-cta-button btn-cta">Book a Consultation</a>
-                <a href="mailto:cloudzen.inc@gmail.com" class="faq-cta-button faq-cta-button--secondary">Email Us</a>
+                <a href="/contact" class="faq-cta-button btn-cta">@L["svc.faq.cta.book"]</a>
+                <a href="mailto:cloudzen.inc@gmail.com" class="faq-cta-button faq-cta-button--secondary">@L["svc.faq.cta.email"]</a>
             </div>
         </div>
 

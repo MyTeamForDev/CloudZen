@@ -14,6 +14,7 @@ using CloudZen.Features.Profile.Services;
 using CloudZen.Features.Projects.Services;
 using CloudZen.Features.Tickets.Services;
 using CloudZen.Common.Options;
+using CloudZen.Common.Localization;
 
 var builder = WebAssemblyHostBuilder.CreateDefault(args);
 builder.RootComponents.Add<App>("#app");
@@ -97,6 +98,7 @@ builder.Services.AddOptions<BookingServiceOptions>()
 // =============================================================================
 
 // Register GoogleCalendarUrlService
+builder.Services.AddScoped<ILanguageState, LanguageState>();
 builder.Services.AddScoped<IGoogleCalendarUrlService, GoogleCalendarUrlService>();
 
 // Register BookingService for calendar logic, date availability, and formatting

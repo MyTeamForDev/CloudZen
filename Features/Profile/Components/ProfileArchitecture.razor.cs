@@ -16,21 +16,21 @@ public sealed partial class ProfileArchitecture
         string? EvidenceAfter = null,
         string? EvidenceHref = null);
 
-    private const string Source = "As built in PL Connect, an internal Miami-Dade County Public Schools system.";
+    private const string Source = "pg.arch.source";
 
-    private const string Note = "If no employee record matches the sign-in, access is denied.";
+    private const string Note = "pg.arch.note";
 
     private static readonly Node[] Nodes =
     [
-        new("React SPA", "Signs in with MSAL and PKCE."),
-        new("Microsoft Entra ID", "Issues the OIDC tokens."),
+        new("React SPA", "pg.arch.n1"),
+        new("Microsoft Entra ID", "pg.arch.n2"),
         new(".NET 10 Minimal API",
-            "Role policies and record-ownership checks, enforced on the server.",
+            "pg.arch.n3",
             Enforces: true,
-            Evidence: "The policies and ownership checks are internal, with no public source. Closest public code:",
+            Evidence: "pg.arch.ev",
             EvidenceLabel: "IdentityBridge",
-            EvidenceAfter: "(Entra, Auth0 and Cognito adapters, simulated sign-in)",
+            EvidenceAfter: "pg.arch.after",
             EvidenceHref: "https://github.com/dariemcarlosdev/IdentityBridge"),
-        new("SQL Server", "EF Core, plus an append-only audit log written in the same transaction.")
+        new("SQL Server", "pg.arch.n4")
     ];
 }

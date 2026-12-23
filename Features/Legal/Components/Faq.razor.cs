@@ -3,7 +3,7 @@ using Microsoft.JSInterop;
 
 namespace CloudZen.Features.Legal.Components;
 
-public sealed partial class Faq : ComponentBase
+public sealed partial class Faq
 {
     [Inject] private IJSRuntime JS { get; set; } = default!;
 
@@ -20,116 +20,21 @@ public sealed partial class Faq : ComponentBase
         }
     }
 
-    private sealed record FaqItem(string Question, RenderFragment Answer);
+    private sealed record FaqItem(string Question, string Answer);
 
     private readonly List<FaqItem> _faqItems =
     [
-        new("What does CloudZen do?", builder =>
-        {
-            builder.AddMarkupContent(0,
-                "<p>CloudZen helps small businesses modernize their technology. " +
-                "We build custom systems, migrate to the cloud, automate workflows, and create data dashboards — " +
-                "so you can focus on growing your business instead of wrestling with outdated tools.</p>");
-        }),
-
-        new("How does the Build & Grow model work?", builder =>
-        {
-            builder.AddMarkupContent(0,
-                "<p>Our process has three simple stages:</p>" +
-                "<ol class=\"faq-ordered-list\">" +
-                "<li><strong>Discover</strong> — We learn about your business, goals, and pain points in a free consultation.</li>" +
-                "<li><strong>Build</strong> — We design and develop your solution in short stages, with weekly check-ins so you see progress every step of the way.</li>" +
-                "<li><strong>Launch &amp; Grow</strong> — We deploy, train your team, and include 30 days of post-launch support.</li>" +
-                "</ol>");
-        }),
-
-        new("How much do your services cost?", builder =>
-        {
-            builder.AddMarkupContent(0,
-                "<p>We use a <strong>flat-fee project model</strong> — no retainers. After your free consultation, " +
-                "we provide a clear proposal with a fixed price based on your project scope. Later changes are priced separately: a fixed price when small, by the hour when they need senior expertise, always with an estimate before work starts. " +
-                "The initial consultation is always free with no obligation.</p>");
-        }),
-
-        new("How do I get started?", builder =>
-        {
-            builder.AddMarkupContent(0,
-                "<p>Easy — <a href=\"/contact\" class=\"faq-answer-link\">book a free 30-minute consultation</a>. " +
-                "We'll discuss your needs, answer your questions, and outline how we can help. " +
-                "No commitment required. You can also email us at " +
-                "<a href=\"mailto:cloudzen.inc@gmail.com\" class=\"faq-answer-link\">cloudzen.inc@gmail.com</a> " +
-                "and we'll respond within 24 hours.</p>");
-        }),
-
-        new("What technologies do you use?", builder =>
-        {
-            builder.AddMarkupContent(0,
-                "<p>We work with modern, proven technologies including " +
-                "<a href=\"https://dotnet.microsoft.com/\" class=\"faq-answer-link\" rel=\"noopener\">.NET</a>, " +
-                "<a href=\"https://learn.microsoft.com/aspnet/core/blazor/\" class=\"faq-answer-link\" rel=\"noopener\">Blazor</a>, " +
-                "<a href=\"https://azure.microsoft.com/en-us\" class=\"faq-answer-link\" rel=\"noopener\">Azure</a> cloud services, " +
-                "PostgreSQL, and AI-powered tools. But we're technology-agnostic — we choose the best tools " +
-                "for <em>your</em> specific needs, not the other way around.</p>");
-        }),
-
-        new("How long do projects typically take?", builder =>
-        {
-            builder.AddMarkupContent(0,
-                "<p>Timelines depend on scope, but most projects follow our staged approach:</p>" +
-                "<ul class=\"faq-unordered-list\">" +
-                "<li><strong>Small automation or dashboard</strong> — 2 to 4 weeks</li>" +
-                "<li><strong>System modernization</strong> — 1 to 3 months</li>" +
-                "<li><strong>Full custom platform</strong> — 3 to 6 months</li>" +
-                "</ul>" +
-                "<p>We break every project into short stages so you see progress weekly — no disappearing for months.</p>");
-        }),
-
-        new("Do you offer ongoing support after launch?", builder =>
-        {
-            builder.AddMarkupContent(0,
-                "<p>Yes. Every project includes <strong>30 days of post-launch support</strong>. After that, support is billed by the hour, and changes follow the same rule as during the project: " +
-                "a fixed price when small, by the hour when they need senior expertise, always with an estimate before work starts. We can also iterate on your solution " +
-                "as your business grows.</p>");
-        }),
-
-        new("Do I own the code and the cloud accounts?", builder =>
-        {
-            builder.AddMarkupContent(0,
-                "<p>Yes. When the project is handed over you keep the source code and the cloud accounts, in your name.</p>");
-        }),
-
-        new("Does CloudZen work with clients in Spanish?", builder =>
-        {
-            builder.AddMarkupContent(0,
-                "<p>Yes. CloudZen works with clients in English and Spanish.</p>");
-        }),
-
-        new("What industries do you work with?", builder =>
-        {
-            builder.AddMarkupContent(0,
-                "<p>We work across industries — our focus is on <strong>small businesses</strong> that need " +
-                "better technology without the overhead of a full IT department. We've helped companies in professional services, " +
-                "logistics, healthcare administration, retail operations, and more.</p>");
-        }),
-
-        new("Is my data secure?", builder =>
-        {
-            builder.AddMarkupContent(0,
-                "<p>We take security seriously. Our website uses HTTPS encryption, strict security headers, and " +
-                "all secrets are managed through " +
-                "<a href=\"https://learn.microsoft.com/azure/key-vault/general/overview\" class=\"faq-answer-link\" rel=\"noopener\">Azure Key Vault</a>. " +
-                "We follow industry best practices for input validation, rate limiting, and data protection, " +
-                "checked against the <a href=\"https://owasp.org/www-project-top-ten/\" class=\"faq-answer-link\" rel=\"noopener\">OWASP Top 10</a>. " +
-                "For full details, see our " +
-                "<a href=\"/privacy\" class=\"faq-answer-link\">Privacy Policy</a>.</p>");
-        }),
-
-        new("What if I'm not sure what I need?", builder =>
-        {
-            builder.AddMarkupContent(0,
-                "<p>That's exactly what the free consultation is for. Many of our clients start with a vague feeling that " +
-                "\"things could be better\" — and we help them identify specific improvements that will have the biggest " +
-                "impact. No jargon, no pressure. Just a conversation about your goals.</p>");
-        }),
+        new("svc.faq.q1", "svc.faq.a1"),
+        new("svc.faq.q2", "svc.faq.a2"),
+        new("svc.faq.q3", "svc.faq.a3"),
+        new("svc.faq.q4", "svc.faq.a4"),
+        new("svc.faq.q5", "svc.faq.a5"),
+        new("svc.faq.q6", "svc.faq.a6"),
+        new("svc.faq.q7", "svc.faq.a7"),
+        new("svc.faq.q8", "svc.faq.a8"),
+        new("svc.faq.q9", "svc.faq.a9"),
+        new("svc.faq.q10", "svc.faq.a10"),
+        new("svc.faq.q11", "svc.faq.a11"),
+        new("svc.faq.q12", "svc.faq.a12"),
     ];
 }

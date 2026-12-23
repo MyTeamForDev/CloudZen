@@ -1,3 +1,4 @@
+@inherits LocalizedComponentBase
 <footer class="footer-wrapper">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
@@ -6,7 +7,7 @@
 
             @* Column 1 — Brand *@
             <div class="flex flex-col items-center md:items-start gap-4">
-                <a href="/" class="inline-block footer-logo-link" aria-label="CloudZen Home">
+                <a href="/" class="inline-block footer-logo-link" aria-label="@L["footer.home"]">
                     <img src="/images/cloudzen-logo-2.png"
                          alt="CloudZen"
                          class="h-12 w-12 rounded-full object-cover"
@@ -14,26 +15,25 @@
                          loading="lazy" />
                 </a>
                 <p class="text-gray-400 text-sm leading-relaxed text-center md:text-left max-w-xs">
-                    Technology that works — so you can focus on growing.
-                    We modernize systems, automate workflows, and deliver practical AI.
+                    @L["footer.tagline"]
                 </p>
             </div>
 
             @* Column 2 — Navigation *@
             <div class="flex flex-col items-center md:items-start gap-3">
-                <h3 class="text-xs font-semibold uppercase tracking-widest text-gray-500 mb-1">Quick Links</h3>
-                <nav class="flex flex-col items-center md:items-start gap-2" aria-label="Footer navigation">
-                    <a href="/services" class="footer-link">Services</a>
-                    <a href="/mission" class="footer-link">About</a>
-                    <a href="/whoiam" class="footer-link">The Team</a>
-                    <a href="/faq" class="footer-link">FAQ</a>
-                    <a href="/contact" class="footer-link">Contact</a>
+                <h3 class="text-xs font-semibold uppercase tracking-widest text-gray-500 mb-1">@L["footer.links"]</h3>
+                <nav class="flex flex-col items-center md:items-start gap-2" aria-label="@L["footer.nav"]">
+                    <a href="/services" class="footer-link">@L["nav.services"]</a>
+                    <a href="/mission" class="footer-link">@L["nav.about"]</a>
+                    <a href="/whoiam" class="footer-link">@L["footer.team"]</a>
+                    <a href="/faq" class="footer-link">@L["nav.faq"]</a>
+                    <a href="/contact" class="footer-link">@L["footer.contact"]</a>
                 </nav>
             </div>
 
             @* Column 3 — Connect *@
             <div class="flex flex-col items-center md:items-start gap-3">
-                <h3 class="text-xs font-semibold uppercase tracking-widest text-gray-500 mb-1">Connect</h3>
+                <h3 class="text-xs font-semibold uppercase tracking-widest text-gray-500 mb-1">@L["footer.connect"]</h3>
                 <div class="flex flex-col items-center md:items-start gap-3">
                     <a href="https://www.linkedin.com/in/dariemcarlos"
                        target="_blank" rel="noopener noreferrer"
@@ -65,11 +65,11 @@
         @* ── Bottom Bar ── *@
         <div class="footer-divider"></div>
         <div class="flex flex-col sm:flex-row items-center justify-between gap-3 py-6 text-xs text-gray-500">
-            <p>© @CurrentYear CloudZen Inc. All rights reserved.</p>
+            <p>© @CurrentYear CloudZen Inc. @L["footer.rights"]</p>
             <div class="flex items-center gap-4">
-                <a href="/privacy" class="hover:text-gray-300 transition-colors">Privacy Policy</a>
+                <a href="/privacy" class="hover:text-gray-300 transition-colors">@L["footer.privacy"]</a>
                 <span class="text-gray-700">·</span>
-                <a href="/terms" class="hover:text-gray-300 transition-colors">Terms of Service</a>
+                <a href="/terms" class="hover:text-gray-300 transition-colors">@L["footer.terms"]</a>
             </div>
         </div>
     </div>

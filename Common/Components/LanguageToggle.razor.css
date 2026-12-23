@@ -1,0 +1,39 @@
+.lang-toggle {
+    display: inline-flex;
+    border: 1px solid rgb(137 214 220);
+    border-radius: 9999px;
+    overflow: hidden;
+}
+
+.lang-toggle__btn {
+    min-width: 2.25rem;
+    min-height: 2rem;
+    padding: 0 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: rgb(64 103 107);
+    background: transparent;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lang-toggle__btn:hover {
+    background: rgb(218 246 249);
+}
+
+.lang-toggle__btn[aria-pressed="true"] {
+    color: #fff;
+    background: rgb(64 103 107);
+}
+
+.lang-toggle__btn:focus-visible {
+    outline: 2px solid #0F1E1F;
+    outline-offset: -2px;
+}
+
+@media (max-width: 1023px) {
+    .lang-toggle__btn {
+        min-height: 2.75rem;
+        min-width: 2.75rem;
+    }
+}

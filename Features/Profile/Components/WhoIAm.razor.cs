@@ -58,22 +58,23 @@ public partial class WhoIAm
 
     private static readonly IReadOnlyList<HeroSignal> HeroSignals =
     [
-        new("Identity and access", "Microsoft Entra ID sign-in with roles enforced server-side, in a district system used by staff."),
-        new("Delivery", "Separate Development, Staging and Production builds, shipped through GitHub Actions."),
-        new("AI with a spec", "Specs and ADRs come first and agents build against them. The GeoFixly API has 1,038 tests.")
+        new("pg.who.sig1.t", "pg.who.sig1.p"),
+        new("pg.who.sig2.t", "pg.who.sig2.p"),
+        new("pg.who.sig3.t", "pg.who.sig3.p")
     ];
 
     private static readonly IReadOnlyList<KeyResult> HeroResults =
     [
-        new("12 h to 10 s", "SAP master-data job"),
-        new("99.9%", "production uptime after the .NET Core migration"),
-        new("300K+", "student records synced by change detection")
+        new("pg.who.res1", "pg.who.res1l"),
+        new("99.9%", "pg.who.res2l"),
+        new("300K+", "pg.who.res3l")
     ];
 
     private List<ProjectInfo> FeaturedProjects = new();
 
     protected override void OnInitialized()
     {
+        base.OnInitialized();
         FeaturedProjects = ProjectService.GetAllProjects()
             .Where(p => p.Featured)
             .Take(3)

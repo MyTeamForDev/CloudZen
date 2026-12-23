@@ -15,6 +15,7 @@ public partial class ToolsOverview
 
     protected override void OnInitialized()
     {
+        base.OnInitialized();
         _tools = ToolService.GetAllTools();
     }
 }

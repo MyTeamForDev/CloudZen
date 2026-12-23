@@ -1,3 +1,4 @@
+@inherits LocalizedComponentBase
 @using CloudZen.Features.Booking.Models
 @using CloudZen.Features.Booking.Services
 
@@ -12,18 +13,18 @@
                 </div>
             </div>
 
-            <h3 class="text-3xl font-bold text-gray-800 mb-3">Appointment Rescheduled!</h3>
+            <h3 class="text-3xl font-bold text-gray-800 mb-3">@L["book.rs.done"]</h3>
             <p class="text-gray-500 mb-4 max-w-md mx-auto">
-                Your appointment <strong class="text-gray-700 font-mono">@rescheduleForm.BookingId</strong> has been rescheduled.
+                @L["book.cx.d1"] <strong class="text-gray-700 font-mono">@rescheduleForm.BookingId</strong> @L["book.rs.d1"]
             </p>
             <p class="text-gray-600 mb-8">
-                New time: <strong>@FormatSlotRange(selectedTime)</strong> on <strong>@selectedDate?.ToString("dddd, MMMM dd, yyyy")</strong>
+                @L["book.rs.newtime"] <strong>@FormatSlotRange(selectedTime)</strong> @L["book.conf.b2"] <strong>@(selectedDate.HasValue ? BookingDateFormat.Long(selectedDate.Value, L.IsSpanish) : string.Empty)</strong>
             </p>
 
             <button @onclick="Reset"
                     class="inline-flex items-center px-6 py-3 bg-white border-2 border-gray-200 text-gray-700 font-semibold rounded-xl hover:border-teal-cyan-aqua-300 hover:text-teal-cyan-aqua-500 transition-all duration-200">
                 <i class="bi bi-arrow-repeat mr-2"></i>
-                Manage Another Appointment
+                @L["book.mg.another"]
             </button>
         </div>
     }
@@ -36,8 +37,8 @@
                     <i class="bi bi-calendar2-week text-teal-cyan-aqua-600 text-xl"></i>
                 </div>
                 <div>
-                    <h3 class="text-xl font-bold text-gray-800">Reschedule Appointment</h3>
-                    <p class="text-gray-500 text-sm">Step 1: Enter your booking details</p>
+                    <h3 class="text-xl font-bold text-gray-800">@L["book.rs.h"]</h3>
+                    <p class="text-gray-500 text-sm">@L["book.rs.step1"]</p>
                 </div>
             </div>
 
@@ -47,25 +48,25 @@
                 <!-- Booking ID -->
                 <div class="mb-5">
                     <label class="block text-sm font-semibold text-gray-700 mb-1">
-                        <i class="bi bi-bookmark mr-2 text-teal-cyan-aqua-600"></i>Booking ID
+                        <i class="bi bi-bookmark mr-2 text-teal-cyan-aqua-600"></i>@L["book.mg.id"]
                     </label>
                     <InputText @bind-Value="rescheduleForm.BookingId"
                                placeholder="APT-MN7O3825-TMVP"
                                class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-teal-cyan-aqua-600 focus:border-transparent transition duration-200 font-mono" />
-                    <ValidationMessage For="@(() => rescheduleForm.BookingId)" class="text-red-500 text-xs mt-1" />
-                    <p class="text-xs text-gray-400 mt-1">You can find this in your confirmation email</p>
+                    <LocalizedValidationMessage For="@(() => rescheduleForm.BookingId)" />
+                    <p class="text-xs text-gray-400 mt-1">@L["book.mg.idhint"]</p>
                 </div>
 
                 <!-- Email -->
                 <div class="mb-6">
                     <label class="block text-sm font-semibold text-gray-700 mb-1">
-                        <i class="bi bi-envelope mr-2 text-teal-cyan-aqua-600"></i>Email Address
+                        <i class="bi bi-envelope mr-2 text-teal-cyan-aqua-600"></i>@L["book.mg.email"]
                     </label>
                     <InputText @bind-Value="rescheduleForm.Email"
                                type="email"
-                               placeholder="john@example.com"
+                               placeholder="@L["book.mg.email.ph"]"
                                class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-teal-cyan-aqua-600 focus:border-transparent transition duration-200" />
-                    <ValidationMessage For="@(() => rescheduleForm.Email)" class="text-red-500 text-xs mt-1" />
+                    <LocalizedValidationMessage For="@(() => rescheduleForm.Email)" />
                 </div>
 
                 <!-- API Error (booking not found or server error) -->
@@ -76,12 +77,12 @@
                             <i class="bi bi-exclamation-triangle text-red-600 text-sm"></i>
                         </div>
                         <div class="flex-1 min-w-0">
-                            <p class="font-semibold text-red-800 text-sm">Booking Not Found</p>
-                            <p class="text-sm text-red-600 mt-0.5">@errorMessage</p>
+                            <p class="font-semibold text-red-800 text-sm">@L["book.rs.nf"]</p>
+                            <p class="text-sm text-red-600 mt-0.5">@L[errorMessage]</p>
                             <a href="mailto:cloudzen.inc@gmail.com"
                                class="inline-flex items-center gap-1 text-xs text-red-700 font-medium mt-2 hover:underline">
                                 <i class="bi bi-envelope text-xs"></i>
-                                Contact support
+                                @L["book.mg.support"]
                             </a>
                         </div>
                     </div>
@@ -98,13 +99,13 @@
                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                             </svg>
-                            Verifying booking...
+                            @L["book.rs.verifying"]
                         </span>
                     }
                     else
                     {
                         <span class="flex items-center justify-center">
-                            Continue to Select New Time
+                            @L["book.rs.continue"]
                             <i class="bi bi-arrow-right ml-2"></i>
                         </span>
                     }
@@ -120,10 +121,10 @@
             <div class="lg:w-80 bg-teal-cyan-aqua-900 p-6 lg:p-8 text-white">
                 <div class="mb-6">
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 rounded-full text-xs font-medium text-teal-cyan-aqua-200 mb-4">
-                        <i class="bi bi-calendar2-week"></i> Rescheduling
+                        <i class="bi bi-calendar2-week"></i> @L["book.rs.badge"]
                     </span>
-                    <h3 class="text-2xl font-bold mb-2">Select New Time</h3>
-                    <p class="text-teal-cyan-aqua-100 text-sm">Booking: <span class="font-mono">@rescheduleForm.BookingId</span></p>
+                    <h3 class="text-2xl font-bold mb-2">@L["book.rs.select"]</h3>
+                    <p class="text-teal-cyan-aqua-100 text-sm">@L["book.rs.booking"] <span class="font-mono">@rescheduleForm.BookingId</span></p>
                 </div>
 
                 @if (selectedDate.HasValue)
@@ -131,7 +132,7 @@
                     <div class="space-y-3 text-sm">
                         <div class="flex items-center gap-3">
                             <i class="bi bi-calendar-event text-teal-cyan-aqua-300"></i>
-                            <span>@selectedDate.Value.ToString("dddd, MMMM dd, yyyy")</span>
+                            <span>@BookingDateFormat.Long(selectedDate.Value, L.IsSpanish)</span>
                         </div>
                         @if (!string.IsNullOrEmpty(selectedTime))
                         {
@@ -150,9 +151,9 @@
                     <button @onclick="GoBackToDetails"
                             class="inline-flex items-center text-gray-500 hover:text-teal-cyan-aqua-600 transition-colors">
                         <i class="bi bi-arrow-left mr-2"></i>
-                        Back
+                        @L["book.rs.back"]
                     </button>
-                    <span class="text-sm text-gray-500">Step 2 of 2</span>
+                    <span class="text-sm text-gray-500">@L["book.rs.step2"]</span>
                 </div>
 
                 <!-- Calendar and Time Slots Side by Side -->
@@ -186,8 +187,8 @@
                             <i class="bi bi-exclamation-triangle text-red-600"></i>
                         </div>
                         <div>
-                            <p class="font-semibold text-red-800">Unable to reschedule</p>
-                            <p class="text-sm text-red-600 mt-1">@errorMessage</p>
+                            <p class="font-semibold text-red-800">@L["book.rs.fail"]</p>
+                            <p class="text-sm text-red-600 mt-1">@L[errorMessage]</p>
                         </div>
                     </div>
                 }
@@ -206,14 +207,14 @@
                                         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                                         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                     </svg>
-                                    Rescheduling...
+                                    @L["book.rs.busy"]
                                 </span>
                             }
                             else
                             {
                                 <span class="flex items-center justify-center">
                                     <i class="bi bi-calendar-check mr-2"></i>
-                                    Confirm New Time
+                                    @L["book.rs.confirm"]
                                 </span>
                             }
                         </button>

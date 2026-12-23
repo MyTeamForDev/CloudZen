@@ -1,0 +1,50 @@
+.lang-suggest {
+    position: fixed;
+    left: 1rem;
+    bottom: 1rem;
+    z-index: 40;
+    max-width: min(20rem, calc(100vw - 2rem));
+    padding: 1rem;
+    background: #fff;
+    border: 1px solid rgb(137 214 220);
+    border-radius: 1rem;
+    box-shadow: 0 4px 16px rgba(15, 30, 31, 0.12);
+}
+
+.lang-suggest__text {
+    margin: 0 0 0.75rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: rgb(15 30 31);
+}
+
+.lang-suggest__actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.lang-suggest__yes,
+.lang-suggest__no {
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: 9999px;
+}
+
+.lang-suggest__yes {
+    color: #fff;
+    background: rgb(64 103 107);
+}
+
+.lang-suggest__no {
+    color: rgb(64 103 107);
+    background: transparent;
+    border: 1px solid rgb(137 214 220);
+}
+
+.lang-suggest__yes:focus-visible,
+.lang-suggest__no:focus-visible {
+    outline: 2px solid #0F1E1F;
+    outline-offset: 2px;
+}

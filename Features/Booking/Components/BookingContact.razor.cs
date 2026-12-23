@@ -60,6 +60,7 @@ public partial class BookingContact
     /// </summary>
     protected override void OnInitialized()
     {
+        base.OnInitialized();
         timeZoneLabel = BookingService.GetLocalTimeZoneLabel();
     }
 
@@ -151,13 +152,13 @@ public partial class BookingContact
             }
             else
             {
-                errorMessage = result.Error ?? "We couldn't schedule your meeting. Please try again.";
+                errorMessage = result.Error ?? "book.err.schedule";
                 isSlotTaken = result.IsSlotTaken;
             }
         }
         catch
         {
-            errorMessage = "Something went wrong. Please try again later.";
+            errorMessage = "book.err.generic";
         }
         finally
         {

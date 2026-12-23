@@ -1,8 +1,9 @@
+@inherits CloudZen.Common.Localization.LocalizedComponentBase
 @* How a sign-in becomes an authorized request, from a shipped project only. *@
 
 <div class="arch reveal bg-teal-cyan-aqua-900 rounded-2xl p-6 md:p-10 mb-8">
-    <h3 class="text-2xl md:text-3xl font-bold text-white mb-3 text-balance">From sign-in to authorized request</h3>
-    <p class="text-teal-cyan-aqua-100 text-pretty max-w-prose mb-8">@Source</p>
+    <h3 class="text-2xl md:text-3xl font-bold text-white mb-3 text-balance">@L["pg.arch.h"]</h3>
+    <p class="text-teal-cyan-aqua-100 text-pretty max-w-prose mb-8">@L[Source]</p>
 
     <ol class="flex flex-col md:flex-row md:items-stretch gap-1 md:gap-0">
         @for (int i = 0; i < Nodes.Length; i++)
@@ -10,16 +11,16 @@
             Node node = Nodes[i];
             <li class="arch-node rounded-xl border p-4 md:p-5 @(node.Enforces ? "md:flex-[1.6] border-teal-cyan-aqua-200 bg-teal-cyan-aqua-700" : "md:flex-1 border-teal-cyan-aqua-700 bg-teal-cyan-aqua-800")">
                 <p class="font-semibold text-white">@node.Title</p>
-                <p class="mt-1 text-sm text-teal-cyan-aqua-100 text-pretty">@node.Detail</p>
+                <p class="mt-1 text-sm text-teal-cyan-aqua-100 text-pretty">@L[node.Detail]</p>
 
                 @if (node.EvidenceHref is not null)
                 {
                     <p class="mt-3 pt-3 border-t border-teal-cyan-aqua-600 text-sm text-teal-cyan-aqua-100 text-pretty">
-                        @node.Evidence
+                        @L[node.Evidence]
                         <a href="@node.EvidenceHref" target="_blank" rel="noopener noreferrer"
                            class="arch-evidence text-teal-cyan-aqua-100 underline underline-offset-4 decoration-teal-cyan-aqua-300 hover:text-white">
-                            @node.EvidenceLabel<span class="sr-only"> (opens GitHub in a new tab)</span></a>
-                        @node.EvidenceAfter
+                            @node.EvidenceLabel<span class="sr-only"> (@L["pg.arch.gh"])</span></a>
+                        @L[node.EvidenceAfter]
                     </p>
                 }
             </li>
@@ -34,5 +35,5 @@
         }
     </ol>
 
-    <p class="arch-note mt-6 text-sm text-teal-cyan-aqua-100 text-pretty">@Note</p>
+    <p class="arch-note mt-6 text-sm text-teal-cyan-aqua-100 text-pretty">@L[Note]</p>
 </div>

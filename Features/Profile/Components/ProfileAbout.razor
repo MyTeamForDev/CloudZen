@@ -1,14 +1,15 @@
+@inherits CloudZen.Common.Localization.LocalizedComponentBase
 @* About me: short first-person story beside an "at a glance" list. Key results sit to the right. *@
 
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
     <div class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] gap-10 lg:gap-16 items-start">
         <div class="reveal">
-            <h2 id="about-me" class="scroll-mt-24 text-3xl font-bold text-teal-cyan-aqua-800 mb-6">About me</h2>
+            <h2 id="about-me" class="scroll-mt-24 text-3xl font-bold text-teal-cyan-aqua-800 mb-6">@L["pg.about.h"]</h2>
 
             <div class="space-y-4 text-teal-cyan-aqua-700 text-pretty max-w-prose">
                 @foreach (string paragraph in Paragraphs)
                 {
-                    <p>@paragraph</p>
+                    <p>@L[paragraph]</p>
                 }
             </div>
 
@@ -16,8 +17,8 @@
                 @foreach (GlanceItem item in Glance)
                 {
                     <div class="grid sm:grid-cols-[8rem_1fr] gap-1 sm:gap-4 py-3">
-                        <dt class="text-sm font-semibold text-teal-cyan-aqua-700">@item.Label</dt>
-                        <dd class="text-teal-cyan-aqua-700">@item.Value</dd>
+                        <dt class="text-sm font-semibold text-teal-cyan-aqua-700">@L[item.Label]</dt>
+                        <dd class="text-teal-cyan-aqua-700">@L[item.Value]</dd>
                     </div>
                 }
             </dl>

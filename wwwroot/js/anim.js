@@ -154,3 +154,21 @@ window.scrollToTop = function () {
 window.czPrefersReducedMotion = function () {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 };
+
+/* ── UI language (Common/Localization/LanguageState.cs) ──────────────────
+ * Choice persists in localStorage under cz-lang. Calls are synchronous
+ * (Blazor WASM in-process interop) so the first render is already localized.
+ */
+window.czGetSavedLang = function () {
+    try { return localStorage.getItem('cz-lang'); } catch (e) { return null; }
+};
+window.czSaveLang = function (code) {
+    try { localStorage.setItem('cz-lang', code); } catch (e) { /* storage blocked: choice lasts the session */ }
+    window.czApplyLang(code);
+};
+window.czApplyLang = function (code) {
+    document.documentElement.lang = code;
+};
+window.czBrowserLang = function () {
+    return (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+};

@@ -105,7 +105,7 @@ public class AppointmentService : IAppointmentService
 
             if (apiResponse is null)
             {
-                return AppointmentResponse.Fail(statusCode, "We received an unexpected response format.");
+                return AppointmentResponse.Fail(statusCode, "book.err.format");
             }
 
             return MapToAppointmentResponse(apiResponse, statusCode, action);
@@ -114,18 +114,18 @@ public class AppointmentService : IAppointmentService
         {
             _logger.LogError(ex, "Network error during {Action}: {Message}", action, ex.Message);
             return AppointmentResponse.NetworkError(
-                "Our booking system is temporarily unreachable. Please try again in a moment.");
+                "book.err.network");
         }
         catch (TaskCanceledException ex)
             when (ex.InnerException is TimeoutException || !ex.CancellationToken.IsCancellationRequested)
         {
             _logger.LogError(ex, "Timeout during {Action} after {Seconds}s", action, _options.TimeoutSeconds);
-            return AppointmentResponse.NetworkError("The request took too long. Please try again.");
+            return AppointmentResponse.NetworkError("book.err.timeout");
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Unexpected error during {Action}: {Message}", action, ex.Message);
-            return AppointmentResponse.Fail(500, "Something went wrong. Please try again later.");
+            return AppointmentResponse.Fail(500, "book.err.generic");
         }
     }
 
@@ -141,7 +141,7 @@ public class AppointmentService : IAppointmentService
                 : AppointmentResponse.Ok(statusCode, action, api.Message);
         }
 
-        var error = api.Message ?? "The operation could not be completed.";
+        var error = api.Message ?? "book.err.incomplete";
 
         if (error.Contains("not found", StringComparison.OrdinalIgnoreCase) ||
             error.Contains("couldn't find", StringComparison.OrdinalIgnoreCase) ||

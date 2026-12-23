@@ -18,6 +18,7 @@ public partial class Mission
 
     protected override void OnInitialized()
     {
+        base.OnInitialized();
         _missionPoints = MissionService.GetMissionPoints();
         _standards = MissionService.GetStandards();
     }

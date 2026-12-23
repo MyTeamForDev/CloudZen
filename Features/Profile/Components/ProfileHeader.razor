@@ -1,3 +1,4 @@
+@inherits CloudZen.Common.Localization.LocalizedComponentBase
 @* Profile Header — portfolio hero: identity, positioning, one primary action, secondary links *@
 
 <header class="profile-hero border-b border-teal-cyan-aqua-50 bg-white">
@@ -43,8 +44,8 @@
                         @foreach (KeyResult result in KeyResults)
                         {
                             <div>
-                                <dt class="text-xl font-bold text-teal-cyan-aqua-800">@result.Value</dt>
-                                <dd class="text-sm text-teal-cyan-aqua-700">@result.Label</dd>
+                                <dt class="text-xl font-bold text-teal-cyan-aqua-800">@L[result.Value]</dt>
+                                <dd class="text-sm text-teal-cyan-aqua-700">@L[result.Label]</dd>
                             </div>
                         }
                     </dl>
@@ -63,7 +64,7 @@
                                 @onclick="HandleResumeDownload"
                                 class="profile-link inline-flex items-center justify-center gap-2 rounded-full border-2 border-teal-cyan-aqua-100 bg-white px-6 py-2.5 font-semibold text-teal-cyan-aqua-700 transition-colors duration-200 hover:border-teal-cyan-aqua-300 hover:bg-teal-cyan-aqua-50 hover:text-teal-cyan-aqua-600">
                             <i class="bi bi-download" aria-hidden="true"></i>
-                            <span>Download resume</span>
+                            <span>@L["pg.head.dl"]</span>
                         </button>
                     }
                 </div>
@@ -93,8 +94,8 @@
                         @foreach (HeroSignal signal in Signals)
                         {
                             <li>
-                                <span class="font-semibold text-teal-cyan-aqua-700">@signal.Title.</span>
-                                <span>@signal.Proof</span>
+                                <span class="font-semibold text-teal-cyan-aqua-700">@(L[signal.Title]).</span>
+                                <span>@L[signal.Proof]</span>
                             </li>
                         }
                     </ul>

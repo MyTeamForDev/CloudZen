@@ -64,12 +64,12 @@ public partial class ManageAppointmentCancel
             }
             else
             {
-                errorMessage = result.Error ?? "We couldn't cancel your appointment. Please try again.";
+                errorMessage = result.Error ?? "book.err.cancel";
             }
         }
         catch
         {
-            errorMessage = "Something went wrong. Please try again later.";
+            errorMessage = "book.err.generic";
         }
         finally
         {

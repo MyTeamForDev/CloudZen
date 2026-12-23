@@ -7,5 +7,5 @@ public sealed partial class FaqSection
 {
     [Parameter, EditorRequired] public IReadOnlyList<FaqEntry> Items { get; set; } = [];
 
-    [Parameter] public string Heading { get; set; } = "Frequently asked questions";
+    [Parameter] public string Heading { get; set; } = "home.faq.heading";
 }

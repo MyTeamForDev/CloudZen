@@ -17,8 +17,13 @@ public partial class CaseStudies
 
     private List<ProjectInfo> _caseStudyProjects = new();
 
+    // Shorten after translating, so the Spanish text is cut at the same length as the English one.
+    private static string Shorten(string text, int maxLength) =>
+        text.Length > maxLength ? text[..(maxLength - 3)] + "..." : text;
+
     protected override void OnInitialized()
     {
+        base.OnInitialized();
         _caseStudyProjects = ProjectService
             .GetProjectsByCategory(ProjectCategory.AiAutomation)
             .Take(3)

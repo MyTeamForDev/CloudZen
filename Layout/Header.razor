@@ -1,16 +1,17 @@
+@inherits LocalizedComponentBase
 <header class="cz-header fixed top-0 left-0 z-50 w-full">
     <div class="max-w-7xl mx-auto h-full flex justify-between items-center px-4 sm:px-6">
 
         @* ── Logo ── *@
-        <a href="" class="flex items-center font-ibm-plex text-gray-800 hover:text-teal-cyan-aqua-600 transition-colors logo-hover" aria-label="CloudZen — Home">
-            <img src="/images/HeaderLogo.webp" alt="SmartSystems — CloudZen"
+        <a href="" class="flex items-center font-ibm-plex text-gray-800 hover:text-teal-cyan-aqua-600 transition-colors logo-hover" aria-label="@L["nav.home"]">
+            <img src="/images/HeaderLogo.webp" alt="@L["nav.logoAlt"]"
                  class="h-10 object-contain" width="147" height="40" />
         </a>
 
         @* ── Hamburger (mobile) ── *@
         <button class="lg:hidden p-2 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-cyan-aqua-400 @(_isMobileMenuOpen ? "hamburger-open" : "")"
                 @onclick="ToggleMobileMenu"
-                aria-label="@(_isMobileMenuOpen ? "Close menu" : "Open menu")"
+                aria-label="@L[_isMobileMenuOpen ? "nav.menu.close" : "nav.menu.open"]"
                 aria-expanded="@_isMobileMenuOpen.ToString().ToLowerInvariant()">
             <span class="flex flex-col justify-center items-center gap-[5px]">
                 <span class="hamburger-bar"></span>
@@ -20,38 +21,40 @@
         </button>
 
         @* ── Desktop nav ── *@
-        <nav class="hidden lg:flex items-center gap-7 text-sm" aria-label="Main navigation">
+        <nav class="hidden lg:flex items-center gap-7 text-sm" aria-label="@L["nav.main"]">
             @if (IsWhoIAmPage)
             {
-                <a href="#services" data-scroll-to="services" class="nav-link text-teal-cyan-aqua-700 font-semibold tracking-wide hover:text-teal-cyan-aqua-900 transition-colors">Hire me</a>
+                <a href="#services" data-scroll-to="services" class="nav-link text-teal-cyan-aqua-700 font-semibold tracking-wide hover:text-teal-cyan-aqua-900 transition-colors">@L["nav.hire"]</a>
             }
-            <NavLink href="/services" class="nav-link text-gray-600 font-medium tracking-wide hover:text-teal-cyan-aqua-600 transition-colors" ActiveClass="nav-link--active">Services</NavLink>
-            <a href="/#cases" @onclick='() => SetActive("#cases")' class="nav-link @GetNavClass("#cases") font-medium tracking-wide transition-colors">Our Work</a>
-            <NavLink href="/blog" class="nav-link text-gray-600 font-medium tracking-wide hover:text-teal-cyan-aqua-600 transition-colors" ActiveClass="nav-link--active">Blog</NavLink>
-            <NavLink href="/mission" class="nav-link text-gray-600 font-medium tracking-wide hover:text-teal-cyan-aqua-600 transition-colors" ActiveClass="nav-link--active">About</NavLink>
+            <NavLink href="/services" class="nav-link text-gray-600 font-medium tracking-wide hover:text-teal-cyan-aqua-600 transition-colors" ActiveClass="nav-link--active">@L["nav.services"]</NavLink>
+            <a href="/#cases" @onclick='() => SetActive("#cases")' class="nav-link @GetNavClass("#cases") font-medium tracking-wide transition-colors">@L["nav.work"]</a>
+            <NavLink href="/blog" class="nav-link text-gray-600 font-medium tracking-wide hover:text-teal-cyan-aqua-600 transition-colors" ActiveClass="nav-link--active">@L["nav.blog"]</NavLink>
+            <NavLink href="/mission" class="nav-link text-gray-600 font-medium tracking-wide hover:text-teal-cyan-aqua-600 transition-colors" ActiveClass="nav-link--active">@L["nav.about"]</NavLink>
 @*             <NavLink href="/whoiam" class="nav-link text-gray-600 font-medium tracking-wide hover:text-teal-cyan-aqua-600 transition-colors" ActiveClass="nav-link--active">Who I Am</NavLink> *@
-            <NavLink href="/faq" class="nav-link text-gray-600 font-medium tracking-wide hover:text-teal-cyan-aqua-600 transition-colors" ActiveClass="nav-link--active">FAQ</NavLink>
+            <NavLink href="/faq" class="nav-link text-gray-600 font-medium tracking-wide hover:text-teal-cyan-aqua-600 transition-colors" ActiveClass="nav-link--active">@L["nav.faq"]</NavLink>
             <WhatsAppLink Variant="WhatsAppLinkVariant.Header" />
-            <NavLink href="/contact" class="cta-button whitespace-nowrap px-5 py-2 btn-cta bg-orange-400 text-teal-cyan-aqua-900 text-sm font-semibold rounded-full hover:bg-orange-500" ActiveClass="ring-2 ring-orange-400 ring-offset-1">Request your free proposal</NavLink>
+            <LanguageToggle />
+            <NavLink href="/contact" class="cta-button whitespace-nowrap px-5 py-2 btn-cta bg-orange-400 text-teal-cyan-aqua-900 text-sm font-semibold rounded-full hover:bg-orange-500" ActiveClass="ring-2 ring-orange-400 ring-offset-1">@L["cta.proposal"]</NavLink>
         </nav>
 
         @* ── Mobile nav ── *@
         @if (_isMobileMenuOpen)
         {
             <nav class="mobile-nav absolute top-full left-0 w-full bg-white backdrop-blur-none flex flex-col items-center gap-5 py-8 lg:hidden shadow-[0_4px_16px_rgba(0,0,0,0.10)] border-t border-gray-100 z-50"
-                 aria-label="Mobile navigation">
+                 aria-label="@L["nav.mobile"]">
                 @if (IsWhoIAmPage)
                 {
-                    <a href="#services" data-scroll-to="services" @onclick="CloseMobileMenu" class="nav-link text-teal-cyan-aqua-700 font-semibold tracking-wide hover:text-teal-cyan-aqua-900 transition-colors">Hire me</a>
+                    <a href="#services" data-scroll-to="services" @onclick="CloseMobileMenu" class="nav-link text-teal-cyan-aqua-700 font-semibold tracking-wide hover:text-teal-cyan-aqua-900 transition-colors">@L["nav.hire"]</a>
                 }
-                <NavLink href="/services" class="nav-link text-gray-600 font-medium tracking-wide hover:text-teal-cyan-aqua-600 transition-colors" ActiveClass="nav-link--active" @onclick="CloseMobileMenu">Services</NavLink>
-                <a href="/#cases" @onclick='() => OnMobileNavClick("#cases")' class="nav-link @GetNavClass("#cases") font-medium tracking-wide transition-colors">Our Work</a>
-                <NavLink href="/blog" class="nav-link text-gray-600 font-medium tracking-wide hover:text-teal-cyan-aqua-600 transition-colors" ActiveClass="nav-link--active" @onclick="CloseMobileMenu">Blog</NavLink>
-                <NavLink href="/mission" class="nav-link text-gray-600 font-medium tracking-wide hover:text-teal-cyan-aqua-600 transition-colors" ActiveClass="nav-link--active" @onclick="CloseMobileMenu">About</NavLink>
+                <NavLink href="/services" class="nav-link text-gray-600 font-medium tracking-wide hover:text-teal-cyan-aqua-600 transition-colors" ActiveClass="nav-link--active" @onclick="CloseMobileMenu">@L["nav.services"]</NavLink>
+                <a href="/#cases" @onclick='() => OnMobileNavClick("#cases")' class="nav-link @GetNavClass("#cases") font-medium tracking-wide transition-colors">@L["nav.work"]</a>
+                <NavLink href="/blog" class="nav-link text-gray-600 font-medium tracking-wide hover:text-teal-cyan-aqua-600 transition-colors" ActiveClass="nav-link--active" @onclick="CloseMobileMenu">@L["nav.blog"]</NavLink>
+                <NavLink href="/mission" class="nav-link text-gray-600 font-medium tracking-wide hover:text-teal-cyan-aqua-600 transition-colors" ActiveClass="nav-link--active" @onclick="CloseMobileMenu">@L["nav.about"]</NavLink>
                 @* <NavLink href="/whoiam" class="nav-link text-gray-600 font-medium tracking-wide hover:text-teal-cyan-aqua-600 transition-colors" ActiveClass="nav-link--active" @onclick="CloseMobileMenu">Who I Am</NavLink> *@
-                <NavLink href="/faq" class="nav-link text-gray-600 font-medium tracking-wide hover:text-teal-cyan-aqua-600 transition-colors" ActiveClass="nav-link--active" @onclick="CloseMobileMenu">FAQ</NavLink>
+                <NavLink href="/faq" class="nav-link text-gray-600 font-medium tracking-wide hover:text-teal-cyan-aqua-600 transition-colors" ActiveClass="nav-link--active" @onclick="CloseMobileMenu">@L["nav.faq"]</NavLink>
                 <div @onclick="CloseMobileMenu" class="text-gray-600"><WhatsAppLink Class="nav-link font-medium" /></div>
-                <NavLink href="/contact" class="cta-button whitespace-nowrap px-5 py-2 btn-cta bg-orange-400 text-teal-cyan-aqua-900 text-sm font-semibold rounded-full hover:bg-orange-500" ActiveClass="ring-2 ring-orange-300 ring-offset-1" @onclick="CloseMobileMenu">Request your free proposal</NavLink>
+                <LanguageToggle />
+                <NavLink href="/contact" class="cta-button whitespace-nowrap px-5 py-2 btn-cta bg-orange-400 text-teal-cyan-aqua-900 text-sm font-semibold rounded-full hover:bg-orange-500" ActiveClass="ring-2 ring-orange-300 ring-offset-1" @onclick="CloseMobileMenu">@L["cta.proposal"]</NavLink>
             </nav>
         }
     </div>

@@ -6,7 +6,7 @@ namespace CloudZen.Common.Components;
 /// Displays an animated floating card with progress bar, stat counters, and terminal log.
 /// Animations loop continuously, restarting after completion.
 /// </summary>
-public partial class AutomationProgressCard : ComponentBase, IDisposable
+public partial class AutomationProgressCard
 {
     #region Parameters
 
@@ -18,7 +18,7 @@ public partial class AutomationProgressCard : ComponentBase, IDisposable
     /// <summary>
     /// Label for the progress bar.
     /// </summary>
-    [Parameter] public string ProgressLabel { get; set; } = "Automation Progress";
+    [Parameter] public string ProgressLabel { get; set; } = "home.auto.progress";
 
     /// <summary>
     /// Target progress percentage (0-100). Animation will cycle from 0 to 100.
@@ -90,11 +90,11 @@ public partial class AutomationProgressCard : ComponentBase, IDisposable
 
     private static List<TerminalMessage> DefaultMessages =>
     [
-        new("Scanning legacy systems", false),
-        new("12 automation opportunities found", true),
-        new("Building custom dashboard", false),
-        new("Connecting with autopilot-framework",true),
-        new("Deployment complete", true)
+        new("home.auto.m.scan", false),
+        new("home.auto.m.found", true),
+        new("home.auto.m.dash", false),
+        new("home.auto.m.conn",true),
+        new("home.auto.m.done", true)
     ];
 
     #endregion
@@ -121,11 +121,11 @@ public partial class AutomationProgressCard : ComponentBase, IDisposable
     /// the <see cref="CancellationTokenSource"/>. Calling <see cref="GC.SuppressFinalize"/>
     /// satisfies the dispose pattern since no finalizer is needed.
     /// </summary>
-    public void Dispose()
+    public override void Dispose()
     {
         _cts?.Cancel();
         _cts?.Dispose();
-        GC.SuppressFinalize(this);
+        base.Dispose();
     }
 
     #endregion

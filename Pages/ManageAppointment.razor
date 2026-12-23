@@ -1,8 +1,9 @@
+@inherits LocalizedComponentBase
 @page "/manage-appointment"
 @using CloudZen.Features.Booking.Components
 @inject IJSRuntime JS
 
-<PageTitle>Manage Appointment - CloudZen</PageTitle>
+<PageTitle>@L["book.manage.title"]</PageTitle>
 <HeadContent>
     <meta name="robots" content="noindex, nofollow" />
 </HeadContent>
@@ -12,11 +13,11 @@
         <!-- Header -->
         <div class="text-center mb-12">
             <h1 class="entrance entrance-1 text-4xl md:text-5xl font-bold text-gray-900 mb-4 font-ibm-plex tracking-tight">
-                Manage Your Appointment
+                @L["book.manage.h1"]
             </h1>
             <div class="entrance entrance-2 w-16 h-1 bg-teal-cyan-aqua-600 mx-auto rounded-full mb-4"></div>
             <p class="entrance entrance-3 text-lg text-gray-600 max-w-2xl mx-auto">
-                Need to cancel or reschedule? Enter your booking details below.
+                @L["book.manage.sub"]
             </p>
         </div>
 
@@ -25,11 +26,11 @@
             <div class="flex rounded-xl bg-gray-100 p-1">
                 <button @onclick="() => SetActiveTab(TabType.Cancel)"
                         class="@GetTabClass(TabType.Cancel) flex-1 py-3 px-6 rounded-lg font-semibold text-sm transition-all duration-200">
-                    <i class="bi bi-x-circle mr-2"></i>Cancel Appointment
+                    <i class="bi bi-x-circle mr-2"></i>@L["book.manage.tab.cancel"]
                 </button>
                 <button @onclick="() => SetActiveTab(TabType.Reschedule)"
                         class="@GetTabClass(TabType.Reschedule) flex-1 py-3 px-6 rounded-lg font-semibold text-sm transition-all duration-200">
-                    <i class="bi bi-calendar2-week mr-2"></i>Reschedule Appointment
+                    <i class="bi bi-calendar2-week mr-2"></i>@L["book.manage.tab.reschedule"]
                 </button>
             </div>
         </div>
@@ -51,7 +52,7 @@
             <a href="/contact"
                class="group inline-flex items-center text-teal-cyan-aqua-600 hover:text-teal-cyan-aqua-700 font-medium transition-colors">
                 <i class="bi bi-arrow-left mr-2 transition-transform group-hover:-translate-x-1"></i>
-                Back to Book New Appointment
+                @L["book.manage.back"]
             </a>
         </div>
     </div>

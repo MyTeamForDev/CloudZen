@@ -118,6 +118,7 @@ public sealed partial class HeroWarmTealWash : IAsyncDisposable
 
     public ValueTask DisposeAsync()
     {
+        Dispose(); // Blazor calls only DisposeAsync when both are implemented; keep the language subscription clean
         _cts.Cancel();
         _cts.Dispose();
         return ValueTask.CompletedTask;

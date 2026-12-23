@@ -1,0 +1,11 @@
+@inherits LocalizedComponentBase
+@if (L.SuggestSpanish)
+{
+    <div class="lang-suggest" role="region" aria-label="@L["lang.label"]">
+        <p class="lang-suggest__text" lang="es">¿Prefieres ver este sitio en español?</p>
+        <div class="lang-suggest__actions">
+            <button type="button" class="lang-suggest__yes" lang="es" @onclick='() => L.Set("es")'>Sí, español</button>
+            <button type="button" class="lang-suggest__no" lang="es" @onclick="L.DismissSuggestion">No, gracias</button>
+        </div>
+    </div>
+}

@@ -18,6 +18,7 @@ public partial class Services
 
     protected override void OnInitialized()
     {
+        base.OnInitialized();
         var all = ServiceOfferings.GetAllServices();
         _featured = all.Take(3).ToList();
         _remaining = all.Skip(3).ToList();
