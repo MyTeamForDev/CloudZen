@@ -132,12 +132,6 @@ public class BookAppointmentFunction(
                 return new BadRequestObjectResult(new { success = false, message = "We couldn't read your booking details. Please try again." });
             }
 
-            _logger.LogInformation(
-                "Parsed request - Action: {Action}, Date: {Date}, Time: {Time}",
-                InputValidator.SanitizeForLogging(bookingRequest.Action),
-                InputValidator.SanitizeForLogging(bookingRequest.Date),
-                InputValidator.SanitizeForLogging(bookingRequest.Time));
-
             var validationError = ValidateRequest(bookingRequest);
             if (validationError is not null)
             {
