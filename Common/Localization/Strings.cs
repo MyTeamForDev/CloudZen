@@ -9,7 +9,7 @@ internal static partial class Strings
     private static Dictionary<string, (string En, string Es)> Build()
     {
         Dictionary<string, (string En, string Es)> map = new();
-        foreach ((string Key, string En, string Es)[] area in new[] { Core, Home, Services, Booking, Pages, Chat })
+        foreach ((string Key, string En, string Es)[] area in new[] { Core, Home, Services, Booking, Pages, Chat, Cases })
         {
             foreach ((string key, string en, string es) in area)
             {
@@ -133,6 +133,10 @@ internal static partial class Strings
         ("lang.yes", "Yes, Spanish", "Sí, español"),
         ("lang.no", "No thanks", "No, gracias"),
         ("wa.chat", "Chat on WhatsApp", "Escríbenos por WhatsApp"),
+        ("Failed to send email.", "Failed to send email.", "No se pudo enviar el correo."),
+        ("Unable to connect to email service. Please check your internet connection.", "Unable to connect to email service. Please check your internet connection.", "No pudimos conectar con el servicio de correo. Revisa tu conexión a internet."),
+        ("Request timed out. Please try again.", "Request timed out. Please try again.", "La solicitud tardó demasiado. Inténtalo de nuevo."),
+        ("An unexpected error occurred. Please try again later.", "An unexpected error occurred. Please try again later.", "Ocurrió un error inesperado. Inténtalo más tarde."),
     ];
 
     public static string Get(string key, bool spanish)

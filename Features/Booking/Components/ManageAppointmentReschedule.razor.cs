@@ -71,6 +71,7 @@ public partial class ManageAppointmentReschedule
     /// </summary>
     protected override void OnInitialized()
     {
+        base.OnInitialized();
         timeZoneLabel = BookingService.GetLocalTimeZoneLabel();
     }
 
@@ -106,12 +107,12 @@ public partial class ManageAppointmentReschedule
             {
                 // Booking not found or other error - show error
                 errorMessage = result.Error
-                    ?? "We couldn't find an appointment with that Booking ID. Please check your confirmation email for the correct Booking ID and try again.";
+                    ?? "book.err.notfound";
             }
         }
         catch
         {
-            errorMessage = "Something went wrong. Please try again later.";
+            errorMessage = "book.err.generic";
         }
         finally
         {
@@ -210,12 +211,12 @@ public partial class ManageAppointmentReschedule
             }
             else
             {
-                errorMessage = result.Error ?? "We couldn't reschedule your appointment. Please try again.";
+                errorMessage = result.Error ?? "book.err.reschedule";
             }
         }
         catch
         {
-            errorMessage = "Something went wrong. Please try again later.";
+            errorMessage = "book.err.generic";
         }
         finally
         {

@@ -1,6 +1,7 @@
+@inherits LocalizedComponentBase
 @page "/services"
 
-<PageTitle>CloudZen Services — AI Automation, Custom Software & System Modernization</PageTitle>
+<PageTitle>@L["svc.services.title"]</PageTitle>
 <HeadContent>
     <meta name="description" content="CloudZen offers AI automation, custom software development and system modernization for small businesses, priced as one flat project fee." />
     <link rel="canonical" href="https://www.cloud-zen.net/services" />
@@ -15,11 +16,11 @@
 <section class="pt-12 md:pt-16 pb-10 md:pb-16 bg-gray-50 text-center">
     <div class="max-w-4xl mx-auto px-6">
         <h1 class="entrance entrance-2 text-4xl md:text-5xl font-bold text-gray-800 mb-4 tracking-tight">
-            We Handle the Technology.
-            <span class="text-teal-cyan-aqua-600">You Focus on Growing and Making Money.</span>
+            @L["svc.services.h1a"]
+            <span class="text-teal-cyan-aqua-600">@L["svc.services.h1b"]</span>
         </h1>
         <p class="entrance entrance-3 text-lg text-gray-500 max-w-2xl mx-auto mb-2">
-            One partner who builds, modernizes, and automates — so you don't have to hire an entire tech department.
+            @L["svc.services.sub"]
         </p>
         <div class="entrance entrance-4 w-16 h-1 bg-teal-cyan-aqua-600 mx-auto rounded-full mt-4"></div>
     </div>
@@ -29,10 +30,7 @@
 <section class="py-8 md:py-12 bg-white">
     <div class="max-w-5xl mx-auto px-6 text-center">
         <p class="reveal text-lg text-gray-600 leading-relaxed">
-            Whether you're stuck with slow systems, drowning in manual tasks, or just need technology that works —
-            <span class="font-semibold text-teal-cyan-aqua-600">CloudZen is here to help</span>.
-            We modernize legacy systems, automate repetitive tasks, and deploy tools that streamline operations.
-            By handling the technology behind the scenes, we let you focus entirely on your customers.
+            @((MarkupString)L["svc.services.value"])
         </p>
     </div>
 </section>
@@ -41,9 +39,9 @@
 <section class="py-12 md:py-16 bg-teal-cyan-aqua-50/40">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="text-center mb-8 md:mb-12">
-            <h2 class="reveal text-3xl font-bold text-gray-800 mb-3">Core Solutions</h2>
+            <h2 class="reveal text-3xl font-bold text-gray-800 mb-3">@L["svc.services.core.title"]</h2>
             <div class="reveal w-16 h-1 bg-teal-cyan-aqua-600 mx-auto rounded-full mb-3"></div>
-            <p class="reveal text-gray-500">The foundation of every transformation we deliver.</p>
+            <p class="reveal text-gray-500">@L["svc.services.core.sub"]</p>
         </div>
         <div class="grid md:grid-cols-3 gap-6 md:gap-8">
             @{ var featIdx = 0; }
@@ -56,8 +54,8 @@
                                 transition-colors duration-300 group-hover:bg-teal-cyan-aqua-600 group-hover:text-white">
                         <i class="bi @service.Icon"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3 tracking-tight">@service.Title</h3>
-                    <p class="text-gray-500 leading-relaxed">@((MarkupString)service.Description)</p>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 tracking-tight">@L[service.Title]</h3>
+                    <p class="text-gray-500 leading-relaxed">@((MarkupString)L[service.Description])</p>
                 </div>
                 featIdx++;
             }
@@ -69,7 +67,7 @@
 <section class="py-12 md:py-16 bg-white">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="text-center mb-8 md:mb-12">
-            <h2 class="reveal text-3xl font-bold text-gray-800 mb-3">Everything We Offer</h2>
+            <h2 class="reveal text-3xl font-bold text-gray-800 mb-3">@L["svc.services.all.title"]</h2>
             <div class="reveal w-16 h-1 bg-teal-cyan-aqua-600 mx-auto rounded-full"></div>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -89,28 +87,28 @@
 <section class="py-12 md:py-16 bg-teal-cyan-aqua-50/60">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
         <div class="text-center mb-10 md:mb-14">
-            <h2 class="reveal text-3xl font-bold text-gray-800 mb-3">How We Work</h2>
+            <h2 class="reveal text-3xl font-bold text-gray-800 mb-3">@L["svc.services.how.title"]</h2>
             <div class="reveal w-16 h-1 bg-teal-cyan-aqua-600 mx-auto rounded-full mb-3"></div>
-            <p class="reveal text-gray-500">A simple, transparent process from start to finish.</p>
+            <p class="reveal text-gray-500">@L["svc.services.how.sub"]</p>
         </div>
         <div class="grid md:grid-cols-3 gap-8 md:gap-10">
             @* Step 1 *@
             <div class="reveal reveal-delay-1 text-center">
                 <div class="step-number w-16 h-16 mx-auto mb-5 rounded-full flex items-center justify-center text-white text-2xl font-bold">1</div>
-                <h3 class="text-lg font-bold text-gray-800 mb-2">Discover</h3>
-                <p class="text-gray-500 text-sm leading-relaxed">We listen to your challenges, understand your workflow, and identify the bottlenecks holding your business back.</p>
+                <h3 class="text-lg font-bold text-gray-800 mb-2">@L["svc.services.step1.title"]</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">@L["svc.services.step1.text"]</p>
             </div>
             @* Step 2 *@
             <div class="reveal reveal-delay-2 text-center">
                 <div class="step-number w-16 h-16 mx-auto mb-5 rounded-full flex items-center justify-center text-white text-2xl font-bold">2</div>
-                <h3 class="text-lg font-bold text-gray-800 mb-2">Build</h3>
-                <p class="text-gray-500 text-sm leading-relaxed">We design and develop a tailored solution in short stages — keeping you in the loop with visible progress every week.</p>
+                <h3 class="text-lg font-bold text-gray-800 mb-2">@L["svc.services.step2.title"]</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">@L["svc.services.step2.text"]</p>
             </div>
             @* Step 3 *@
             <div class="reveal reveal-delay-3 text-center">
                 <div class="step-number w-16 h-16 mx-auto mb-5 rounded-full flex items-center justify-center text-white text-2xl font-bold">3</div>
-                <h3 class="text-lg font-bold text-gray-800 mb-2">Launch & Grow</h3>
-                <p class="text-gray-500 text-sm leading-relaxed">After rigorous testing, we launch with confidence. Your systems are ready to scale as your business grows.</p>
+                <h3 class="text-lg font-bold text-gray-800 mb-2">@L["svc.services.step3.title"]</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">@L["svc.services.step3.text"]</p>
             </div>
         </div>
     </div>
@@ -122,11 +120,11 @@
 @* ── Bottom CTA ── *@
 <section class="bg-teal-cyan-aqua-900 text-white text-center py-12 md:py-16">
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
-        <h2 class="reveal text-2xl md:text-3xl font-bold mb-4">Ready to modernize your business?</h2>
-        <p class="reveal text-teal-cyan-aqua-100 mb-8">Let's talk about what's slowing you down — and how we can fix it.</p>
+        <h2 class="reveal text-2xl md:text-3xl font-bold mb-4">@L["svc.services.cta.title"]</h2>
+        <p class="reveal text-teal-cyan-aqua-100 mb-8">@L["svc.services.cta.text"]</p>
         <div class="reveal flex flex-col sm:flex-row gap-4 justify-center">
             <a href="/contact" class="btn-cta px-8 py-3 bg-orange-400 text-teal-cyan-aqua-900 font-semibold rounded-full hover:bg-orange-500 transition-all duration-300">
-                Request your free proposal
+                @L["svc.cta.proposal"]
             </a>
         </div>
     </div>

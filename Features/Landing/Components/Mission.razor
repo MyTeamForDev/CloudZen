@@ -1,6 +1,7 @@
+@inherits LocalizedComponentBase
 @page "/mission"
 
-<PageTitle>About Us — CloudZen | Smart Technology for Growing Businesses</PageTitle>
+<PageTitle>@L["svc.mission.title"]</PageTitle>
 <HeadContent>
     <meta name="description" content="CloudZen specializes in bringing smart technology to growing businesses. We modernize legacy systems, automate repetitive tasks, and deliver tools that streamline operations." />
     <link rel="canonical" href="https://www.cloud-zen.net/mission" />
@@ -10,7 +11,7 @@
 
     @* ── Section 1: "About Us" hero row ── *@
     <div class="text-center mb-16">
-        <h1 class="entrance entrance-1 text-4xl md:text-5xl font-bold text-gray-800 mb-3 tracking-tight">About Us</h1>
+        <h1 class="entrance entrance-1 text-4xl md:text-5xl font-bold text-gray-800 mb-3 tracking-tight">@L["svc.mission.h1"]</h1>
         <div class="entrance entrance-2 w-16 h-1 bg-teal-cyan-aqua-600 mx-auto rounded-full"></div>
     </div>
 
@@ -18,15 +19,14 @@
     <div class="flex flex-col md:flex-row items-center gap-10 max-w-6xl mx-auto px-6 md:px-8 mb-24">
         <div class="reveal-left flex-1 text-center md:text-left px-4 md:px-0">
             <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4 leading-tight">
-                We Specialize in Bringing<br />
-                <span class="text-teal-cyan-aqua-600">Smart Technology</span> to Growing Businesses
+                @((MarkupString)L["svc.mission.hero.h2"])
             </h2>
             <div class="w-16 h-1 bg-teal-cyan-aqua-600 rounded-full mb-4 mx-auto md:mx-0"></div>
             <p class="text-gray-500 leading-relaxed mb-6 max-w-prose">
-                CloudZen's goal is to help businesses break free from slow, outdated systems and missed opportunities — making day-to-day operations smoother and helping everyone grow.
+                @L["svc.mission.hero.text"]
             </p>
             <a href="#contact" class="btn-cta inline-block px-8 py-3 bg-orange-400 text-teal-cyan-aqua-900 font-semibold rounded-full hover:bg-orange-500 transition-all duration-300">
-                Request your free proposal
+                @L["svc.cta.proposal"]
             </a>
         </div>
         <div class="reveal-right flex-1 flex items-center justify-center">
@@ -40,11 +40,10 @@
     <div class="flex flex-col md:flex-row-reverse items-center gap-10 max-w-6xl mx-auto px-6 md:px-8 mb-24">
         <div class="reveal-right flex-1 text-center md:text-left px-4 md:px-0">
             <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4 leading-tight">
-                Our mission is to<br />
-                <span class="text-teal-cyan-aqua-600">empower businesses</span> to achieve their goals
+                @((MarkupString)L["svc.mission.m.h2"])
             </h2>
             <p class="text-gray-500 leading-relaxed mb-6">
-                We believe the right tools and automation can improve everyone's work. Whether you are a business owner or the very customer engaging with that business, CloudZen builds solutions to help with:
+                @L["svc.mission.m.text"]
             </p>
             <ul class="space-y-2 text-left max-w-sm mx-auto md:mx-0">
                 @{ var pointIdx = 0; }
@@ -52,7 +51,7 @@
                 {
                     <li class="reveal reveal-delay-@((pointIdx % 6) + 1) flex items-center gap-2 text-gray-600">
                         <i class="bi bi-check-circle-fill text-teal-cyan-aqua-600"></i>
-                        @point
+                        @L[point]
                     </li>
                     pointIdx++;
                 }
@@ -67,7 +66,7 @@
 
     @* ── Section 3: "Our Standards" grid ── *@
     <div class="text-center mb-12">
-        <h2 class="reveal text-3xl md:text-4xl font-bold text-gray-800 mb-3">Our Standards</h2>
+        <h2 class="reveal text-3xl md:text-4xl font-bold text-gray-800 mb-3">@L["svc.mission.standards"]</h2>
         <div class="reveal w-16 h-1 bg-teal-cyan-aqua-600 mx-auto rounded-full"></div>
     </div>
 
@@ -84,41 +83,39 @@
 
     @* ── Section 3b: Who's behind CloudZen (founder note + GeoFixly cross-link) ── *@
     <div class="max-w-3xl mx-auto px-6 mt-24 pt-10 border-t border-gray-200">
-        <p class="text-sm font-medium text-teal-cyan-aqua-600 mb-2">Who's behind CloudZen</p>
-        <h2 class="text-2xl font-bold text-gray-800 mb-4">Built by the person you talk to</h2>
+        <p class="text-sm font-medium text-teal-cyan-aqua-600 mb-2">@L["svc.mission.who.label"]</p>
+        <h2 class="text-2xl font-bold text-gray-800 mb-4">@L["svc.mission.who.h2"]</h2>
         <p class="text-gray-500 leading-relaxed mb-4">
-            CloudZen is run by Dariem C. Macias, a senior .NET and Azure engineer in Miami with more than ten years in enterprise software.
-            The same hands that build your automation also built my own product, GeoFixly: a live service that scores a web page
-            on how likely AI assistants are to cite it, and lists the fixes.
+            @L["svc.mission.who.p1"]
         </p>
         <p class="text-gray-500 leading-relaxed">
-            GeoFixly is a separate product with its own site. CloudZen stays focused on custom work for your business.
+            @L["svc.mission.who.p2"]
             <a href="https://geofixly.com/?utm_source=cloud-zen&utm_medium=referral&utm_campaign=mission"
                target="_blank"
                rel="noopener"
-               class="text-teal-cyan-aqua-600 underline decoration-teal-cyan-aqua-600 underline-offset-4 hover:text-teal-cyan-aqua-400 transition">See GeoFixly →</a>
+               class="text-teal-cyan-aqua-600 underline decoration-teal-cyan-aqua-600 underline-offset-4 hover:text-teal-cyan-aqua-400 transition">@L["svc.mission.who.link"]</a>
         </p>
     </div>
 
     @* ── Section 4: "Empower" banner ── *@
     <div class="reveal text-center py-16 mt-16">
         <h2 class="text-2xl md:text-3xl font-bold text-gray-800 italic mb-2">
-            We want to empower your business along the way!
+            @L["svc.mission.empower.h2"]
         </h2>
         <p class="text-xl md:text-2xl font-bold text-gray-800">
-            Visit our <a href="/contact" class="text-teal-cyan-aqua-600 underline decoration-teal-cyan-aqua-600 underline-offset-4 hover:text-teal-cyan-aqua-400 transition">contact page</a>
+            @((MarkupString)L["svc.mission.empower.visit"])
         </p>
     </div>
 
     @* ── Section 5: Dark CTA footer ── *@
     <div class="bg-teal-cyan-aqua-900 text-white text-center py-16 px-6">
         <h2 class="reveal text-2xl md:text-3xl mb-4">
-            Start growing with <span class="font-bold">CloudZen SmartSystems</span> today!
+            @((MarkupString)L["svc.mission.start"])
         </h2>
         <div class="reveal w-16 h-1 bg-teal-cyan-aqua-600 mx-auto rounded-full mb-8"></div>
         <div class="reveal flex flex-col sm:flex-row gap-4 justify-center">
             <a href="/contact" class="btn-cta px-8 py-3 bg-orange-400 text-teal-cyan-aqua-900 font-semibold rounded-full hover:bg-orange-500 transition-all duration-300">
-                Request your free proposal
+                @L["svc.cta.proposal"]
             </a>
         </div>
     </div>

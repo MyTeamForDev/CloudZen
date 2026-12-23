@@ -10,15 +10,15 @@ namespace CloudZen.Features.Landing.Services;
 public class CaseStudyService : ICaseStudyService
 {
     /// <summary>
-    /// Determines the display category badge for a project based on its type string.
+    /// Determines the display category badge key for a project based on its type string.
     /// </summary>
     public string GetProjectCategory(string projectType)
     {
         if (projectType.Contains("Customer"))
-            return "Customer Success";
+            return "home.cases.cat.customer";
         if (projectType.Contains("AI Automation"))
-            return "AI Automation";
-        return "Innovation Project";
+            return "home.cases.cat.ai";
+        return "home.cases.cat.innov";
     }
 
     /// <summary>
@@ -26,10 +26,10 @@ public class CaseStudyService : ICaseStudyService
     /// </summary>
     public string GetProjectCategory(ProjectCategory category) => category switch
     {
-        ProjectCategory.CustomerWork => "Customer Success",
-        ProjectCategory.AiAutomation => "AI Automation",
-        ProjectCategory.SideProject => "Innovation Project",
-        _ => "Project"
+        ProjectCategory.CustomerWork => "home.cases.cat.customer",
+        ProjectCategory.AiAutomation => "home.cases.cat.ai",
+        ProjectCategory.SideProject => "home.cases.cat.innov",
+        _ => "home.cases.cat.project"
     };
 
     /// <summary>
@@ -38,25 +38,25 @@ public class CaseStudyService : ICaseStudyService
     public string GetShortTitle(string title)
     {
         if (title.Contains("WPBT"))
-            return "Assessment Platform Modernization";
+            return "home.cases.t.wpbt";
         if (title.Contains("ETL Optimization"))
-            return "Data Pipeline Optimization";
+            return "home.cases.t.etl";
         if (title.Contains("VPKFILEPROCESSOR"))
-            return "File Processing Automation";
+            return "home.cases.t.vpk";
         if (title.Contains("Smart Menu"))
-            return "AI Menu Optimization";
+            return "home.cases.t.menu";
         if (title.Contains("AI Chatbot"))
-            return "Personalized AI Chatbot Assistance";
+            return "home.cases.t.chat";
         if (title.Contains("Booking Appointments"))
-            return "Smart Appointment Booking System";
+            return "home.cases.t.book";
         if (title.Contains("Customer-Facing Web"))
-            return "Custom Web Application";
+            return "home.cases.t.web";
 
         return title.Length > 50 ? title.Substring(0, 47) + "..." : title;
     }
 
     /// <summary>
-    /// Translates technical descriptions into business-friendly language.
+    /// Translates technical descriptions into business-friendly language. Not truncated: the component translates first, then shortens.
     /// </summary>
     public string GetCustomerFriendlyDescription(string description)
     {
@@ -68,7 +68,7 @@ public class CaseStudyService : ICaseStudyService
             .Replace("Blazor Server interface", "user-friendly web interface")
             .Replace("Azure Event Grid", "automated notifications");
 
-        return simplified.Length > 150 ? simplified.Substring(0, 147) + "..." : simplified;
+        return simplified;
     }
 
     /// <summary>
@@ -83,6 +83,6 @@ public class CaseStudyService : ICaseStudyService
             .Replace("CI/CD pipelines", "automated deployments")
             .Replace("Azure Event Grid", "automated notifications");
 
-        return simplified.Length > 80 ? simplified.Substring(0, 77) + "..." : simplified;
+        return simplified;
     }
 }

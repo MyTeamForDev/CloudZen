@@ -10,38 +10,38 @@ public class FeatureHighlightService : IFeatureHighlightService
     public List<FeatureHighlight> GetAllFeatures() => new()
     {
         new FeatureHighlight(
-            TitlePrefix: "Put the Busy Work on ",
-            TitleBold: "Autopilot",
+            TitlePrefix: "home.feat.autopilot.pre",
+            TitleBold: "home.feat.autopilot.bold",
             TitleSuffix: "",
-            Description: "Stop wasting hours on repetitive tasks. CloudZen sets up smart systems that handle the boring stuff — scheduling, data entry, follow-ups — so you can focus on the work that actually makes you money.",
+            Description: "home.feat.autopilot.desc",
             ImagePath: "/images/features/autopilot.webp"
         ),
         new FeatureHighlight(
             TitlePrefix: "",
-            TitleBold: "Custom Systems",
-            TitleSuffix: " That Work the Way You Do",
-            Description: "Stop trying to fit your business into a box. CloudZen builds tools designed around your specific daily routine and goals, so your technology finally supports you instead of getting in your way.",
+            TitleBold: "home.feat.custom.bold",
+            TitleSuffix: "home.feat.custom.suf",
+            Description: "home.feat.custom.desc",
             ImagePath: "/images/features/custom-systems.webp"
         ),
         new FeatureHighlight(
-            TitlePrefix: "Clear, Simple ",
-            TitleBold: "Insights",
-            TitleSuffix: " From Your Data",
-            Description: "Stop digging through messy spreadsheets. We create simple, clear dashboards that show you exactly how your business is performing, so you can make decisions with total confidence.",
+            TitlePrefix: "home.feat.insights.pre",
+            TitleBold: "home.feat.insights.bold",
+            TitleSuffix: "home.feat.insights.suf",
+            Description: "home.feat.insights.desc",
             ImagePath: "/images/features/data-insights.webp"
         ),
         new FeatureHighlight(
             TitlePrefix: "",
-            TitleBold: "Modernize",
-            TitleSuffix: " Your Systems, Keep Your Momentum",
-            Description: "Tired of outdated systems holding you back? We help you transition smoothly to modern solutions that keep your business running while setting you up for the future — no downtime, no disruption.",
+            TitleBold: "home.feat.modernize.bold",
+            TitleSuffix: "home.feat.modernize.suf",
+            Description: "home.feat.modernize.desc",
             ImagePath: "/images/features/modernize-systems.webp"
         ),
         new FeatureHighlight(
             TitlePrefix: "",
-            TitleBold: "Faster Results",
-            TitleSuffix: " Mean Happier Customers",
-            Description: "CloudZen helps you clear the bottlenecks so you can respond to clients and deliver your services quicker. When you move faster, your customers stay happier — and keep coming back.",
+            TitleBold: "home.feat.faster.bold",
+            TitleSuffix: "home.feat.faster.suf",
+            Description: "home.feat.faster.desc",
             ImagePath: "/images/features/faster-result.webp"
         )
     };

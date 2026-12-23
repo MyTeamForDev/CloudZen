@@ -1,3 +1,4 @@
+@inherits CloudZen.Common.Localization.LocalizedComponentBase
 @*
     Pagination Component
 
@@ -9,12 +10,12 @@
 
 @if (TotalPages > 1)
 {
-    <nav aria-label="Pagination" class="flex justify-center items-center gap-1.5 mt-10">
+    <nav aria-label="@L["pg.page.nav"]" class="flex justify-center items-center gap-1.5 mt-10">
         @* Previous Button *@
         <button @onclick="() => GoToPage(CurrentPage - 1)"
                 disabled="@(!HasPrevious)"
                 class="@PrevNextClasses(!HasPrevious)"
-                aria-label="Previous page">
+                aria-label="@L["pg.page.prev"]">
             <i class="bi bi-chevron-left text-xs"></i>
         </button>
 
@@ -33,7 +34,7 @@
             {
                 <button @onclick="() => GoToPage(pageNumber.Value)"
                         class="@PageButtonClasses(pageNumber.Value)"
-                        aria-label="@($"Page {pageNumber.Value}")"
+                        aria-label="@PageLabel(pageNumber.Value)"
                         aria-current="@(pageNumber.Value == CurrentPage ? "page" : null)">
                     @pageNumber.Value
                 </button>
@@ -44,16 +45,16 @@
         <button @onclick="() => GoToPage(CurrentPage + 1)"
                 disabled="@(!HasNext)"
                 class="@PrevNextClasses(!HasNext)"
-                aria-label="Next page">
+                aria-label="@L["pg.page.next"]">
             <i class="bi bi-chevron-right text-xs"></i>
         </button>
     </nav>
 
     @* Page Info *@
     <p class="text-center text-xs text-gray-400 mt-3">
-        Page @CurrentPage of @TotalPages
+        @L["pg.page.page"] @CurrentPage @L["pg.page.of"] @TotalPages
         <span class="mx-1">&middot;</span>
-        @TotalItems @(ItemLabel)@(TotalItems != 1 ? "s" : "") total
+        @TotalItems @ItemText @L["pg.page.total"]
     </p>
 }
 

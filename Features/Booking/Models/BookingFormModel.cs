@@ -8,25 +8,25 @@ namespace CloudZen.Features.Booking.Models;
 /// </summary>
 public class BookingFormModel
 {
-    [Required(ErrorMessage = "Please enter your full name")]
-    [StringLength(100, ErrorMessage = "Name is too long (max 100 characters)")]
+    [Required(ErrorMessage = "book.v.name")]
+    [StringLength(100, ErrorMessage = "book.v.namelen")]
     public string? FullName { get; set; }
 
-    [Required(ErrorMessage = "Please enter your phone number")]
-    [Phone(ErrorMessage = "Please enter a valid phone number")]
+    [Required(ErrorMessage = "book.v.phone")]
+    [Phone(ErrorMessage = "book.v.phoneinvalid")]
     public string? Phone { get; set; }
 
-    [Required(ErrorMessage = "Please enter your email address")]
-    [EmailAddress(ErrorMessage = "Please enter a valid email address")]
+    [Required(ErrorMessage = "book.v.email")]
+    [EmailAddress(ErrorMessage = "book.v.emailinvalid")]
     public string? Email { get; set; }
 
-    [Required(ErrorMessage = "Please enter your business name")]
-    [StringLength(200, ErrorMessage = "Business name is too long (max 200 characters)")]
+    [Required(ErrorMessage = "book.v.biz")]
+    [StringLength(200, ErrorMessage = "book.v.bizlen")]
     public string? BusinessName { get; set; }
 
-    [StringLength(500, ErrorMessage = "Reason is too long (max 500 characters)")]
+    [StringLength(500, ErrorMessage = "book.v.reasonlen")]
     public string? Reason { get; set; }
 
-    [Range(typeof(bool), "true", "true", ErrorMessage = "Please confirm your consent to continue")]
+    [Range(typeof(bool), "true", "true", ErrorMessage = "book.v.consent")]
     public bool OptInConsent { get; set; }
 }

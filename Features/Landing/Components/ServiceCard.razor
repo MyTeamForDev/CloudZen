@@ -1,3 +1,4 @@
+@inherits LocalizedComponentBase
 
 @* A single service card with Bootstrap Icon, title, and HTML description. *@
 
@@ -8,8 +9,8 @@
                 transition-colors duration-300 group-hover:bg-teal-cyan-aqua-600 group-hover:text-white">
         <i class="bi @Service.Icon"></i>
     </div>
-    <h3 class="text-lg font-bold text-gray-900 mb-2 tracking-tight">@Service.Title</h3>
-    <p class="text-gray-500 text-sm leading-relaxed">@((MarkupString)Service.Description)</p>
+    <h3 class="text-lg font-bold text-gray-900 mb-2 tracking-tight">@L[Service.Title]</h3>
+    <p class="text-gray-500 text-sm leading-relaxed">@((MarkupString)L[Service.Description])</p>
 </div>
 
 @code {

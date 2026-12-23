@@ -6,13 +6,13 @@ public sealed partial class ProfileExperience
 
     private static readonly ExperienceItem[] Jobs =
     [
-        new("Jan 2026 – Present", "Founder", "CloudZen and GeoFixly",
-            "CloudZen: AI automation for small businesses on a flat fee. GeoFixly (live): scores web pages on how likely AI assistants are to cite them."),
-        new("Apr 2021 – Present", "Senior Software Developer", "Miami-Dade County Public Schools",
-            "Lead .NET and Azure modernization of systems used across 300+ schools; mentor two junior developers."),
-        new("Apr 2016 – Aug 2019", "IT Support Consultant and Web Developer", "NG Art Gallery",
-            "Software design and development planning, web development and IT support for international clients."),
-        new("Sep 2007 – Sep 2011", "Software Engineer", "Desoft",
-            "Built and maintained C# and ASP.NET web applications, from requirements through testing and support.")
+        new("pg.exp.per1", "pg.exp.r1", "pg.exp.o1",
+            "pg.exp.s1"),
+        new("pg.exp.per2", "pg.exp.r2", "Miami-Dade County Public Schools",
+            "pg.exp.s2"),
+        new("pg.exp.per3", "pg.exp.r3", "NG Art Gallery",
+            "pg.exp.s3"),
+        new("pg.exp.per4", "pg.exp.r4", "Desoft",
+            "pg.exp.s4")
     ];
 }

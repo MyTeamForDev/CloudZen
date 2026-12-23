@@ -1,35 +1,36 @@
+@inherits CloudZen.Common.Localization.LocalizedComponentBase
 @* Skills: capability matrix with depth and evidence, reference architecture, SDD method, then the stack in detail. *@
 
 <div class="bg-teal-cyan-aqua-50/20">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div class="reveal mb-8 grid gap-x-12 gap-y-3 md:grid-cols-2 md:items-end">
             <div>
-                <h2 id="skills" class="scroll-mt-24 text-3xl font-bold text-teal-cyan-aqua-800 mb-3">Skills</h2>
+                <h2 id="skills" class="scroll-mt-24 text-3xl font-bold text-teal-cyan-aqua-800 mb-3">@L["pg.sk.h"]</h2>
                 <p class="text-teal-cyan-aqua-700 text-pretty">
-                    A decade of enterprise .NET and Azure. Each capability below says how deep it goes and which project proves it.
+                    @L["pg.sk.intro"]
                 </p>
             </div>
             <p class="text-sm text-teal-cyan-aqua-700 text-pretty">
-                <span class="font-semibold">In production</span> means real users depend on it. <span class="font-semibold">Designed</span> means a reference build that is not deployed.
+                <span class="font-semibold">@L[ProductionDepth]</span> @L["pg.sk.legend"] <span class="font-semibold">@L[DesignedDepth]</span> @L["pg.sk.legend2"]
             </p>
         </div>
 
         <div class="reveal mb-8 border-t border-teal-cyan-aqua-100">
             <div class="hidden md:grid md:grid-cols-[13rem_7rem_minmax(0,1fr)_10rem] gap-6 py-3 border-b border-teal-cyan-aqua-100 text-sm font-semibold text-teal-cyan-aqua-700">
-                <span>Capability</span>
-                <span>Depth</span>
-                <span>What I did</span>
-                <span>Evidence</span>
+                <span>@L["pg.sk.col1"]</span>
+                <span>@L["pg.sk.col2"]</span>
+                <span>@L["pg.sk.col3"]</span>
+                <span>@L["pg.sk.col4"]</span>
             </div>
 
             @foreach (Capability capability in Capabilities)
             {
                 <div class="grid md:grid-cols-[13rem_7rem_minmax(0,1fr)_10rem] gap-x-6 gap-y-1 py-5 border-b border-teal-cyan-aqua-100">
-                    <h3 class="font-semibold text-teal-cyan-aqua-800 text-balance">@capability.Name</h3>
-                    <p class="text-sm font-semibold @(capability.Depth == ProductionDepth ? "text-teal-cyan-aqua-800" : "text-teal-cyan-aqua-700")">@capability.Depth</p>
-                    <p class="text-teal-cyan-aqua-700 text-pretty">@capability.Detail</p>
+                    <h3 class="font-semibold text-teal-cyan-aqua-800 text-balance">@L[capability.Name]</h3>
+                    <p class="text-sm font-semibold @(capability.Depth == ProductionDepth ? "text-teal-cyan-aqua-800" : "text-teal-cyan-aqua-700")">@L[capability.Depth]</p>
+                    <p class="text-teal-cyan-aqua-700 text-pretty">@L[capability.Detail]</p>
                     <p class="text-sm">
-                        <span class="md:hidden text-teal-cyan-aqua-700">Evidence: </span>
+                        <span class="md:hidden text-teal-cyan-aqua-700">@L["pg.sk.col4"]: </span>
                         @if (capability.IsExternal)
                         {
                             <a href="@capability.ProofHref" target="_blank" rel="noopener noreferrer"
@@ -48,9 +49,9 @@
         <ProfileArchitecture />
 
         <div class="reveal bg-white border border-teal-cyan-aqua-100 rounded-2xl p-6 md:p-8 mb-8">
-            <h3 class="text-xl md:text-2xl font-bold text-teal-cyan-aqua-800 mb-2">Spec-Driven Development (SDD)</h3>
+            <h3 class="text-xl md:text-2xl font-bold text-teal-cyan-aqua-800 mb-2">@L["pg.sk.sddh"]</h3>
             <p class="text-teal-cyan-aqua-700 text-pretty mb-6">
-                My own method, built on Google-style specifications. The spec comes before the code, so AI agents build against something verifiable.
+                @L["pg.sk.sddp"]
             </p>
 
             <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-teal-cyan-aqua-100">
@@ -58,9 +59,9 @@
                 {
                     SddStep step = SddSteps[i];
                     <li class="lg:px-6 lg:first:pl-0 lg:last:pr-0">
-                        <p class="text-sm font-semibold text-teal-cyan-aqua-700 mb-1">Step @(i + 1)</p>
-                        <p class="font-semibold text-teal-cyan-aqua-800 mb-1">@step.Name</p>
-                        <p class="text-sm text-teal-cyan-aqua-700">@step.Detail</p>
+                        <p class="text-sm font-semibold text-teal-cyan-aqua-700 mb-1">@L["pg.sk.step"] @(i + 1)</p>
+                        <p class="font-semibold text-teal-cyan-aqua-800 mb-1">@L[step.Name]</p>
+                        <p class="text-sm text-teal-cyan-aqua-700">@L[step.Detail]</p>
                     </li>
                 }
             </ol>
@@ -69,19 +70,19 @@
         <div class="reveal">
             <details class="group border-t border-b border-teal-cyan-aqua-100">
                 <summary class="flex items-center justify-between gap-4 py-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-cyan-aqua-700">
-                    <h3 class="text-xl md:text-2xl font-bold text-teal-cyan-aqua-800">Technologies</h3>
-                    <span class="text-sm font-medium text-teal-cyan-aqua-700 group-open:hidden">Show</span>
-                    <span class="text-sm font-medium text-teal-cyan-aqua-700 hidden group-open:inline">Hide</span>
+                    <h3 class="text-xl md:text-2xl font-bold text-teal-cyan-aqua-800">@L["pg.sk.tech"]</h3>
+                    <span class="text-sm font-medium text-teal-cyan-aqua-700 group-open:hidden">@L["pg.sk.show"]</span>
+                    <span class="text-sm font-medium text-teal-cyan-aqua-700 hidden group-open:inline">@L["pg.sk.hide"]</span>
                 </summary>
                 <div class="border-t border-teal-cyan-aqua-100">
                     @foreach (SkillGroup group in Groups)
                     {
                         <div class="grid md:grid-cols-[14rem_1fr] gap-2 md:gap-8 py-5 border-b border-teal-cyan-aqua-100 last:border-b-0">
-                            <h4 class="font-semibold text-teal-cyan-aqua-800">@group.Name</h4>
+                            <h4 class="font-semibold text-teal-cyan-aqua-800">@L[group.Name]</h4>
                             <ul class="flex flex-wrap gap-2">
                                 @foreach (string item in group.Items)
                                 {
-                                    <li class="px-3 py-1 bg-white border border-teal-cyan-aqua-100 text-teal-cyan-aqua-700 text-sm rounded-full">@item</li>
+                                    <li class="px-3 py-1 bg-white border border-teal-cyan-aqua-100 text-teal-cyan-aqua-700 text-sm rounded-full">@L[item]</li>
                                 }
                             </ul>
                         </div>

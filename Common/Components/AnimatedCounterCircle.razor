@@ -1,3 +1,4 @@
+@inherits LocalizedComponentBase
 @using Microsoft.AspNetCore.Components
 
 <!--
@@ -25,7 +26,7 @@
     </div>
     <!-- Label displayed below the counter -->
     <div class="text-base font-semibold text-gray-700">
-        @Label
+        @L[Label]
     </div>
 </div>
 
@@ -81,9 +82,10 @@
     }
 
     // Dispose timer when component is disposed
-    public void Dispose()
+    public override void Dispose()
     {
         timer?.Dispose();
+        base.Dispose();
     }
 
     // Returns a color string interpolated between red and white based on fill percent

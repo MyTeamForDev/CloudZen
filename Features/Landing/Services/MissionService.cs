@@ -13,10 +13,10 @@ public class MissionService : IMissionService
     /// </summary>
     public List<string> GetMissionPoints() => new()
     {
-        "System Modernization",
-        "Smart Automation",
-        "Data-Driven Insights",
-        "And So Much More!"
+        "svc.mission.point.1",
+        "svc.mission.point.2",
+        "svc.mission.point.3",
+        "svc.mission.point.4"
     };
 
     /// <summary>
@@ -27,33 +27,33 @@ public class MissionService : IMissionService
     {
         new StandardInfo(
             IconClass: "bi-arrow-repeat",
-            Title: "Staying Relevant",
-            Description: "We keep your technology current so you can serve your customers at a higher level."
+            Title: "svc.mission.std.1.title",
+            Description: "svc.mission.std.1.desc"
         ),
         new StandardInfo(
             IconClass: "bi-graph-up-arrow",
-            Title: "Maximum Growth",
-            Description: "Our goal is to give you the tools and resources to maximize your business growth."
+            Title: "svc.mission.std.2.title",
+            Description: "svc.mission.std.2.desc"
         ),
         new StandardInfo(
             IconClass: "bi-heart",
-            Title: "Positive Impact",
-            Description: "We want to help you amplify the positive impact you have in your community."
+            Title: "svc.mission.std.3.title",
+            Description: "svc.mission.std.3.desc"
         ),
         new StandardInfo(
             IconClass: "bi-grid-3x3-gap",
-            Title: "Cross-Functional",
-            Description: "Our solutions give you the ability to perform at your best across all platforms."
+            Title: "svc.mission.std.4.title",
+            Description: "svc.mission.std.4.desc"
         ),
         new StandardInfo(
             IconClass: "bi-people",
-            Title: "Multidisciplinary Team",
-            Description: "We bring in a highly diverse team in skills and culture to serve you better."
+            Title: "svc.mission.std.5.title",
+            Description: "svc.mission.std.5.desc"
         ),
         new StandardInfo(
             IconClass: "bi-cpu",
-            Title: "Cutting-Edge Technology",
-            Description: "We strive to bring you the best tools the market has to offer."
+            Title: "svc.mission.std.6.title",
+            Description: "svc.mission.std.6.desc"
         )
     };
 }

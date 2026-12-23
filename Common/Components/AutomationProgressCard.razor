@@ -1,3 +1,4 @@
+@inherits LocalizedComponentBase
 @namespace CloudZen.Common.Components
 
 <!--
@@ -70,7 +71,7 @@
             <!-- Progress Section -->
             <div class="progress-section">
                 <div class="progress-header">
-                    <span class="progress-label">@ProgressLabel</span>
+                    <span class="progress-label">@L[ProgressLabel]</span>
                     <span class="progress-value">@_currentProgress%</span>
                 </div>
                 <div class="progress-track">
@@ -85,21 +86,21 @@
                         <i class="bi bi-lightning-charge-fill"></i>
                     </div>
                     <div class="stat-value">@_currentTasks</div>
-                    <div class="stat-label">Tasks</div>
+                    <div class="stat-label">@L["home.auto.tasks"]</div>
                 </div>
                 <div class="@GetStatCardCssClass(2)">
                     <div class="stat-icon stat-icon-hours">
                         <i class="bi bi-bar-chart-fill"></i>
                     </div>
                     <div class="stat-value">@_currentHours</div>
-                    <div class="stat-label">Hours</div>
+                    <div class="stat-label">@L["home.auto.hours"]</div>
                 </div>
                 <div class="@GetStatCardCssClass(3)">
                     <div class="stat-icon stat-icon-workflows">
                         <i class="bi bi-code-slash"></i>
                     </div>
                     <div class="stat-value">@_currentWorkflows</div>
-                    <div class="stat-label">Workflows</div>
+                    <div class="stat-label">@L["home.auto.workflows"]</div>
                 </div>
             </div>
 
@@ -113,7 +114,7 @@
                         <div class="terminal-line @(message.IsHighlight ? "highlight" : "") message-enter"
                              style="animation-delay: @(delay)s">
                             <span class="terminal-prefix">@(message.IsHighlight ? "+" : ">")</span>
-                            <span class="terminal-text">@message.Text</span>
+                            <span class="terminal-text">@L[message.Text]</span>
                         </div>
                     }
                     @if (_showCursor)

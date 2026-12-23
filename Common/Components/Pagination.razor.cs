@@ -15,6 +15,18 @@ namespace CloudZen.Common.Components;
 /// </remarks>
 public partial class Pagination
 {
+    private string PageLabel(int page) => $"{L["pg.page.page"]} {page}";
+
+    private string ItemText
+    {
+        get
+        {
+            string key = $"pg.page.{ItemLabel}.{(TotalItems == 1 ? "one" : "many")}";
+            string text = L[key];
+            return text == key ? ItemLabel + (TotalItems != 1 ? "s" : "") : text;
+        }
+    }
+
     // ── Parameters ────────────────────────────────────────────────────────
 
     /// <summary>Total number of items across all pages.</summary>

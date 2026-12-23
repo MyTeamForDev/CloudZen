@@ -1,8 +1,9 @@
+@inherits LocalizedComponentBase
 <section id="contact" class="py-16 bg-orange-400 text-center text-teal-cyan-aqua-900">
-    <h2 class="text-3xl font-bold mb-6">Let's Modernize Your Business</h2>
-    <p class="mb-8">A free 30-minute call, then a written fixed-price proposal.</p>
+    <h2 class="text-3xl font-bold mb-6">@L["home.cta.h"]</h2>
+    <p class="mb-8">@L["home.cta.p"]</p>
     <button class="px-8 py-3 bg-white text-teal-cyan-aqua-700 font-semibold rounded-full shadow" @onclick="BookConsultation">
         <i class="bi bi-envelope-at mr-2 transition-transform group-hover:translate-x-1"></i>
-        Request your free proposal
+        @L["cta.proposal"]
     </button>
 </section>

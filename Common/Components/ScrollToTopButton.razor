@@ -1,3 +1,4 @@
+@inherits CloudZen.Common.Localization.LocalizedComponentBase
 @*
     Scroll to Top Button Component
     ================================
@@ -39,8 +40,8 @@
                    border border-teal-cyan-aqua-800 shadow-md hover:bg-teal-cyan-aqua-800
                    focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-cyan-aqua-700
                    transition-colors duration-200"
-            title="Scroll to top"
-            aria-label="Scroll to top">
+            title="@L["pg.top"]"
+            aria-label="@L["pg.top"]">
         <i class="bi bi-arrow-up text-lg" aria-hidden="true"></i>
     </button>
 </div>
@@ -146,6 +147,7 @@
     /// </summary>
     public async ValueTask DisposeAsync()
     {
+        Dispose();
         try
         {
             await JSRuntime.InvokeVoidAsync("disposeScrollToTop");

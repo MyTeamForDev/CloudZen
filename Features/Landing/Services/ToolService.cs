@@ -11,23 +11,23 @@ public class ToolService : IToolService
     {
         new ToolInfo(
             IconMarkup: "<i class=\"bi bi-person-check\"></i>",
-            Title: "One Point of Contact",
-            Description: "Work directly with the person building your solution — no phone trees, no runaround, just clear answers when you need them."
+            Title: "home.tool.contact.t",
+            Description: "home.tool.contact.d"
         ),
         new ToolInfo(
             IconMarkup: "<i class=\"bi bi-people\"></i>",
-            Title: "The Right Help, When You Need It",
-            Description: "When your project calls for specialized skills, we bring in trusted experts, so every detail is covered and nothing slips through the cracks."
+            Title: "home.tool.help.t",
+            Description: "home.tool.help.d"
         ),
         new ToolInfo(
             IconMarkup: "<i class=\"bi bi-graph-up-arrow\"></i>",
-            Title: "Real-World Results",
-            Description: "Proven results replacing outdated systems, saving teams hours every week, and helping businesses win more customers through streamlined operations."
+            Title: "home.tool.results.t",
+            Description: "home.tool.results.d"
         ),
         new ToolInfo(
             IconMarkup: "<i class=\"bi bi-bullseye\"></i>",
-            Title: "Solutions That Fit Your Business",
-            Description: "Every business is different. We tailor solutions to what actually moves the needle for you. Less hassle, more impact."
+            Title: "home.tool.fit.t",
+            Description: "home.tool.fit.d"
         ),
         //new ToolInfo(
         //    SvgMarkup: "<svg xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 64 64\" stroke=\"currentColor\" stroke-width=\"1.5\" class=\"w-full h-full\">"
@@ -94,13 +94,13 @@ public class ToolService : IToolService
         //),
         new ToolInfo(
             IconMarkup: "<i class=\"bi bi-lightning-charge\"></i>",
-            Title: "Speed & Reliability",
-            Description: "Fast, scalable systems that grow with you - so you can reach customers and get to market quickly and confidently."
+            Title: "home.tool.speed.t",
+            Description: "home.tool.speed.d"
         ),
         new ToolInfo(
             IconMarkup: "<i class=\"bi bi-robot\"></i>",
-            Title: "Smart Automation",
-            Description: "Automate repetitive tasks and free up your team to focus on what actually matters - growing your business."
+            Title: "home.tool.auto.t",
+            Description: "home.tool.auto.d"
         )
     };
 }

@@ -1,3 +1,4 @@
+@inherits CloudZen.Common.Localization.LocalizedComponentBase
 @inject IChatbotService ChatbotService
 
 <div class="chatbot-widget">
@@ -9,14 +10,14 @@
                 <img src="images/cloudzen-logo.png" alt="CloudZen" />
             </div>
             <div class="greeting-text">
-                Hi there, have a question?<br />Text us here.
+                @L["chat.greeting1"]<br />@L["chat.greeting2"]
             </div>
-            <button class="greeting-close" aria-label="Dismiss greeting" @onclick="DismissGreeting" @onclick:stopPropagation="true">×</button>
+            <button class="greeting-close" aria-label="@L["chat.dismiss"]" @onclick="DismissGreeting" @onclick:stopPropagation="true">×</button>
         </div>
     }
 
     @* Floating toggle button *@
-    <button class="chatbot-fab @(isOpen ? "fab-active" : "")" @onclick="ToggleChat" title="Chat with CloudZen AI" aria-label="@(isOpen ? "Close chat" : "Open chat")">
+    <button class="chatbot-fab @(isOpen ? "fab-active" : "")" @onclick="ToggleChat" title="@L["chat.title"]" aria-label="@(isOpen ? L["chat.close"] : L["chat.open"])">
         @if (isOpen)
         {
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
@@ -39,8 +40,8 @@
             <div class="chat-header">
                 <div class="logo-mark"><img src="images/cloudzen-logo.png" alt="CloudZen" /></div>
                 <div class="header-text">
-                    <h2>CloudZen Assistant</h2>
-                    <p>Empowering businesses with smart technology</p>
+                    <h2>@L["chat.header"]</h2>
+                    <p>@L["chat.sub"]</p>
                 </div>
                 <div class="online-dot"></div>
             </div>
@@ -107,11 +108,11 @@
                 @if (UserMessageCount >= MaxUserMessages)
                 {
                     <div class="conversation-limit-cta">
-                        <p>Thanks for your interest! For personalized answers, let's talk directly.</p>
+                        <p>@L["chat.limit"]</p>
                         <a href="mailto:cloudzen.inc@gmail.com?subject=Free%20Consultation%20Request" class="cta-button">
-                            📧 Book a Free Consultation
+                            📧 @L["chat.book"]
                         </a>
-                        <p class="cta-subtext">cloudzen.inc@gmail.com · Replies within 24h</p>
+                        <p class="cta-subtext">cloudzen.inc@gmail.com · @L["chat.replies"]</p>
                     </div>
                 }
                 else
@@ -120,16 +121,16 @@
                         <textarea @bind="inputText"
                                   @bind:event="oninput"
                                   @onkeydown="HandleKeyDown"
-                                  placeholder="Ask about CloudZen's services, projects, or process..."
+                                  placeholder="@L["chat.placeholder"]"
                                   rows="1"
                                   disabled="@isLoading"></textarea>
-                        <button class="send-btn" @onclick="() => SendMessage(null)" disabled="@(string.IsNullOrWhiteSpace(inputText) || isLoading)">
+                        <button class="send-btn" aria-label="@L["chat.send"]" @onclick="() => SendMessage(null)" disabled="@(string.IsNullOrWhiteSpace(inputText) || isLoading)">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                                 <path d="M22 2L11 13M22 2L15 22L11 13M11 13L2 9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
                         </button>
                     </div>
-                    <p class="footer-hint">cloudzen.inc@gmail.com · Replies within 24h · @(MaxUserMessages - UserMessageCount) questions remaining</p>
+                    <p class="footer-hint">cloudzen.inc@gmail.com · @L["chat.replies"] · @(MaxUserMessages - UserMessageCount) @L["chat.remaining"]</p>
                 }
             </div>
         </div>
@@ -139,10 +140,13 @@
 @code {
     private const int MaxUserMessages = 5;
 
-    private List<ChatMessage> messages = new()
+    private readonly List<ChatMessage> messages = new();
+
+    protected override void OnInitialized()
     {
-        ChatMessage.Assistant("Hi! I'm the CloudZen assistant 👋 I can answer questions about our services, past projects, and how we help small businesses grow with technology. What can I help you with today?")
-    };
+        base.OnInitialized();
+        messages.Add(ChatMessage.Assistant(L["chat.welcome"]));
+    }
 
     private string inputText = string.Empty;
     private bool isLoading;
@@ -155,14 +159,24 @@
 
     private int UserMessageCount => messages.Count(m => m.Role == "user");
 
-    private readonly string[] suggestedQuestions =
+    private string[] suggestedQuestions =>
     [
-        "What does CloudZen do?",
-        "What is the Autopilot Framework?",        
-        "How does the Build & Grow model work?",
-        "How much do your services cost?",
-        "How do I get started?"
+        L["chat.q1"],
+        L["chat.q2"],
+        L["chat.q3"],
+        L["chat.q4"],
+        L["chat.q5"]
     ];
+
+    private string LocalizeServiceError(string? error) => error switch
+    {
+        null or "" => L["chat.error"],
+        "Failed to get a response." => L["chat.err.noreply"],
+        "Unable to connect to the chat service. Please check your internet connection." => L["chat.err.network"],
+        "Request timed out. Please try again." => L["chat.err.timeout"],
+        "Something went wrong. Please try again later." => L["chat.err.generic"],
+        _ => error
+    };
 
     private void ToggleChat()
     {
@@ -209,13 +223,13 @@
             if (UserMessageCount >= MaxUserMessages)
             {
                 messages.Add(ChatMessage.Assistant(
-                    "I hope that was helpful! Every business is unique, so I'd love for you to connect directly with CloudZen for a personalized conversation. You can book a free consultation by emailing cloudzen.inc@gmail.com - replies within 24 hours! 🚀"));
+                    L["chat.final"]));
             }
         }
         else
         {
             messages.Add(ChatMessage.Assistant(
-                result.Error ?? "Something went wrong. Please email cloudzen.inc@gmail.com directly."));
+                LocalizeServiceError(result.Error)));
         }
 
         isLoading = false;
