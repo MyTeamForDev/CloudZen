@@ -15,6 +15,15 @@ public interface IEmailService
     /// <param name="fromEmail">Sender's email address</param>
     /// <returns>True if email was sent successfully, false otherwise</returns>
     Task<EmailResult> SendEmailAsync(string subject, string message, string fromName, string fromEmail);
+
+    /// <summary>
+    /// Sends a short proposal request: name, one contact channel (email or phone) and the chosen need.
+    /// </summary>
+    /// <param name="name">Visitor name</param>
+    /// <param name="contact">Email, phone or WhatsApp number</param>
+    /// <param name="need">Offer key: start, grow, found, build or unsure</param>
+    /// <param name="language">Visitor language code: en or es</param>
+    Task<EmailResult> SendProposalRequestAsync(string name, string contact, string need, string language);
 }
 
 /// <summary>

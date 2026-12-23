@@ -123,18 +123,31 @@ public class ApiEmailService : IEmailService
     /// }
     /// </code>
     /// </example>
-    public async Task<EmailResult> SendEmailAsync(string subject, string message, string fromName, string fromEmail)
+    public Task<EmailResult> SendEmailAsync(string subject, string message, string fromName, string fromEmail) =>
+        PostAsync(new EmailApiRequest
+        {
+            Subject = subject,
+            Message = message,
+            FromName = fromName,
+            FromEmail = fromEmail
+        });
+
+    /// <inheritdoc />
+    public Task<EmailResult> SendProposalRequestAsync(string name, string contact, string need, string language) =>
+        PostAsync(new EmailApiRequest
+        {
+            Subject = "Free proposal request",
+            Message = "Free proposal request from the short form.",
+            FromName = name,
+            Contact = contact,
+            Need = need,
+            Language = language
+        });
+
+    private async Task<EmailResult> PostAsync(EmailApiRequest request)
     {
         try
         {
-            var request = new EmailApiRequest
-            {
-                Subject = subject,
-                Message = message,
-                FromName = fromName,
-                FromEmail = fromEmail
-            };
-
             var endpoint = _options.SendEmailUrl;
             _logger.LogInformation("Sending email request to {Endpoint}", endpoint);
 
