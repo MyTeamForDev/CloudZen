@@ -1,0 +1,19 @@
+I assumed the article was going to be about overbuilt sites. It mostly is about picking the smallest Azure setup that survives a bad day.
+
+Most small business sites need four services on Azure, not a cluster.
+
+The article's baseline for a dynamic site: App Service, a managed database, Key Vault for secrets, and a storage account for uploads. Everything else is optional until you have a reason.
+
+Three things I'd call non-negotiable from day one:
+
+- Custom domain with a managed certificate, and one canonical address
+- HTTPS-only enforced, with plain HTTP redirecting
+- A database restore you have actually tested, not just a backup you assume works
+
+For monitoring, skip the dashboard of thirty charts. Turn on Application Insights and set one availability test that pings the home page and a key form page from more than one location, with an alert email when it fails. That catches most outages a local business will ever notice.
+
+I have not measured restore times on a database your size, so measure yours before you trust any number.
+
+Every service you add is one more thing that can break at night. Which one of your current services could you cut without anyone noticing?
+
+#Azure #SmallBusiness #WebArchitecture

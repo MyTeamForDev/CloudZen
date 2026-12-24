@@ -15,6 +15,7 @@
     { "route": "/blog/what-to-automate-first-small-business", "rewrite": "/blog-og/what-to-automate-first-small-business.html" },
     { "route": "/blog/swagger-to-openapi-scalar-dotnet", "rewrite": "/blog-og/swagger-to-openapi-scalar-dotnet.html" },
     { "route": "/blog/*", "rewrite": "/index.html" },
+    { "route": "/blog/azure-architecture-small-business-site", "rewrite": "/blog-og/azure-architecture-small-business-site.html" },
     { "route": "/manage-appointment", "rewrite": "/index.html" },
     { "route": "/tickets", "rewrite": "/index.html" }
   ],
