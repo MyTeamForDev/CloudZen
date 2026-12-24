@@ -62,6 +62,20 @@ test("addRoute inserts one line after the last blog route and stays valid JSON",
   assert.equal(out.split("\n").length, config.split("\n").length + 1);
 });
 
+test("addRoute never lands after a /blog/* wildcard", () => {
+  const withWildcard = `{
+  "routes": [
+    { "route": "/blog", "rewrite": "/blog-og/blog.html" },
+    { "route": "/blog/one", "rewrite": "/blog-og/one.html" },
+    { "route": "/blog/*", "rewrite": "/index.html" },
+    { "route": "/tickets", "rewrite": "/index.html" }
+  ]
+}
+`;
+  const routes = JSON.parse(addRoute(withWildcard, "two")).routes.map((r) => r.route);
+  assert.ok(routes.indexOf("/blog/two") < routes.indexOf("/blog/*"));
+});
+
 test("addRoute is idempotent", () => {
   const once = addRoute(config, "two");
   assert.equal(addRoute(once, "two"), once);
