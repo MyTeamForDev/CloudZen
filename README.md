@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 # CloudZen
 
@@ -92,6 +92,7 @@ CloudZen is one site, but several parts run as self-contained sub-applications o
 | PWA and offline caching | `service-worker*.js`, `manifest.webmanifest` |
 | SEO and AI discoverability | `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, OG shells |
 | Motion system | `wwwroot/css/motion.css`, `wwwroot/js/scroll-reveal.js` |
+| English / Spanish UI | `Common/Localization` (`ILanguageState`, `Strings.*.cs` copy), `LanguageToggle`; choice kept in `localStorage` (`cz-lang`) |
 | Component convention | `.razor` markup + `.razor.cs` logic + `.razor.css` scoped styles per component |
 
 ## 🚀 Features
@@ -103,6 +104,7 @@ CloudZen is one site, but several parts run as self-contained sub-applications o
 - [x] **Responsive Design** - Mobile-first approach with Tailwind CSS, optimized for all screen sizes
 - [x] **Automation Progress Card** - Visual representation of the automation workflow on the landing page
 - [x] **Mission, FAQ, Privacy and Terms pages** - Legal and trust content under `Features/Legal` and `Features/Landing`
+- [x] **English / Spanish UI** - EN | ES toggle in the header, one-time Spanish suggestion for Spanish browsers, copy in per-area dictionaries (`Common/Localization/Strings.*.cs`). Blog, Privacy/Terms and `/projects` stay English
 
 ### Business Features
 - [x] **Contact Form** - Short validated proposal form (name, one contact field, need); the API relays email through Brevo SMTP (MailKit)
@@ -357,7 +359,7 @@ CloudZen/
 ├── Features/                        # Vertical slices (components + models + services each)
 │   ├── Blog/  Booking/  Chat/  Contact/  Landing/
 │   └── Legal/  Profile/  Projects/  Tickets/
-├── Common/                          # Shared components (Pagination, ScrollToTopButton, ...) and options
+├── Common/                          # Shared components (Pagination, ScrollToTopButton, LanguageToggle, ...), Localization (EN/ES copy) and options
 ├── Layout/                          # MainLayout, Header, Footer
 ├── Pages/                           # Routable shells: Index, Contact, ManageAppointment
 ├── wwwroot/                         # index.html, staticwebapp.config.json (routes, headers, CSP), blog-content/, blog-og/, css/, js/, llms.txt, sitemap.xml
