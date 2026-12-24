@@ -65,8 +65,9 @@ export function buildShell({ slug, title, excerpt, publishedUtc, image = FALLBAC
 }
 
 /**
- * Insert the /blog/{slug} rewrite after the last /blog/ route, as one line in the
- * file's existing style (no re-serialization, so the diff stays one line). No-op if present.
+ * Insert the /blog/{slug} rewrite after the last specific /blog/ route (never after a wildcard such
+ * as /blog/*: Azure Static Web Apps rejects a route that a wildcard above it would cover), as one
+ * line in the file's existing style (no re-serialization, so the diff stays one line). No-op if present.
  */
 export function addRoute(configText, slug) {
   const route = `/blog/${slug}`;
@@ -74,7 +75,7 @@ export function addRoute(configText, slug) {
   if (existing.some((r) => r.route === route)) return configText;
   const lines = configText.split("\n");
   let at = -1;
-  lines.forEach((line, i) => { if (/"route":\s*"\/blog(\/[^"]*)?"/.test(line)) at = i; });
+  lines.forEach((line, i) => { if (/"route":\s*"\/blog(\/[^"*]*)?"/.test(line)) at = i; });
   if (at === -1) throw new Error("og-shell: no /blog route found in staticwebapp.config.json");
   const eol = lines[at].endsWith("\r") ? "\r" : "";
   const indent = lines[at].match(/^\s*/)[0];
