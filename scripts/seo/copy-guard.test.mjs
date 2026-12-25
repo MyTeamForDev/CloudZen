@@ -63,3 +63,22 @@ test("services page lists exactly the 7 catalog services", () => {
   const text = JSON.stringify(page.services);
   assert.doesNotMatch(text, /CRM|quote range|\$\d/i);
 });
+
+function servicesPage() {
+  const routes = JSON.parse(readFileSync("scripts/seo/routes.json", "utf8"));
+  return (routes.routes ?? routes).find((r) => r.path === "/services");
+}
+
+test("how we work carries the delivery method, no absolutes, same text in Blazor", () => {
+  const steps = servicesPage().sections.find((s) => s.h2 === "How we work").ul;
+  const text = steps.join(" ");
+  assert.match(text, /tested/i);
+  assert.match(text, /weekly|every week/i);
+  assert.match(text, /specialist/i);
+  assert.doesNotMatch(text, /\b(always|guaranteed|zero|never|rigorous)\b/i);
+  const cs = readFileSync("Common/Localization/Strings.Services.cs", "utf8");
+  steps.forEach((step, i) => {
+    const body = step.slice(step.indexOf(": ") + 2);
+    assert.ok(cs.includes(`("svc.services.step${i + 1}.text", "${body}"`), `step ${i + 1} differs from Blazor`);
+  });
+});
