@@ -4,7 +4,7 @@ Answers to common questions about CloudZen's technology consulting services, pri
 
 ## What does CloudZen do?
 
-CloudZen helps small businesses modernize their technology. We build custom systems, migrate to the cloud, automate workflows and create data dashboards, so you can focus on growing your business instead of wrestling with outdated tools.
+CloudZen helps small businesses modernize their technology. We build websites, AI assistants and automations, custom software, and data dashboards, so you can focus on growing your business instead of wrestling with outdated tools. The free first call covers an assessment of your current setup, the options that fit, and a clear next step.
 
 ## How does the Build & Grow model work?
 
