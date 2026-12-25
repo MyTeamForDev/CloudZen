@@ -13,6 +13,8 @@ The site is a JavaScript single-page app, so the full text of the key pages is i
 
 - [Home](https://www.cloud-zen.net/): What CloudZen does for small businesses and how to start.
 - [Services](https://www.cloud-zen.net/services): Service offerings: websites, an AI assistant for quote requests, AI automation, lead follow-up, AI-assistant visibility, dashboards and reports, and custom software.
+- [AI automation](https://www.cloud-zen.net/services/ai-business-automation): Workflow automation and AI agents that remove repetitive admin work for small business.
+- [Custom software](https://www.cloud-zen.net/services/custom-software-development): Purpose-built apps for small and mid-size businesses, from spec to release.
 - [Mission](https://www.cloud-zen.net/mission): Why CloudZen exists and how it works with clients.
 - [FAQ](https://www.cloud-zen.net/faq): Common questions about working with CloudZen.
 - [Contact](https://www.cloud-zen.net/contact): Contact form and appointment booking.
