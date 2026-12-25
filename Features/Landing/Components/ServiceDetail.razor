@@ -71,15 +71,15 @@
         </div>
     </section>
 
-    <FaqSection Items="_page.Faq" />
+    <FaqSection Items="_page.Faq" Split="true" />
 
     @* ── CTA ── *@
-    <section class="bg-teal-cyan-aqua-900 text-white text-center py-12 md:py-16">
-        <div class="max-w-3xl mx-auto px-4 sm:px-6">
-            <div class="reveal flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="/contact" class="btn-cta px-8 py-3 bg-orange-400 text-teal-cyan-aqua-900 font-semibold rounded-full hover:bg-orange-500 transition-all duration-300">
-                    @L["svc.d.cta"]
-                </a>
+    <section class="sd-cta">
+        <div class="sd-hero-grid" aria-hidden="true"></div>
+        <div class="sd-wrap sd-cta-inner">
+            <h2 class="reveal sd-cta-title">@L["svc.d.cta.heading"]</h2>
+            <div class="reveal">
+                <a href="/contact" class="btn-cta sd-cta-button">@L["svc.d.cta"]</a>
             </div>
         </div>
     </section>

@@ -1,10 +1,10 @@
 @inherits LocalizedComponentBase
 @* Visible FAQ block. Native <details> keeps answers in the DOM and needs no JS state. *@
-<section class="py-16 md:py-20 bg-white" aria-labelledby="faq-section-heading">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="reveal text-center mb-10">
-            <h2 id="faq-section-heading" class="text-2xl md:text-3xl font-bold text-gray-800 mb-3">@L[Heading]</h2>
-            <div class="w-16 h-1 bg-teal-cyan-aqua-600 mx-auto rounded-full"></div>
+<section class="faq-section-root py-16 md:py-20 bg-white @(Split ? "faq-section--split" : string.Empty)" aria-labelledby="faq-section-heading">
+    <div class="faq-section-wrap max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal faq-section-head text-center mb-10">
+            <h2 id="faq-section-heading" class="faq-section-title text-2xl md:text-3xl font-bold text-gray-800 mb-3">@L[Heading]</h2>
+            <div class="faq-section-bar w-16 h-1 bg-teal-cyan-aqua-600 mx-auto rounded-full"></div>
         </div>
 
         <div class="reveal faq-section-list">
@@ -23,7 +23,7 @@
             }
         </div>
 
-        <p class="reveal mt-8 text-center text-sm text-gray-500">
+        <p class="reveal faq-section-more mt-8 text-center text-sm text-gray-500">
             @L["home.faq.more"] <a href="/faq" class="faq-section-link">@L["home.faq.full"]</a> @L["home.faq.or"]
             <a href="/contact" class="faq-section-link">@L["home.faq.book"]</a>.
         </p>

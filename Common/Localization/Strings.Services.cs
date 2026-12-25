@@ -165,6 +165,7 @@ internal static partial class Strings
         ("svc.d.h.how", "How it works", "Cómo funciona"),
         ("svc.d.h.proof.s7", "Work already delivered", "Trabajo ya entregado"),
         ("svc.d.h.proof.s9", "Apps already built", "Apps ya creadas"),
+        ("svc.d.cta.heading", "Tell us what needs to get done.", "Cuéntanos qué necesitas resolver."),
         ("svc.d.cta", "Request your free proposal", "Pide tu propuesta gratis"),
         ("svc.card.more", "Learn more", "Ver más"),
         ("What kind of work can be automated?", "What kind of work can be automated?", "¿Qué tipo de trabajo se puede automatizar?"),

@@ -325,6 +325,48 @@
     color: #374151;
 }
 
+/* ── Closing CTA: same dark surface as the hero ── */
+.sd-cta {
+    position: relative;
+    overflow: hidden;
+    background: #0F1E1F;
+    color: #fff;
+    padding: 4.5rem 0;
+    font-family: 'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+.sd-cta-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.sd-cta-title {
+    margin: 0;
+    max-width: 22ch;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1.05;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: #fff;
+    text-wrap: balance;
+}
+
+.sd-cta-button {
+    display: inline-block;
+    padding: 0.9rem 2rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+@media (min-width: 900px) {
+    .sd-cta { padding: 6.5rem 0; }
+    .sd-cta-inner { flex-direction: row; align-items: center; justify-content: space-between; gap: 4rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .sd-list-item,
     .sd-list-item::before,

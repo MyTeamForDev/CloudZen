@@ -276,6 +276,8 @@ The one template for every `/services/{slug}` page (`Features/Landing/Components
 - **Deliverables:** hairline rows, Plex 500 up to 1.5rem, a drawn 2px-stroke check at the row end, a orange hairline draws under the row on hover and the check turns orange. No decorative numbering.
 - **Process:** horizontal rail on desktop, numbers in Plex 600 up to 3.5rem (the sequence carries information), orange rail marker that draws in.
 - **Proof:** bordered panels, Plex 600 title 1.375rem, body 1rem, soft elevation, short orange rule on the top edge, no hover lift.
+- **FAQ:** the shared `FaqSection` with `Split="true"`: heading left (sticky, Plex 600, same scale as other section headings), hairline accordion rows right, no card borders, no centered title or bar. Other pages keep the default centered variant.
+- **Closing CTA:** dark `#0F1E1F` band with the hero hairline grid, Plex 600 heading (`svc.d.cta.heading`) left and the single orange `btn-cta` right (stacked on mobile).
 - **Motion:** opacity and transform only, one scroll-progress hairline as progressive enhancement, full `prefers-reduced-motion` fallback.
 - **Color:** orange is the accent of this template (owner decision 2026-12-25, supersedes the CTA-only rule for these pages): scroll-progress hairline, hero rule, process rail markers, deliverable hover hairline, proof panel top rule, and the closing `btn-cta`. Everything else is teal or ink.
 - **Rule:** never fork or restyle per service. Change the shared `.sd-*` scoped CSS and every page follows. Pattern note: `docs/06-patterns/04_service_detail_pages.md` (local).
