@@ -269,6 +269,17 @@ The hero's right half is a white panel holding one raster illustration of an AI 
 
 ---
 
+### Signature Component: Service Detail Page
+The one template for every `/services/{slug}` page (`Features/Landing/Components/ServiceDetail*`). Every service page uses it unchanged; a new service is data, never a new layout.
+- **Hero:** deep-teal `#0F1E1F` surface with a faint teal hairline grid that fades top and bottom. Audience line in `teal-300`, sentence case, no uppercase and no rule. H1 in IBM Plex Sans 600, `clamp(2.25rem, 5.2vw, 4rem)`, tracking -0.03em. Thin rule under the intro (orange lead segment, teal tail).
+- **Section headings:** IBM Plex Sans 600, `clamp(2rem, 3.6vw, 3rem)`, tracking -0.03em, color `#0F1E1F`. Heading left (sticky on desktop), content right, 4/8 split.
+- **Deliverables:** hairline rows, Plex 500 up to 1.5rem, a drawn 2px-stroke check at the row end, a orange hairline draws under the row on hover and the check turns orange. No decorative numbering.
+- **Process:** horizontal rail on desktop, numbers in Plex 600 up to 3.5rem (the sequence carries information), orange rail marker that draws in.
+- **Proof:** bordered panels, Plex 600 title 1.375rem, body 1rem, soft elevation, short orange rule on the top edge, no hover lift.
+- **Motion:** opacity and transform only, one scroll-progress hairline as progressive enhancement, full `prefers-reduced-motion` fallback.
+- **Color:** orange is the accent of this template (owner decision 2026-12-25, supersedes the CTA-only rule for these pages): scroll-progress hairline, hero rule, process rail markers, deliverable hover hairline, proof panel top rule, and the closing `btn-cta`. Everything else is teal or ink.
+- **Rule:** never fork or restyle per service. Change the shared `.sd-*` scoped CSS and every page follows. Pattern note: `docs/06-patterns/04_service_detail_pages.md` (local).
+
 ## 6. Do's and Don'ts
 
 ### Do
@@ -287,9 +298,9 @@ The hero's right half is a white panel holding one raster illustration of an AI 
 
 ### Don't
 
-- **Don't** add top accent bars (`scale-x` reveal), hover lifts (`translateY`) or glows to cards.
+- **Don't** add top accent bars (`scale-x` reveal), hover lifts (`translateY`) or glows to cards. Exception: the Service Detail Page template keeps its short orange top rule on proof panels.
 - **Don't** add hover scale, shimmer sweeps, ping halos, or colored glows to buttons. The CTA answers with a color step and a 1px press.
-- **Don't** use orange for anything other than the primary CTA button. No orange headings, orange borders, orange backgrounds on content sections.
+- **Don't** use orange for anything other than the primary CTA button. No orange headings, orange borders, orange backgrounds on content sections. Exception: the Service Detail Page template (see its Signature Component).
 - **Don't** use gradient text (`background-clip: text` + gradient). All heading text is a solid color.
 - **Don't** introduce a warm cream/beige body background (`#fcf9f5`, `#fdf8f5`, or any OKLCH L > 0.93, C > 0.01, hue 40–100). The hero is white; no variant keeps cream.
 - **Don't** add a third typeface. IBM Plex Sans + Helvetica Neue is the complete system. More than two feels like indecision.
