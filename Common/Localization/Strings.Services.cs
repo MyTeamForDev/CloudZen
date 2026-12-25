@@ -49,7 +49,7 @@ internal static partial class Strings
         ("svc.mission.hero.text", "CloudZen's goal is to help businesses break free from slow, outdated systems and missed opportunities — making day-to-day operations smoother and helping everyone grow.", "El objetivo de CloudZen es ayudar a los negocios a liberarse de sistemas lentos y obsoletos y de oportunidades perdidas, para que la operación diaria sea más fluida y todos crezcan."),
         ("svc.mission.m.h2", "Our mission is to<br /> <span class=\"text-teal-cyan-aqua-600\">empower businesses</span> to achieve their goals", "Nuestra misión es<br /> <span class=\"text-teal-cyan-aqua-600\">impulsar a los negocios</span> a lograr sus metas"),
         ("svc.mission.m.text", "We believe the right tools and automation can improve everyone's work. Whether you are a business owner or the very customer engaging with that business, CloudZen builds solutions to help with:", "Creemos que las herramientas y la automatización correctas pueden mejorar el trabajo de todos. Seas dueño de un negocio o el cliente que interactúa con él, CloudZen construye soluciones que ayudan con:"),
-        ("svc.mission.point.1", "System Modernization", "Modernización de sistemas"),
+        ("svc.mission.point.1", "Custom Software", "Software a la medida"),
         ("svc.mission.point.2", "Smart Automation", "Automatización inteligente"),
         ("svc.mission.point.3", "Data-Driven Insights", "Información basada en datos"),
         ("svc.mission.point.4", "And So Much More!", "¡Y mucho más!"),
