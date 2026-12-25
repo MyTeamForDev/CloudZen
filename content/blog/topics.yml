@@ -1,41 +1,47 @@
 # Editorial pillars for the daily blog pipeline (spec: docs/specs/blog.md, "Topic register").
 # Restricted YAML read by scripts/blog/pick-topic.mjs: keep the exact shape below.
+# Each pillar maps to the public services in docs/business/SERVICE_CATALOG.md (S1, S3, S4, S5, S7, S8, S9).
+# Audience: local service SMBs and mid-size companies (10-50 staff), any vertical. No legacy .NET or cloud-migration angle.
 # weekday: ISO key of each pillar (1-5). Posts go out Mon/Wed/Fri; pick-topic.mjs rotates pillars across those slots, so the key is an id, not the publish day.
 # topics: ideas picked in order; one already covered by a published post is skipped.
 pillars:
-  - id: Architecture
+  - id: AI Assistants
     weekday: 1
-    keywords: [azure, architecture, cost, small business]
+    keywords: [ai assistant, chatbot, claude, leads, small business]
     topics:
-      - What architecture does a small business site actually need on Azure?
-      - When is a monolith the right call for a small team?
-      - How do you keep an Azure bill predictable for a small app?
-      - Reverse proxy or API gateway for a small site? Why mine calls its Azure Function directly
-  - id: Implementation
-    weekday: 2
-    keywords: [blazor, azure functions, dotnet, automation]
-    topics:
-      - How do you call a third-party API from Blazor without leaking secrets?
-      - How do you add rate limiting to Azure Functions?
-      - What belongs in an Azure Function and what belongs in n8n?
-  - id: AI
-    weekday: 3
-    keywords: [llm, claude, automation, small business]
-    topics:
+      - Where does an AI assistant help a small business and where does it hurt?
+      - How can an AI assistant answer customer questions at night without losing leads?
       - How can a small business use an LLM without leaking customer data?
-      - Where does an AI chatbot help a small business and where does it hurt?
       - How do you keep an LLM feature from overspending?
-  - id: Modernization
+  - id: Websites
+    weekday: 2
+    keywords: [website, conversion, booking, leads, small business]
+    topics:
+      - What does a small business website need to turn visitors into leads?
+      - Why does a site that looks good still not bring customers?
+      - How should online booking work on a service business website?
+      - What architecture does a small business site actually need on Azure?
+  - id: AI Visibility
+    weekday: 3
+    keywords: [geo, ai search, chatgpt, gemini, visibility]
+    topics:
+      - Why does ChatGPT never mention your business and what can you do about it?
+      - What is GEO and how is it different from SEO for a local business?
+      - What should a small business put on its site so AI assistants can cite it?
+      - How do you check whether AI search tools mention your business?
+  - id: Automation
     weekday: 4
-    keywords: [legacy, dotnet, migration, cloud]
+    keywords: [automation, n8n, workflows, follow-up, ai agents]
     topics:
-      - How do you move a .NET Framework app to Azure in small steps?
-      - How do you decide what to retire in a legacy app?
-      - How do you add tests to code that has none?
-  - id: Entrepreneurship
+      - What should a small business automate first?
+      - How do you follow up with every lead before it goes cold?
+      - What belongs in custom code and what belongs in an n8n workflow?
+      - When is an AI agent worth it for a repetitive office task?
+  - id: Dashboards and Custom Apps
     weekday: 5
-    keywords: [freelance, consulting, small business, pricing]
+    keywords: [dashboard, reporting, custom software, small business, pricing]
     topics:
+      - How do you replace a spreadsheet nobody trusts with a dashboard?
+      - When does a business need custom software instead of an off-the-shelf tool?
       - How should a small business scope a first software project?
       - What should a software quote include so there are no surprises?
-      - How do you choose between hiring a developer and buying a tool?
