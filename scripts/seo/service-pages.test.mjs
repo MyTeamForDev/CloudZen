@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { buildRouteShell } from "./route-shells.mjs";
 
 const read = (path) => readFileSync(path, "utf8");
@@ -72,5 +72,56 @@ test("Service JSON-LD node and one FAQPage per page", () => {
     const services = graph.filter((n) => n["@type"] === "Service");
     assert.ok(services.some((n) => n.provider?.["@id"] === `${SITE}/#org`), "Service provider");
     assert.equal(graph.filter((n) => n["@type"] === "FAQPage").length, 1);
+  }
+});
+
+// ── Blazor data (T2) ──
+const LOC_DIR = "Common/Localization";
+const locFiles = readdirSync(LOC_DIR).filter((f) => /^Strings\..+\.cs$/.test(f));
+const tuples = locFiles.flatMap((f) => {
+  const src = read(`${LOC_DIR}/${f}`);
+  const lit = '"((?:[^"\\\\]|\\\\.)*)"';
+  return [...src.matchAll(new RegExp(`\\(${lit},\\s*${lit},\\s*${lit}\\)`, "g"))].map((m) => ({
+    file: f, key: JSON.parse(`"${m[1]}"`), en: JSON.parse(`"${m[2]}"`), es: JSON.parse(`"${m[3]}"`),
+  }));
+});
+const faqOf = (property) => {
+  const cs = read("Features/Landing/Models/ServiceDetailContent.cs");
+  const block = cs.match(new RegExp(`${property} \\{ get; \\} =\\s*\\[([\\s\\S]*?)\\n    \\];`));
+  assert.ok(block, `${property} block not found`);
+  const lit = '"((?:[^"\\\\]|\\\\.)*)"';
+  return [...block[1].matchAll(new RegExp(`new\\(${lit},\\s*${lit}\\)`, "g"))].map((m) => ({ q: JSON.parse(`"${m[1]}"`), a: JSON.parse(`"${m[2]}"`) }));
+};
+
+test("Blazor intro and FAQ match routes.json", () => {
+  const en = (key) => tuples.find((t) => t.key === key)?.en;
+  assert.equal(en("svc.d.s7.intro"), automation.body[0]);
+  assert.equal(en("svc.d.s9.intro"), software.body[0]);
+  assert.deepEqual(faqOf("AutomationFaq"), automation.faq.map(({ q, a }) => ({ q, a })));
+  assert.deepEqual(faqOf("SoftwareFaq"), software.faq.map(({ q, a }) => ({ q, a })));
+});
+
+test("every ServiceDetailService key exists with En and Es", () => {
+  const src = read("Features/Landing/Services/ServiceDetailService.cs");
+  const keys = [...new Set([...src.matchAll(/"(svc\.d\.[a-z0-9.]+)"/g)].map((m) => m[1]))];
+  assert.ok(keys.length >= 20, `only ${keys.length} keys found`);
+  for (const key of keys) {
+    const t = tuples.find((x) => x.key === key);
+    assert.ok(t, `missing key ${key}`);
+    assert.ok(t.en.trim() && t.es.trim() && (t.en !== t.es || /\.p\d\.title$/.test(key)), `empty or untranslated ${key}`);
+  }
+  for (const { q, a } of [...faqOf("AutomationFaq"), ...faqOf("SoftwareFaq")]) {
+    for (const literal of [q, a]) {
+      const t = tuples.find((x) => x.key === literal);
+      assert.ok(t && t.es.trim() && t.es !== literal, `FAQ literal lacks Es: ${literal.slice(0, 50)}`);
+    }
+  }
+});
+
+test("no duplicate localization keys", () => {
+  const seen = new Set();
+  for (const t of tuples) {
+    assert.ok(!seen.has(t.key), `duplicate key ${t.key} (${t.file})`);
+    seen.add(t.key);
   }
 });
