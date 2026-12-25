@@ -1,6 +1,6 @@
 # CloudZen — AI automation, modernization and custom software for small businesses
 
-CloudZen is a Miami, Florida software practice led by Dariem C. Macias, a Senior Software Engineer with more than ten years in enterprise .NET and Azure. CloudZen builds AI automation, custom software and legacy system modernization for small businesses, priced as one flat project fee with no retainers, and available in English and Spanish.
+CloudZen is a Miami, Florida software practice led by Dariem C. Macias, a Senior Software Engineer with more than ten years in enterprise .NET and Azure. CloudZen builds AI automation, custom software and legacy system modernization for small businesses, priced as one flat project fee with no required retainers, and available in English and Spanish.
 
 We build custom automation tools designed around your daily routine, whether you run a clinic, agency, hospitality venue, retail store, or any local small business. One partner, clear communication, and outcomes you can measure.
 
@@ -15,7 +15,7 @@ CloudZen offers four core services for small businesses: system modernization, s
 
 ## How pricing works
 
-CloudZen charges one flat project fee with no retainers. After a free 30-minute consultation you receive a written proposal with a fixed price based on the project scope, so the total is known before work starts. Later changes are priced separately: a fixed price when small, by the hour when they need senior expertise, always with an estimate before work starts. Details are on the Services and FAQ pages.
+CloudZen charges one flat project fee with no required retainers. Optional month-to-month maintenance is available after the 30 days of included support. After a free 30-minute consultation you receive a written proposal with a fixed price based on the project scope, so the total is known before work starts. Later changes are priced separately: a fixed price when small, by the hour when they need senior expertise, always with an estimate before work starts. Details are on the Services and FAQ pages.
 
 ## How a project runs
 
@@ -41,7 +41,7 @@ Yes. CloudZen builds custom tools around your daily routine and AI-powered solut
 
 ## How much does CloudZen cost?
 
-CloudZen charges one flat project fee with no retainers. After a free 30-minute consultation you receive a written proposal with a fixed price based on the project scope, so the total is known before work starts. Later changes are priced separately: a fixed price when small, by the hour when they need senior expertise, always with an estimate before work starts.
+CloudZen charges one flat project fee with no required retainers. Optional month-to-month maintenance is available after the 30 days of included support. After a free 30-minute consultation you receive a written proposal with a fixed price based on the project scope, so the total is known before work starts. Later changes are priced separately: a fixed price when small, by the hour when they need senior expertise, always with an estimate before work starts.
 
 ---
 

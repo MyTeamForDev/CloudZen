@@ -4,7 +4,7 @@ Answers to common questions about CloudZen's technology consulting services, pri
 
 ## What does CloudZen do?
 
-CloudZen helps small businesses modernize their technology. We build custom systems, migrate to the cloud, automate workflows and create data dashboards, so you can focus on growing your business instead of wrestling with outdated tools.
+CloudZen helps small businesses modernize their technology. We build websites, AI assistants and automations, custom software, and data dashboards, so you can focus on growing your business instead of wrestling with outdated tools. The free first call covers an assessment of your current setup, the options that fit, and a clear next step.
 
 ## How does the Build & Grow model work?
 
@@ -12,7 +12,7 @@ There are three stages. Discover: we learn about your business, goals and pain p
 
 ## How much do your services cost?
 
-CloudZen uses a flat-fee project model with no retainers. After your free consultation we provide a clear proposal with a fixed price based on your project scope. Later changes are priced separately: a fixed price when small, by the hour when they need senior expertise, always with an estimate before work starts. The initial consultation is always free with no obligation.
+CloudZen uses a flat-fee project model with no required retainers. Optional month-to-month maintenance is available after the 30 days of included support. After your free consultation we provide a clear proposal with a fixed price based on your project scope. Later changes are priced separately: a fixed price when small, by the hour when they need senior expertise, always with an estimate before work starts. The initial consultation is always free with no obligation.
 
 ## How do I get started?
 

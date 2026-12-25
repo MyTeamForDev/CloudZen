@@ -29,29 +29,23 @@ public class ServiceOfferingsService : IServiceOfferingsService
             new ServiceInfo("bi-laptop", "svc.offer.1.title",
                 "svc.offer.1.desc"),
 
-            new ServiceInfo("bi-cloud-arrow-up", "svc.offer.2.title",
+            new ServiceInfo("bi-chat-dots", "svc.offer.2.title",
                 "svc.offer.2.desc"),
 
-            new ServiceInfo("bi-rocket-takeoff", "svc.offer.3.title",
+            new ServiceInfo("bi-robot", "svc.offer.3.title",
                 "svc.offer.3.desc"),
 
-            new ServiceInfo("bi-speedometer2", "svc.offer.4.title",
+            new ServiceInfo("bi-arrow-repeat", "svc.offer.4.title",
                 "svc.offer.4.desc"),
 
-            new ServiceInfo("bi-bar-chart-line", "svc.offer.5.title",
+            new ServiceInfo("bi-search", "svc.offer.5.title",
                 "svc.offer.5.desc"),
 
-            new ServiceInfo("bi-robot", "svc.offer.6.title",
+            new ServiceInfo("bi-bar-chart-line", "svc.offer.6.title",
                 "svc.offer.6.desc"),
 
-            new ServiceInfo("bi-people", "svc.offer.7.title",
-                "svc.offer.7.desc"),
-
-            new ServiceInfo("bi-shield-check", "svc.offer.8.title",
-                "svc.offer.8.desc"),
-
-            new ServiceInfo("bi-arrow-repeat", "svc.offer.9.title",
-                "svc.offer.9.desc")
+            new ServiceInfo("bi-code-slash", "svc.offer.7.title",
+                "svc.offer.7.desc")
         ];
     }
 }

@@ -1,42 +1,38 @@
-# CloudZen services: modernization, automation, custom software and AI
+# CloudZen services: websites, AI assistants, automation and custom software
 
-CloudZen is a Miami, Florida software practice led by Dariem C. Macias, a Senior Software Engineer with more than ten years in enterprise .NET and Azure. CloudZen builds AI automation, custom software and legacy system modernization for small businesses, priced as one flat project fee with no retainers, and available in English and Spanish.
+CloudZen is a Miami, Florida software practice led by Dariem C. Macias, a Senior Software Engineer with more than ten years in enterprise .NET and Azure. CloudZen builds websites, AI assistants, automation, dashboards and custom software for small and mid-size businesses, priced as one flat project fee with no required retainers, and available in English and Spanish.
 
-CloudZen handles your technology so you can focus on growing. Core solutions: system modernization, smart automation, custom software development and AI-powered solutions, all priced as a flat project fee.
+CloudZen handles your technology so you can focus on growing. Core solutions: websites, AI assistants, AI automation, lead follow-up, AI-assistant visibility, dashboards and custom software, all priced as a flat project fee.
 
 ## What CloudZen offers
 
-### Custom systems built around your routine
+### A Website That Turns Visitors Into Customers
 
-Custom tools designed around your specific daily routine and goals, so your technology supports you instead of getting in your way.
+A fast, clear website built so visitors contact you or book, with forms and appointment booking connected.
 
-### System modernization
+### An Assistant That Answers Quote Requests
 
-A smooth transition from outdated systems to modern solutions that keep your business running while setting you up for the future.
+An AI assistant on your site answers common questions and collects job details, so you start every quote with the information you need.
 
-### Faster delivery
+### AI Automation for Repetitive Business Processes
 
-Clear the bottlenecks so you can respond to clients and deliver your services quicker.
+We set up AI-powered tools that take over repetitive admin work, so you can focus on the work that earns money.
 
-### Dashboards and data insights
+### Lead Follow-Up That Does Not Go Cold
 
-Simple, clear dashboards that show how your business is performing at a glance, replacing messy spreadsheets.
+Captures each lead, books the appointment, and sends automatic follow-up emails.
 
-### Smart automation
+### Get Found by AI Assistants Like ChatGPT and Gemini
 
-Smart systems that handle repetitive tasks so you can focus on the work that makes you money.
+We make your site easier for AI assistants to read and cite. Results are not guaranteed.
 
-### Partner-led delivery with specialists
+### Dashboards and Reports You Can Trust
 
-CloudZen leads your project personally and brings in a trusted specialist when a niche skill is needed.
+Clear dashboards and reports that replace messy spreadsheets. Typical delivery is 2 to 4 weeks.
 
-### Tested before launch
+### Custom Software for Small and Mid-Size Businesses
 
-Your solution is tested thoroughly before your customers see it, so launch day has no surprises.
-
-### Weekly progress in short stages
-
-Work happens in short stages so you see progress every week and the final result matches what your business needs.
+Software built around how your business actually runs, delivered in short stages with weekly progress.
 
 ## Custom dashboards instead of spreadsheets
 
@@ -44,11 +40,11 @@ A custom dashboard replaces the spreadsheets a business uses to track its number
 
 ## AI automation for repetitive tasks
 
-CloudZen sets up smart systems, including AI-powered tools, that take over repetitive admin tasks so owners can focus on the work that earns money. Projects are one flat fee after a free consultation, with no retainers. A small automation takes 2 to 4 weeks.
+CloudZen sets up smart systems, including AI-powered tools, that take over repetitive admin tasks so owners can focus on the work that earns money. Projects are one flat fee after a free consultation, with no required retainers. Optional month-to-month maintenance is available after the 30 days of included support. A small automation takes 2 to 4 weeks.
 
 ## How pricing works
 
-CloudZen prices every project as one flat fee. After a free 30-minute consultation you receive a proposal with a fixed price based on scope. There is no retainer. Later changes are priced separately: a fixed price when small, by the hour when they need senior expertise, always with an estimate before work starts. See Ownership, changes and support below.
+CloudZen prices every project as one flat fee. After a free 30-minute consultation you receive a proposal with a fixed price based on scope. No retainer is required. Optional month-to-month maintenance is available after the 30 days of included support. Later changes are priced separately: a fixed price when small, by the hour when they need senior expertise, always with an estimate before work starts. See Ownership, changes and support below.
 
 ## How long projects take
 
@@ -60,9 +56,9 @@ Timelines depend on scope. Every project is split into short stages with weekly 
 
 ## How we work
 
-- Discover: a free 30-minute consultation about your goals and pain points.
-- Build: short stages with weekly check-ins.
-- Launch and Grow: deployment, training and 30 days of post-launch support.
+- Discover: We listen to your goals and pain points, review your current setup, and agree on a clear next step. The first 30-minute consultation is free. CloudZen leads your project personally and brings in a trusted specialist when a niche skill is needed.
+- Build: We build in short stages and share progress every week, so you see the work take shape and the result matches what your business needs.
+- Launch and Grow: Everything is tested before launch. We deploy, train your team, and include 30 days of post-launch support.
 
 ## Ownership, changes and support
 
@@ -78,7 +74,7 @@ CloudZen works with [.NET](https://dotnet.microsoft.com/), [Blazor](https://lear
 
 ## How much does custom software or automation cost?
 
-CloudZen uses a flat-fee project model with no retainers. After a free consultation you receive a proposal with a fixed price based on your project scope. Later changes are priced separately: a fixed price when small, by the hour when they need senior expertise, always with an estimate before work starts.
+CloudZen uses a flat-fee project model with no required retainers. Optional month-to-month maintenance is available after the 30 days of included support. After a free consultation you receive a proposal with a fixed price based on your project scope. Later changes are priced separately: a fixed price when small, by the hour when they need senior expertise, always with an estimate before work starts.
 
 ## How long does a project take?
 
