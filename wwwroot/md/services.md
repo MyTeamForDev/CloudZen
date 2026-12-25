@@ -6,37 +6,33 @@ CloudZen handles your technology so you can focus on growing. Core solutions: sy
 
 ## What CloudZen offers
 
-### Custom systems built around your routine
+### A Website That Turns Visitors Into Customers
 
-Custom tools designed around your specific daily routine and goals, so your technology supports you instead of getting in your way.
+A fast, clear website built so visitors contact you or book, with forms and appointment booking connected.
 
-### System modernization
+### An Assistant That Answers Quote Requests
 
-A smooth transition from outdated systems to modern solutions that keep your business running while setting you up for the future.
+An AI assistant on your site answers common questions and collects job details, so you start every quote with the information you need.
 
-### Faster delivery
+### AI Automation for Repetitive Business Processes
 
-Clear the bottlenecks so you can respond to clients and deliver your services quicker.
+We set up AI-powered tools that take over repetitive admin work, so you can focus on the work that earns money.
 
-### Dashboards and data insights
+### Lead Follow-Up That Does Not Go Cold
 
-Simple, clear dashboards that show how your business is performing at a glance, replacing messy spreadsheets.
+Captures each lead, books the appointment, and sends automatic follow-up emails.
 
-### Smart automation
+### Get Found by AI Assistants Like ChatGPT and Gemini
 
-Smart systems that handle repetitive tasks so you can focus on the work that makes you money.
+We make your site easier for AI assistants to read and cite. Results are not guaranteed.
 
-### Partner-led delivery with specialists
+### Dashboards and Reports You Can Trust
 
-CloudZen leads your project personally and brings in a trusted specialist when a niche skill is needed.
+Clear dashboards and reports that replace messy spreadsheets. Typical delivery is 2 to 4 weeks.
 
-### Tested before launch
+### Custom Software for Small and Mid-Size Businesses
 
-Your solution is tested thoroughly before your customers see it, so launch day has no surprises.
-
-### Weekly progress in short stages
-
-Work happens in short stages so you see progress every week and the final result matches what your business needs.
+Software built around how your business actually runs, delivered in short stages with weekly progress.
 
 ## Custom dashboards instead of spreadsheets
 

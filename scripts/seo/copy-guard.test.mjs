@@ -44,3 +44,22 @@ test("no absolute retainer claim", () => {
   const hits = offenders(/no retainers|sin retainers|sin iguala/i);
   assert.deepEqual(hits, [], `forbidden phrase at:\n${hits.join("\n")}`);
 });
+
+const SERVICE_TITLES = [
+  "A Website That Turns Visitors Into Customers",
+  "An Assistant That Answers Quote Requests",
+  "AI Automation for Repetitive Business Processes",
+  "Lead Follow-Up That Does Not Go Cold",
+  "Get Found by AI Assistants Like ChatGPT and Gemini",
+  "Dashboards and Reports You Can Trust",
+  "Custom Software for Small and Mid-Size Businesses",
+];
+
+test("services page lists exactly the 7 catalog services", () => {
+  const routes = JSON.parse(readFileSync("scripts/seo/routes.json", "utf8"));
+  const page = (routes.routes ?? routes).find((r) => r.path === "/services");
+  const names = page.services.map((s) => s.name);
+  assert.deepEqual(names, SERVICE_TITLES);
+  const text = JSON.stringify(page.services);
+  assert.doesNotMatch(text, /CRM|quote range|\$\d/i);
+});

@@ -62,14 +62,13 @@
       "CloudZen is a Miami, Florida software practice led by Dariem C. Macias, a Senior Software Engineer with more than ten years in enterprise .NET and Azure. CloudZen builds AI automation, custom software and legacy system modernization for small businesses, priced as one flat project fee with no required retainers, and available in English and Spanish.", "CloudZen handles your technology so you can focus on growing. Core solutions: system modernization, smart automation, custom software development and AI-powered solutions, all priced as a flat project fee."
     ],
     "services": [
-      { "name": "Custom systems built around your routine", "text": "Custom tools designed around your specific daily routine and goals, so your technology supports you instead of getting in your way." },
-      { "name": "System modernization", "text": "A smooth transition from outdated systems to modern solutions that keep your business running while setting you up for the future." },
-      { "name": "Faster delivery", "text": "Clear the bottlenecks so you can respond to clients and deliver your services quicker." },
-      { "name": "Dashboards and data insights", "text": "Simple, clear dashboards that show how your business is performing at a glance, replacing messy spreadsheets." },
-      { "name": "Smart automation", "text": "Smart systems that handle repetitive tasks so you can focus on the work that makes you money." },
-      { "name": "Partner-led delivery with specialists", "text": "CloudZen leads your project personally and brings in a trusted specialist when a niche skill is needed." },
-      { "name": "Tested before launch", "text": "Your solution is tested thoroughly before your customers see it, so launch day has no surprises." },
-      { "name": "Weekly progress in short stages", "text": "Work happens in short stages so you see progress every week and the final result matches what your business needs." }
+      { "name": "A Website That Turns Visitors Into Customers", "text": "A fast, clear website built so visitors contact you or book, with forms and appointment booking connected." },
+      { "name": "An Assistant That Answers Quote Requests", "text": "An AI assistant on your site answers common questions and collects job details, so you start every quote with the information you need." },
+      { "name": "AI Automation for Repetitive Business Processes", "text": "We set up AI-powered tools that take over repetitive admin work, so you can focus on the work that earns money." },
+      { "name": "Lead Follow-Up That Does Not Go Cold", "text": "Captures each lead, books the appointment, and sends automatic follow-up emails." },
+      { "name": "Get Found by AI Assistants Like ChatGPT and Gemini", "text": "We make your site easier for AI assistants to read and cite. Results are not guaranteed." },
+      { "name": "Dashboards and Reports You Can Trust", "text": "Clear dashboards and reports that replace messy spreadsheets. Typical delivery is 2 to 4 weeks." },
+      { "name": "Custom Software for Small and Mid-Size Businesses", "text": "Software built around how your business actually runs, delivered in short stages with weekly progress." }
     ],
     "sections": [
       {
