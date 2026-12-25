@@ -23,7 +23,7 @@ on:
         required: false
         type: string
       pillar:
-        description: 'Pillar (Architecture, Implementation, AI, Modernization, Entrepreneurship, Automation)'
+        description: 'Pillar (AI Assistants, Websites, AI Visibility, Automation, Dashboards and Custom Apps)'
         required: false
         type: string
       source_url:
