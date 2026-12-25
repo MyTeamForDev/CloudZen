@@ -6,7 +6,7 @@ CloudZen is built by the person you talk to: Dariem C. Macias, a Senior Software
 
 ## What CloudZen helps with
 
-- System modernization
+- Custom software
 - Smart automation
 - Data-driven insights
 
