@@ -47,9 +47,9 @@
   {
     "path": "/services", "file": "services",
     "modified": "2026-12-21",
-    "title": "CloudZen Services — AI Automation, Custom Software & System Modernization",
-    "description": "CloudZen offers AI automation, custom software development and system modernization for small businesses, priced as one flat project fee.",
-    "h1": "CloudZen services: modernization, automation, custom software and AI",
+    "title": "CloudZen Services — Websites, AI Assistants, Automation & Custom Software",
+    "description": "CloudZen builds websites, AI assistants, automation, dashboards and custom software for small and mid-size businesses, priced as one flat project fee.",
+    "h1": "CloudZen services: websites, AI assistants, automation and custom software",
     "faq": [
       { "q": "How much does custom software or automation cost?", "a": "CloudZen uses a flat-fee project model with no required retainers. Optional month-to-month maintenance is available after the 30 days of included support. After a free consultation you receive a proposal with a fixed price based on your project scope. Later changes are priced separately: a fixed price when small, by the hour when they need senior expertise, always with an estimate before work starts." },
       { "q": "How long does a project take?", "a": "A small automation or dashboard takes 2 to 4 weeks, a system modernization 1 to 3 months, and a full custom platform 3 to 6 months. Every project is split into short stages with weekly progress." },
@@ -59,7 +59,7 @@
       { "q": "Where is CloudZen based?", "a": "CloudZen is based in Miami, Florida, and was founded by Senior Software Engineer Dariem C. Macias." }
     ],
     "body": [
-      "CloudZen is a Miami, Florida software practice led by Dariem C. Macias, a Senior Software Engineer with more than ten years in enterprise .NET and Azure. CloudZen builds AI automation, custom software and legacy system modernization for small businesses, priced as one flat project fee with no required retainers, and available in English and Spanish.", "CloudZen handles your technology so you can focus on growing. Core solutions: system modernization, smart automation, custom software development and AI-powered solutions, all priced as a flat project fee."
+      "CloudZen is a Miami, Florida software practice led by Dariem C. Macias, a Senior Software Engineer with more than ten years in enterprise .NET and Azure. CloudZen builds websites, AI assistants, automation, dashboards and custom software for small and mid-size businesses, priced as one flat project fee with no required retainers, and available in English and Spanish.", "CloudZen handles your technology so you can focus on growing. Core solutions: websites, AI assistants, AI automation, lead follow-up, AI-assistant visibility, dashboards and custom software, all priced as a flat project fee."
     ],
     "services": [
       { "name": "A Website That Turns Visitors Into Customers", "text": "A fast, clear website built so visitors contact you or book, with forms and appointment booking connected." },

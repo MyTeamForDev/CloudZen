@@ -6,7 +6,7 @@ internal static partial class Strings
     private static readonly (string Key, string En, string Es)[] Services =
     [
         // ── Services page ──
-        ("svc.services.title", "CloudZen Services — AI Automation, Custom Software & System Modernization", "Servicios de CloudZen — automatización con IA, software a la medida y modernización de sistemas"),
+        ("svc.services.title", "CloudZen Services — Websites, AI Assistants, Automation & Custom Software", "Servicios de CloudZen — sitios web, asistentes de IA, automatización y software a la medida"),
         ("svc.services.h1a", "We Handle the Technology.", "Nosotros nos encargamos de la tecnología."),
         ("svc.services.h1b", "You Focus on Growing and Making Money.", "Tú te enfocas en crecer y ganar dinero."),
         ("svc.services.sub", "One partner who builds, modernizes, and automates — so you don't have to hire an entire tech department.", "Un solo socio que construye, moderniza y automatiza, para que no tengas que contratar un departamento de tecnología completo."),

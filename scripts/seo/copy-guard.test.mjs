@@ -82,3 +82,15 @@ test("how we work carries the delivery method, no absolutes, same text in Blazor
     assert.ok(cs.includes(`("svc.services.step${i + 1}.text", "${body}"`), `step ${i + 1} differs from Blazor`);
   });
 });
+
+test("services title, meta, h1 and llms service lists drop system modernization", () => {
+  const page = servicesPage();
+  for (const field of [page.title, page.description, page.h1]) assert.doesNotMatch(field, /modernization/i);
+  for (const file of ["wwwroot/llms.txt", "wwwroot/llms-full.txt"]) {
+    const line = readFileSync(file, "utf8").split(/\r?\n/).find((l) => /^(- \[Services\]|CloudZen empowers)/.test(l));
+    assert.ok(line, `${file}: service line missing`);
+    assert.doesNotMatch(line, /modernization/i);
+  }
+  const razor = readFileSync("Features/Landing/Components/Services.razor", "utf8");
+  assert.ok(razor.includes(`content="${page.description}"`), "Services.razor meta differs from routes.json");
+});
