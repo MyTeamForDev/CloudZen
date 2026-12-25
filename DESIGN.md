@@ -269,6 +269,17 @@ The hero's right half is a white panel holding one raster illustration of an AI 
 
 ---
 
+### Signature Component: Service Detail Page
+The one template for every `/services/{slug}` page (`Features/Landing/Components/ServiceDetail*`). Every service page uses it unchanged; a new service is data, never a new layout.
+- **Hero:** deep-teal `#0F1E1F` surface with a faint teal hairline grid that fades top and bottom. Audience line in `teal-300`, sentence case, no uppercase and no rule. H1 in IBM Plex Sans 600, `clamp(2.25rem, 5.2vw, 4rem)`, tracking -0.03em. Thin teal rule under the intro.
+- **Section headings:** IBM Plex Sans 600, `clamp(2rem, 3.6vw, 3rem)`, tracking -0.03em, color `#0F1E1F`. Heading left (sticky on desktop), content right, 4/8 split.
+- **Deliverables:** hairline rows, Plex 500 up to 1.5rem, a drawn 2px-stroke check at the row end, a teal-ink hairline draws under the row on hover. No decorative numbering.
+- **Process:** horizontal rail on desktop, numbers in Plex 600 up to 3.5rem (the sequence carries information), teal rail marker.
+- **Proof:** bordered panels, Plex 600 title 1.375rem, body 1rem, soft elevation, no hover lift, no accent bar.
+- **Motion:** opacity and transform only, one scroll-progress hairline as progressive enhancement, full `prefers-reduced-motion` fallback.
+- **Color:** orange appears only on the single closing `btn-cta`. Everything else is teal or ink.
+- **Rule:** never fork or restyle per service. Change the shared `.sd-*` scoped CSS and every page follows. Pattern note: `docs/06-patterns/04_service_detail_pages.md` (local).
+
 ## 6. Do's and Don'ts
 
 ### Do

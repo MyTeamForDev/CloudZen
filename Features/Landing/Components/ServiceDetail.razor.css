@@ -26,7 +26,7 @@
         top: 0;
         height: 2px;
         z-index: 60;
-        background: #F0642A;
+        background: #40676B;
         transform: scaleX(0);
         transform-origin: left;
         pointer-events: none;
@@ -75,23 +75,12 @@
 .sd-hero-inner { position: relative; }
 
 .sd-eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
     margin: 0 0 1.25rem;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    max-width: 40rem;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.5;
     color: #78BCC2;
-}
-
-.sd-eyebrow::before {
-    content: "";
-    flex: none;
-    width: 2rem;
-    height: 1px;
-    background: #78BCC2;
 }
 
 .sd-h1 {
@@ -118,7 +107,7 @@
     width: 100%;
     max-width: 28rem;
     height: 1px;
-    background: linear-gradient(90deg, #F0642A 0 4rem, rgba(120, 188, 194, 0.35) 4rem 100%);
+    background: linear-gradient(90deg, #78BCC2 0 4rem, rgba(120, 188, 194, 0.3) 4rem 100%);
     transform-origin: left;
 }
 
@@ -198,14 +187,14 @@
     right: 0;
     bottom: -1px;
     height: 1px;
-    background: #F0642A;
+    background: #40676B;
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .sd-list-item:hover::before { transform: scaleX(1); }
-.sd-list-item:hover::after { background: #F0642A; opacity: 1; }
+.sd-list-item:hover::after { background: #0F1E1F; opacity: 1; }
 
 .sd-list.is-visible .sd-list-item { opacity: 1; transform: none; }
 .sd-list.is-visible .sd-list-item:nth-child(2) { transition-delay: 0.07s; }
@@ -242,7 +231,7 @@
     top: -1px;
     width: 2.5rem;
     height: 2px;
-    background: #F0642A;
+    background: #40676B;
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
@@ -302,17 +291,6 @@
     border-radius: 0.75rem;
     box-shadow: 0 1px 2px rgba(15, 30, 31, 0.04), 0 12px 24px -16px rgba(15, 30, 31, 0.18);
     transition: border-color 0.25s ease-out, background-color 0.25s ease-out;
-}
-
-/* short accent rule on the card top edge, drawn once */
-.sd-proof-item::before {
-    content: "";
-    position: absolute;
-    left: 1.75rem;
-    top: -1px;
-    width: 2.5rem;
-    height: 2px;
-    background: #F0642A;
 }
 
 .sd-proof-item:hover {
