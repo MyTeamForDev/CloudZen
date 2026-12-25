@@ -22,7 +22,7 @@ internal static partial class Strings
         ("svc.services.step2.text", "We build in short stages and share progress every week, so you see the work take shape and the result matches what your business needs.", "Construimos en etapas cortas y compartimos avances cada semana, para que veas cómo toma forma el trabajo y el resultado coincida con lo que tu negocio necesita."),
         ("svc.services.step3.title", "Launch & Grow", "Lanzar y crecer"),
         ("svc.services.step3.text", "Everything is tested before launch. We deploy, train your team, and include 30 days of post-launch support.", "Todo se prueba antes del lanzamiento. Lo ponemos en marcha, capacitamos a tu equipo e incluimos 30 días de soporte posterior."),
-        ("svc.services.cta.title", "Ready to modernize your business?", "¿Listo para modernizar tu negocio?"),
+        ("svc.services.cta.title", "Ready to grow your business?", "¿Listo para hacer crecer tu negocio?"),
         ("svc.services.cta.text", "Let's talk about what's slowing you down — and how we can fix it.", "Hablemos de lo que te está frenando y de cómo podemos resolverlo."),
         ("svc.cta.proposal", "Request your free proposal", "Pide tu propuesta gratis"),
 
