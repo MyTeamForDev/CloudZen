@@ -125,3 +125,11 @@ test("no duplicate localization keys", () => {
     seen.add(t.key);
   }
 });
+
+test("S7 and S9 cards link to their pages", () => {
+  const offers = read("Features/Landing/Services/ServiceOfferingsService.cs");
+  for (const { path } of PAGES) assert.ok(offers.includes(`"${path}"`), `no card href for ${path}`);
+  const more = tuples.find((t) => t.key === "svc.card.more");
+  assert.ok(more && more.en === "Learn more" && more.es === "Ver más");
+  assert.match(read("Features/Landing/Models/ServiceInfo.cs"), /string\? Href = null/);
+});

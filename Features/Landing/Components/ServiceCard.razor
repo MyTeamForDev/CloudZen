@@ -12,6 +12,10 @@
     <div>
         <h3 class="text-lg font-bold text-gray-900 mb-2 tracking-tight">@L[Service.Title]</h3>
         <p class="text-gray-500 text-sm leading-relaxed">@((MarkupString)L[Service.Description])</p>
+        @if (Service.Href is not null)
+        {
+            <a href="@Service.Href" class="inline-block mt-3 text-sm font-semibold text-teal-cyan-aqua-600 hover:text-teal-cyan-aqua-700">@L["svc.card.more"] <span aria-hidden="true">&rarr;</span></a>
+        }
     </div>
 </div>
 
