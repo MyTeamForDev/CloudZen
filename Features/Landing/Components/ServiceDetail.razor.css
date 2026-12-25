@@ -1,0 +1,111 @@
+/* Service detail page: restrained motion, opacity/transform only (no layout shift). */
+
+.sd-rule {
+    width: 4rem;
+    height: 0.25rem;
+    border-radius: 9999px;
+    background: #40676B;
+    transform-origin: left;
+}
+
+/* ── Deliverables: hairline rows that settle in one after another ── */
+.sd-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid rgba(64, 103, 107, 0.25);
+}
+
+.sd-list-item {
+    padding: 1rem 0 1rem 1.75rem;
+    border-bottom: 1px solid rgba(64, 103, 107, 0.25);
+    position: relative;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sd-list-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.5rem;
+    width: 0.75rem;
+    height: 2px;
+    background: #40676B;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
+}
+
+.sd-list.is-visible .sd-list-item { opacity: 1; transform: none; }
+.sd-list.is-visible .sd-list-item::before { transform: scaleX(1); }
+.sd-list.is-visible .sd-list-item:nth-child(2) { transition-delay: 0.08s; }
+.sd-list.is-visible .sd-list-item:nth-child(3) { transition-delay: 0.16s; }
+.sd-list.is-visible .sd-list-item:nth-child(4) { transition-delay: 0.24s; }
+.sd-list.is-visible .sd-list-item:nth-child(5) { transition-delay: 0.32s; }
+
+/* ── Steps: a spine that draws itself down the numbered discs ── */
+.sd-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+}
+
+.sd-steps::before {
+    content: "";
+    position: absolute;
+    left: 1.125rem;
+    top: 1.25rem;
+    bottom: 1.25rem;
+    width: 2px;
+    background: rgba(64, 103, 107, 0.35);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+}
+
+.sd-steps.is-visible::before { transform: scaleY(1); }
+
+.sd-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+    position: relative;
+}
+
+.sd-step:last-child { padding-bottom: 0; }
+
+.sd-step-number {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 9999px;
+    position: relative;
+}
+
+/* ── Proof: cards fade in as a group, no hover lift ── */
+.sd-proof {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+    .sd-proof { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sd-list-item,
+    .sd-list-item::before,
+    .sd-steps::before {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
