@@ -137,6 +137,9 @@ builder.Services.AddHttpClient<IBlogService, BlogService>(client =>
 // Register ServiceOfferingsService for managing professional service offerings
 builder.Services.AddScoped<IServiceOfferingsService, ServiceOfferingsService>();
 
+// Register ServiceDetailService for the per-service pages (/services/{slug})
+builder.Services.AddScoped<IServiceDetailService, ServiceDetailService>();
+
 // Register ToolService for the Tools Overview section
 builder.Services.AddScoped<IToolService, ToolService>();
 

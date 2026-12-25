@@ -56,6 +56,10 @@
                     </div>
                     <h3 class="text-xl font-bold text-gray-900 mb-3 tracking-tight">@L[service.Title]</h3>
                     <p class="text-gray-500 leading-relaxed">@((MarkupString)L[service.Description])</p>
+                    @if (service.Href is not null)
+                    {
+                        <a href="@service.Href" class="inline-block mt-4 font-semibold text-teal-cyan-aqua-600 hover:text-teal-cyan-aqua-700">@L["svc.card.more"] <span aria-hidden="true">&rarr;</span></a>
+                    }
                 </div>
                 featIdx++;
             }

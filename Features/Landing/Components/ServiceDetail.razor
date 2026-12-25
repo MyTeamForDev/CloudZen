@@ -1,0 +1,86 @@
+@inherits LocalizedComponentBase
+@page "/services/{Slug}"
+
+@if (_page is not null)
+{
+    <PageTitle>@L[_page.TitleKey]</PageTitle>
+    <HeadContent>
+        <meta name="description" content="@L[_page.DescriptionKey]" />
+        <link rel="canonical" href="@CanonicalUrl" />
+    </HeadContent>
+
+    <div class="sd-progress" aria-hidden="true"></div>
+
+    @* ── Hero ── *@
+    <section class="sd-hero">
+        <div class="sd-hero-grid" aria-hidden="true"></div>
+        <div class="sd-wrap sd-hero-inner">
+            <p class="entrance entrance-1 sd-eyebrow">@L[_page.AudienceKey]</p>
+            <h1 class="entrance entrance-2 sd-h1">@L[_page.H1Key]</h1>
+            <p class="entrance entrance-3 sd-intro">@L[_page.IntroKey]</p>
+            <div class="entrance entrance-4 sd-rule" aria-hidden="true"></div>
+        </div>
+    </section>
+
+    @* ── What you get ── *@
+    <section class="sd-section sd-section-light">
+        <div class="sd-wrap sd-split">
+            <div class="sd-split-head">
+                <h2 class="reveal sd-h2">@L["svc.d.h.deliver"]</h2>
+            </div>
+            <ul class="reveal sd-list">
+                @foreach (string key in _page.DeliverableKeys)
+                {
+                    <li class="sd-list-item">@L[key]</li>
+                }
+            </ul>
+        </div>
+    </section>
+
+    @* ── How it works ── *@
+    <section class="sd-section sd-section-tint">
+        <div class="sd-wrap">
+            <h2 class="reveal sd-h2 sd-h2-spaced">@L["svc.d.h.how"]</h2>
+            <ol class="reveal sd-steps">
+                @foreach ((ProcessStep step, int index) in _page.Steps.Select((step, index) => (step, index)))
+                {
+                    <li class="sd-step">
+                        <span class="sd-step-number" aria-hidden="true">@((index + 1).ToString("00"))</span>
+                        <p class="sd-step-text">@L[step.TextKey]</p>
+                    </li>
+                }
+            </ol>
+        </div>
+    </section>
+
+    @* ── Proof ── *@
+    <section class="sd-section sd-section-light">
+        <div class="sd-wrap sd-split">
+            <div class="sd-split-head">
+                <h2 class="reveal sd-h2">@L[_page.ProofHeadingKey]</h2>
+            </div>
+            <div class="reveal sd-proof">
+                @foreach (ProofItem item in _page.Proof)
+                {
+                    <article class="sd-proof-item">
+                        <h3 class="sd-proof-title">@L[item.TitleKey]</h3>
+                        <p class="sd-proof-text">@L[item.TextKey]</p>
+                    </article>
+                }
+            </div>
+        </div>
+    </section>
+
+    <FaqSection Items="_page.Faq" />
+
+    @* ── CTA ── *@
+    <section class="bg-teal-cyan-aqua-900 text-white text-center py-12 md:py-16">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+            <div class="reveal flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="/contact" class="btn-cta px-8 py-3 bg-orange-400 text-teal-cyan-aqua-900 font-semibold rounded-full hover:bg-orange-500 transition-all duration-300">
+                    @L["svc.d.cta"]
+                </a>
+            </div>
+        </div>
+    </section>
+}

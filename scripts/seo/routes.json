@@ -117,6 +117,140 @@
     ]
   },
   {
+    "path": "/services/ai-business-automation",
+    "file": "svc-ai-automation",
+    "modified": "2026-12-25",
+    "title": "AI Automation for Small Business | CloudZen",
+    "description": "CloudZen automates repetitive admin work for small business: intake emails, documents, approvals and reports, with an AI agent only where it helps.",
+    "h1": "AI and workflow automation for small business",
+    "body": [
+      "CloudZen automates the repetitive admin work a small business does by hand, such as intake emails, document handling, approvals, copying data between tools and scheduled reports. Each automation is logged, safe to re-run and has a human fallback, and CloudZen adds an AI agent only where the input is unstructured text.",
+      "One engineer, Dariem C. Macias, maps your process first and then builds the automation for a flat project fee after a free consultation."
+    ],
+    "services": [
+      {
+        "name": "Workflow automation and AI agents",
+        "text": "Repetitive admin removed from your week: intake emails, document handling, approvals, data copied between tools and scheduled reports."
+      }
+    ],
+    "sections": [
+      {
+        "h2": "What you get",
+        "ul": [
+          "Intake emails read, sorted and filed without retyping",
+          "Documents handled and sent to the right person",
+          "Approvals chased automatically, with a clear status",
+          "Data copied between your tools on its own",
+          "Scheduled reports delivered on time"
+        ]
+      },
+      {
+        "h2": "How it works",
+        "ul": [
+          "Map the process with you and find the steps that repeat",
+          "Automate the stable steps first",
+          "Add an AI agent only where the input is unstructured text, such as free-form emails or requests",
+          "Log every run, keep it safe to re-run and leave a human fallback"
+        ]
+      },
+      {
+        "h2": "Work already delivered",
+        "p": [
+          "A SAP data load went from 12 hours to 10 seconds by processing only the records that changed.",
+          "The booking flow on this site runs on n8n workflows, and a Claude-powered chatbot answers visitor questions."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "What kind of work can be automated?",
+        "a": "Repetitive admin steps that follow clear rules: reading intake emails, handling documents, chasing approvals, copying data between tools and sending scheduled reports. If a person repeats the same steps every week, it is a good candidate."
+      },
+      {
+        "q": "When does CloudZen use an AI agent?",
+        "a": "Only where the input is unstructured text, such as free-form emails or requests. Stable, rule-based steps are automated without AI, which keeps them predictable."
+      },
+      {
+        "q": "What happens if an automation makes a mistake or stops?",
+        "a": "Every run is logged and an automation is safe to re-run without duplicating work. A human fallback is built in, so a person can step in when a case is unclear."
+      },
+      {
+        "q": "How long does an automation take?",
+        "a": "A small automation takes 2 to 4 weeks, delivered in short stages with weekly progress."
+      },
+      {
+        "q": "How is the project priced?",
+        "a": "After a free consultation you receive a proposal with a fixed price based on your project scope."
+      }
+    ]
+  },
+  {
+    "path": "/services/custom-software-development",
+    "file": "svc-custom-software",
+    "modified": "2026-12-25",
+    "title": "Custom Software Development for Small and Mid-Size Businesses | CloudZen",
+    "description": "CloudZen builds purpose-built apps for small and mid-size businesses, from spec to release: data model, sign-in, payments, deployment and tests.",
+    "h1": "Custom software development for small and mid-size businesses",
+    "body": [
+      "CloudZen builds a purpose-built app for small and mid-size businesses when no off-the-shelf tool fits the way they work, from spec to release. The app includes the data model, sign-in, payments, deployment and tests.",
+      "One engineer, Dariem C. Macias, writes the spec with you, builds in short stages with weekly progress and releases the app, for a flat project fee after a free consultation."
+    ],
+    "services": [
+      {
+        "name": "Custom app development",
+        "text": "A purpose-built app from spec to release: data model, sign-in, payments, deployment and tests."
+      }
+    ],
+    "sections": [
+      {
+        "h2": "What you get",
+        "ul": [
+          "A data model designed around how your business works",
+          "Sign-in and user access",
+          "Payments, when the app needs them",
+          "Deployment to a cloud account in your name",
+          "Automated tests"
+        ]
+      },
+      {
+        "h2": "How it works",
+        "ul": [
+          "Write the spec together before any code",
+          "Build in short stages with weekly progress",
+          "Release the app, with 30 days of post-launch support included"
+        ]
+      },
+      {
+        "h2": "Apps already built",
+        "p": [
+          "GeoFixly, an AI search optimization platform, and RentLens, a renew-or-move lease simulator, are live. BarberFlow is in build. PL Connect, a school site-visit tracking platform, was built for a customer."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "When does a business need custom software?",
+        "a": "When no off-the-shelf tool fits the way the business works, or when several tools have to be stitched together by hand. A purpose-built app does exactly the job and nothing else."
+      },
+      {
+        "q": "What does a custom app include?",
+        "a": "The data model, sign-in, payments when needed, deployment and automated tests, built from a spec you approve before coding starts."
+      },
+      {
+        "q": "Who owns the code?",
+        "a": "You keep the source code and the cloud accounts, in your name, when the project is handed over."
+      },
+      {
+        "q": "How long does a custom app take?",
+        "a": "A full custom platform takes 3 to 6 months, split into short stages with weekly progress."
+      },
+      {
+        "q": "How is the project priced?",
+        "a": "After a free consultation you receive a proposal with a fixed price based on your project scope."
+      }
+    ]
+  },
+  {
     "path": "/mission", "file": "mission",
     "modified": "2026-12-21",
     "title": "About Us — CloudZen | Smart Technology for Growing Businesses",

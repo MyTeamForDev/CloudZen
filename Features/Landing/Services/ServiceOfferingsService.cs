@@ -33,7 +33,7 @@ public class ServiceOfferingsService : IServiceOfferingsService
                 "svc.offer.2.desc"),
 
             new ServiceInfo("bi-robot", "svc.offer.3.title",
-                "svc.offer.3.desc"),
+                "svc.offer.3.desc", "/services/ai-business-automation"),
 
             new ServiceInfo("bi-arrow-repeat", "svc.offer.4.title",
                 "svc.offer.4.desc"),
@@ -45,7 +45,7 @@ public class ServiceOfferingsService : IServiceOfferingsService
                 "svc.offer.6.desc"),
 
             new ServiceInfo("bi-code-slash", "svc.offer.7.title",
-                "svc.offer.7.desc")
+                "svc.offer.7.desc", "/services/custom-software-development")
         ];
     }
 }

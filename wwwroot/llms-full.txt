@@ -61,4 +61,4 @@ Dariem's own method, built on Google-style specifications. The spec comes before
 
 ## CloudZen
 
-CloudZen empowers small businesses with smart, scalable technology: websites, an AI assistant for quote requests, AI automation, lead follow-up, AI-assistant visibility, dashboards and reports, and custom software. Services and contact: https://www.cloud-zen.net/services and https://www.cloud-zen.net/contact
+CloudZen empowers small businesses with smart, scalable technology: websites, an AI assistant for quote requests, AI automation, lead follow-up, AI-assistant visibility, dashboards and reports, and custom software. Services and contact: https://www.cloud-zen.net/services and https://www.cloud-zen.net/contact. Detail pages: AI and workflow automation at https://www.cloud-zen.net/services/ai-business-automation and custom software development at https://www.cloud-zen.net/services/custom-software-development.

@@ -1,5 +1,7 @@
 {
   "routes": [
+    { "route": "/services/ai-business-automation", "rewrite": "/shells/svc-ai-automation.html" },
+    { "route": "/services/custom-software-development", "rewrite": "/shells/svc-custom-software.html" },
     { "route": "/", "rewrite": "/shells/home.html" },
     { "route": "/services", "rewrite": "/shells/services.html" },
     { "route": "/mission", "rewrite": "/shells/mission.html" },
