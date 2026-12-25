@@ -38,7 +38,7 @@ internal static partial class Strings
         ("nav.mobile", "Mobile navigation", "Navegación móvil"),
         ("lang.label", "Language", "Idioma"),
         ("footer.home", "CloudZen Home", "CloudZen Inicio"),
-        ("footer.tagline", "Technology that works — so you can focus on growing. We modernize systems, automate workflows, and deliver practical AI.", "Tecnología que funciona, para que te enfoques en crecer. Modernizamos sistemas, automatizamos procesos y entregamos IA práctica."),
+        ("footer.tagline", "Technology that works — so you can focus on growing. We build websites and AI assistants, automate workflows, and deliver custom software.", "Tecnología que funciona, para que te enfoques en crecer. Creamos sitios web y asistentes de IA, automatizamos procesos y entregamos software a la medida."),
         ("footer.links", "Quick Links", "Enlaces"),
         ("footer.nav", "Footer navigation", "Navegación del pie de página"),
         ("footer.team", "The Team", "El equipo"),
