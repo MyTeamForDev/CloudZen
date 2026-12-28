@@ -1,0 +1,21 @@
+Your homepage can be healthy and still never come up when someone asks an AI for a recommendation.
+
+Most small business sites say "welcome to our family-owned company where quality meets passion." That gives a model nothing to grab. It cannot tell what you sell, who you serve, or where you work, so it has no reason to name you.
+
+Three gaps cause most of the silence:
+
+- A weak entity: your name is spelled five ways across five places, or your site never says what you do in plain words.
+- Thin evidence: one website, no reviews, no directory listings, no third-party mentions.
+- Unquotable content: "We are passionate about excellence" cannot be repeated. "We serve 40 dental clinics across the Midwest" can.
+
+Fixing this starts with identity. Use one exact business name everywhere. State your category and service area in the first lines of your homepage. Add LocalBusiness structured data so machines can read your address, phone, and hours without guessing.
+
+Then publish answers, not slogans. A pricing explanation or a clear note about who you do not serve gives a model something concrete to repeat.
+
+Finally, ask ChatGPT, Claude, and Perplexity the questions your customers would ask, and write down what they say. A wrong description usually traces back to an outdated page somewhere. Fix the source, not just the answer.
+
+It will not be fast. These signals build over months. But a business that hides its prices and location cannot be cited at all.
+
+What question would your best customer type into an AI tool, and what does the answer say about you today?
+
+#AISearch #LocalSEO #SmallBusiness
