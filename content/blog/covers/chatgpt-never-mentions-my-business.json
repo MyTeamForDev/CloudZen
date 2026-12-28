@@ -1,0 +1,25 @@
+{
+  "format": "quote",
+  "theme": "dark",
+  "eyebrow": "AI Visibility",
+  "hook": "Why ChatGPT never mentions your business",
+  "quote": "You can't be recommended for something you never said out loud.",
+  "slides": [
+    {
+      "heading": "Entity clarity comes first",
+      "body": "Use one exact business name everywhere, and state your category and service area in the opening lines of your homepage."
+    },
+    {
+      "heading": "Thin evidence gets skipped",
+      "body": "A single website with no reviews, directory listings, or third-party mentions gives AI systems little to confirm."
+    },
+    {
+      "heading": "Publish answers, not slogans",
+      "body": "Write pages that state specific facts and their sources. Vague claims like passion and excellence cannot be quoted."
+    },
+    {
+      "heading": "Check what the models say",
+      "body": "Ask ChatGPT, Claude, Perplexity, and Google's AI features your customers' questions, then fix the sources behind wrong descriptions."
+    }
+  ]
+}

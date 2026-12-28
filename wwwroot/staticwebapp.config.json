@@ -18,6 +18,7 @@
     { "route": "/blog/swagger-to-openapi-scalar-dotnet", "rewrite": "/blog-og/swagger-to-openapi-scalar-dotnet.html" },
     { "route": "/blog/azure-architecture-small-business-site", "rewrite": "/blog-og/azure-architecture-small-business-site.html" },
     { "route": "/blog/blazor-third-party-api-secrets", "rewrite": "/blog-og/blazor-third-party-api-secrets.html" },
+    { "route": "/blog/chatgpt-never-mentions-my-business", "rewrite": "/blog-og/chatgpt-never-mentions-my-business.html" },
     { "route": "/blog/*", "rewrite": "/index.html" },
     { "route": "/manage-appointment", "rewrite": "/index.html" },
     { "route": "/tickets", "rewrite": "/index.html" }
