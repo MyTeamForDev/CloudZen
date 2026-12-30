@@ -1,0 +1,42 @@
+{
+  "format": "before-after",
+  "theme": "dark",
+  "eyebrow": "Lead follow-up",
+  "hook": "Stop leads going cold after first contact",
+  "slides": [
+    {
+      "heading": "Speed decides the sale",
+      "body": "Whoever answers a lead first usually wins the conversation. Waiting for free time is how warm leads go dead."
+    },
+    {
+      "heading": "Automate the first reply",
+      "body": "Send a short, accurate acknowledgement within minutes, naming what the lead asked for and when a person will reply."
+    },
+    {
+      "heading": "Fixed timer, capped messages",
+      "body": "Use two or three follow-ups on set delays. Each message adds something new, and the sequence has a clear end."
+    },
+    {
+      "heading": "Stop on reply, then hand off",
+      "body": "Cancel all scheduled messages when a lead replies, books or opts out. Route buying intent to a named person quickly."
+    }
+  ],
+  "before": {
+    "label": "Before",
+    "items": [
+      "Replies when someone has time",
+      "Leads forgotten in shared inbox",
+      "Same generic chase emails",
+      "No stop rule after replies"
+    ]
+  },
+  "after": {
+    "label": "After",
+    "items": [
+      "Acknowledged within minutes",
+      "Fixed, capped follow-up timer",
+      "Sequence stops on reply",
+      "Intent handed to a person"
+    ]
+  }
+}
