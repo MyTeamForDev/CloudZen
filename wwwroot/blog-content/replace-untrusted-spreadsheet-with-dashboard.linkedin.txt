@@ -1,0 +1,17 @@
+Your spreadsheet is not the problem. Nobody can say where its numbers come from.
+
+A dashboard does not fix that on its own. It fixes it only when you trace every figure to a source system, name one owner per definition, and remove the copy-paste that broke trust in the first place.
+
+The article's approach, in short:
+
+- Pick the five to ten figures that drive decisions, not the whole workbook.
+- Write down the question each one answers, the formula people believe it uses, and the system it should come from.
+- Put one owner against each definition, even if that person has to broker a compromise.
+- Keep the logic in one governed place that every chart reads from.
+- Run the dashboard and the old file side by side for a full reporting cycle, then keep the old file read-only.
+
+I have not measured how much time a team loses to these disputes, so measure your own. One simple proxy: count how many meetings start with someone asking "where did this number come from?"
+
+Which figure in your team's reporting would start the most arguments if its definition changed tomorrow?
+
+#BusinessIntelligence #DataQuality
