@@ -1,0 +1,42 @@
+{
+  "format": "before-after",
+  "theme": "dark",
+  "eyebrow": "Dashboards, Custom Apps",
+  "hook": "Trust the source before the chart",
+  "before": {
+    "label": "The spreadsheet",
+    "items": [
+      "Six editors, six definitions",
+      "Unknown source per figure",
+      "Manual copy-paste refreshes",
+      "Disputes every meeting"
+    ]
+  },
+  "after": {
+    "label": "The dashboard",
+    "items": [
+      "One governed definition per figure",
+      "Source and owner recorded",
+      "Scheduled refresh, last update shown",
+      "Reconciled against old file first"
+    ]
+  },
+  "slides": [
+    {
+      "heading": "Distrust is a data problem",
+      "body": "An untrusted spreadsheet fails on unknown sources, conflicting definitions and manual edits, not on the file format."
+    },
+    {
+      "heading": "Start with the disputed numbers",
+      "body": "List the five to ten figures that drive decisions, each with its question, formula, source system and one owner."
+    },
+    {
+      "heading": "Centralise the logic",
+      "body": "Move each definition into one governed place that every visual reads from, and automate the refresh."
+    },
+    {
+      "heading": "Prove it before retiring the file",
+      "body": "Run old and new side by side for one cycle, explain every gap, then keep the old file read-only."
+    }
+  ]
+}

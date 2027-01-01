@@ -3,6 +3,7 @@
   "blazor-third-party-api-secrets.md",
   "blazor-wasm-vs-server-small-business.md",
   "modernize-legacy-dotnet-without-rewrite.md",
+  "replace-untrusted-spreadsheet-with-dashboard.md",
   "swagger-to-openapi-scalar-dotnet.md",
   "what-to-automate-first-small-business.md"
 ]
